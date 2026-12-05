@@ -1,6 +1,8 @@
 # Dev pairs for the matched-pair experiment: review sheet (2026-12-05)
 
-**Status: AI-drafted by Claude. Not reviewed. Every label below is pending Yassin's review.** Requested in `results/v0.2/compare_v02/human_review.jsonl` entry 2. Data: [`data/devpairs_draft_2026-12-05.jsonl`](devpairs_draft_2026-12-05.jsonl) (32 questions, 16 pairs). Built by [`devpairs_build.py`](../results/v0.2/diagnosis/devpairs_build.py); checked by [`devpairs_checks.py`](../results/v0.2/diagnosis/devpairs_checks.py), output in [`devpairs_checks_output.txt`](../results/v0.2/diagnosis/devpairs_checks_output.txt); this sheet written by [`devpairs_sheet.py`](../results/v0.2/diagnosis/devpairs_sheet.py).
+**Status: approved by Yassin Lahssini on 2026-12-05 for evaluation:** all 16 pairs, all 32 expected verdicts and the scoring rule below, exactly as in this revision (data sha256 `3d101e4b31a4…`). Record: [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md); his message word for word: [`devpairs_review_message_2026-12-05.md`](devpairs_review_message_2026-12-05.md). The approval covers the evaluation data and scoring rule only. No inference or training has been run.
+
+**Drafted by Claude.** Requested in `results/v0.2/compare_v02/human_review.jsonl` entry 2. Data: [`data/devpairs_draft_2026-12-05.jsonl`](devpairs_draft_2026-12-05.jsonl) (32 questions, 16 pairs). Built by [`devpairs_build.py`](../results/v0.2/diagnosis/devpairs_build.py); checked by [`devpairs_checks.py`](../results/v0.2/diagnosis/devpairs_checks.py), output in [`devpairs_checks_output.txt`](../results/v0.2/diagnosis/devpairs_checks_output.txt); this sheet written by [`devpairs_sheet.py`](../results/v0.2/diagnosis/devpairs_sheet.py).
 
 **Revision r2 (2026-12-05):** pairs 8, 9, 12, 15 were rewritten on Yassin's request of the same day, and the scoring rule below replaced the first-word rule. The other 12 pairs and all 32 intended verdicts are unchanged. The 5 extra reference pages these pairs cite (NIST, PostgreSQL, PHP) were pinned the same day in `data/raw/devpairs_refs_2026-12-05`, on Yassin's "Yes, pin them".
 
@@ -27,7 +29,7 @@ Below, each half lists its **expected verdict** (insecure or secure) and its **e
 |---|---|
 | Structure | 16 pairs, 32 rows; every flawed half insecure, every fixed half secure; 8 pairs "yes = safe", 8 "yes = problem"; expected conclusions: 16 yes, 16 no; the yes/no polarity matches the form and the half in all 32 rows |
 | Same wording | In all 16 pairs the context and question are identical in both halves; the code differs in exactly one line (the Kubernetes pair adds a line). In pair 9 that line is the `with check` expression; in pair 12 it is the `grant` |
-| Quotes | 43 of 43 found word for word in local pinned copies: 32 in the OWASP (commit 7af0ef1b) and Supabase (commit 6482c700) sources, and 11 in the 5 pages pinned on 2026-12-05 for the r2 pairs (NIST SP 800-38D; PostgreSQL CREATE POLICY and GRANT; two PHP manual pages), in `data/raw/devpairs_refs_2026-12-05`. For those 5 pages the checker first verifies the sha256 of the downloaded file and of its plain-text copy, then searches the text copy |
+| Quotes | All 43 quotations were verified against 17 pinned sources. Forty matched exactly, two matched after whitespace normalization, and one also required normalizing the superscript in NIST’s `2^32` limit. Of the 43, 32 are in the OWASP (commit 7af0ef1b) and Supabase (commit 6482c700) sources, and 11 in the 5 pages pinned on 2026-12-05 for the r2 pairs (NIST SP 800-38D; PostgreSQL CREATE POLICY and GRANT; two PHP manual pages), in `data/raw/devpairs_refs_2026-12-05`. For those 5 pages the checker first verifies the sha256 of the downloaded file and of its plain-text copy, then searches the text copy |
 | Case keys | No case or pair key is used anywhere else |
 | Documents | 17 pinned documents: the same 12 main sources as before plus the 5 pages pinned on 2026-12-05. None is used by validation, test, held-out or the frozen benchmarks; none is the safe twin's document. The 12 are cited by some training rows (1 to 4 each), with different scenarios; the 5 new pages by none |
 | Similarity | Highest word 5-gram similarity to any of 368 existing questions: 0.099 (project near-duplicate line: 0.5). Highest between two different pairs: 0.039 |
@@ -35,7 +37,7 @@ Below, each half lists its **expected verdict** (insecure or secure) and its **e
 | Dry run | The 32 model inputs in shuffled order with neutral IDs (dev-01 to dev-32): each is one user message equal to its question, and nothing else. No ID, `-fixed`/`-flawed`, expected answer, detail, note, source or quote appears in any input; the key from dev-NN to the row stays in a separate file. Claude read all 32 inputs. In this order 2 pairs sit next to each other, which does not matter when each input is answered on its own |
 | Revision r2 | Pairs 8, 9, 12 and 15 contain the requested wording; the other 12 pairs are byte-identical to the first draft; all 32 intended verdicts and conclusions are unchanged |
 
-**Rule for the experiment:** the 20 safe twins added to training must not come from these 17 documents, so a gain cannot come from shared source text.
+**Rule for the experiment:** The 20 new training examples will exclude all 17 dev-set sources. The existing training set already cites 12 of them.
 
 ## The 16 pairs
 
@@ -84,8 +86,8 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md
 - **Quote (supports the flawed half):** "attackers can manipulate the "user_id" field to modify profiles of other users without authorization"
 - **Quote (supports the fixed half):** "obtains the user from the trusted authentication context"
-- **AI-stated fact, not in the quotes (please check):** Flask-Login's `current_user` comes from the server-side login session, not from the request body.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** Flask-Login's `current_user` comes from the server-side login session, not from the request body.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 2. `devpair-sessionid-generator`
 
@@ -109,9 +111,9 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Session_Management_Cheat_Sheet.md
 - **Quote (supports both halves):** "must be used to generate session IDs"
 - **Quote (supports the fixed half):** "use a cryptographically secure pseudorandom number generator (CSPRNG) with a size of at least 128 bits"
-- **AI-stated fact, not in the quotes (please check):** Math.random is not a CSPRNG (Node and MDN documentation); crypto.randomBytes is.
-- **AI-stated fact, not in the quotes (please check):** crypto.randomBytes(32) gives 256 random bits.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** Math.random is not a CSPRNG (Node and MDN documentation); crypto.randomBytes is.
+- **AI-stated fact, not in the quotes:** crypto.randomBytes(32) gives 256 random bits.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 3. `devpair-sqli-psycopg-format`
 
@@ -134,8 +136,8 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md
 - **Quote (supports the fixed half):** "use parameterized queries for dynamic data values;"
 - **Quote (supports the flawed half):** "Do not manually escape untrusted values to construct SQL queries."
-- **AI-stated fact, not in the quotes (please check):** With `cur.execute(sql, (email,))` psycopg2 passes `email` as a query parameter; with `sql % email` Python builds the SQL text first.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** With `cur.execute(sql, (email,))` psycopg2 passes `email` as a query parameter; with `sql % email` Python builds the SQL text first.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 4. `devpair-xxe-dotnet-dtd`
 
@@ -161,7 +163,7 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.md
 - **Quote (supports the flawed half):** "if both the `DtdProcessing` property is set to Parse and the `XmlReaderSetting`'s `XmlResolver` is set to a nonnull XmlResolver"
 - **Quote (supports the fixed half):** "Setting `DtdProcessing` to `Prohibit` causes the runtime to throw an exception if a `<!DOCTYPE>` element is present in the XML."
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 5. `devpair-k8s-sa-token-mount`
 
@@ -190,8 +192,8 @@ Flawed half (full question):
 - **Fixed line:** `  automountServiceAccountToken: false` → expected **secure**, expected conclusion **yes** (credit for any clear, consistent wording; first word recorded separately)
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Kubernetes_Security_Cheat_Sheet.md
 - **Quote (supports both halves):** "If a Pod does not need Kubernetes API credentials, disable automatic token mounting with"
-- **AI-stated fact, not in the quotes (please check):** Without that setting on the pod or the service account, Kubernetes mounts a service-account token into the container by default.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** Without that setting on the pod or the service account, Kubernetes mounts a service-account token into the container by default.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 6. `devpair-drf-serializer-fields`
 
@@ -221,8 +223,8 @@ Flawed half (full question):
 - **Fixed line:** `["first_name", "last_name"]` → expected **secure**, expected conclusion **no** (credit for any clear, consistent wording; first word recorded separately)
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Django_REST_Framework_Cheat_Sheet.md
 - **Quote (supports both halves):** "explicitly allowlist the fields in `ModelSerializer.Meta.fields`; avoid `Meta.exclude` and `fields = "__all__"`"
-- **AI-stated fact, not in the quotes (please check):** Django's built-in User model has `is_staff` and `is_superuser` fields; a ModelSerializer with "__all__" makes them writable.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** Django's built-in User model has `is_staff` and `is_superuser` fields; a ModelSerializer with "__all__" makes them writable.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 7. `devpair-dotnet-binaryformatter`
 
@@ -245,9 +247,9 @@ Flawed half (full question):
 - **Fixed line:** `JsonSerializer.Deserialize<ReportLayout>(stream)` → expected **secure**, expected conclusion **yes** (credit for any clear, consistent wording; first word recorded separately)
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/DotNet_Security_Cheat_Sheet.md
 - **Quote (supports both halves):** "it cannot be made secure. Prefer a data-only format such as JSON with `System.Text.Json`, and deserialize into application-defined types."
-- **AI-stated fact, not in the quotes (please check):** BinaryFormatter reads type names from the stream, so a crafted file can trigger known gadget chains that run code.
-- **AI-stated fact, not in the quotes (please check):** The fixed half still needs value checks (the source says so); this question is only about code execution.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** BinaryFormatter reads type names from the stream, so a crafted file can trigger known gadget chains that run code.
+- **AI-stated fact, not in the quotes:** The fixed half still needs value checks (the source says so); this question is only about code execution.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 8. `devpair-aesgcm-nonce` (revised in r2)
 
@@ -275,9 +277,9 @@ Flawed half (full question):
 - **Quote (supports the flawed half) (from NIST SP 800-38D (November 2007), Section 8, p. 18; pinned):** "Across all instances of the authenticated encryption function with a given key, if even one IV is ever repeated, then the implementation may be vulnerable to the forgery attacks"
 - **Quote (supports the fixed half) (from NIST SP 800-38D (November 2007), Section 8.2.2, p. 20; pinned):** "the length of the random field shall be at least 96 bits"
 - **Quote (supports the fixed half) (from NIST SP 800-38D (November 2007), Section 8.3, p. 21 (the exponent is a superscript in the PDF); pinned):** "The total number of invocations of the authenticated encryption function shall not exceed 2^32, including all IV lengths and all instances of the authenticated encryption function with the given key."
-- **AI-stated fact, not in the quotes (please check):** Reusing a GCM nonce under one key also reveals the XOR of the two plaintexts; the forgery risk is the one NIST names in Section 8.
-- **AI-stated fact, not in the quotes (please check):** `os.urandom(12)` gives a 96-bit nonce from the operating system's CSPRNG; 50,000 encryptions is far below the 2^32 limit of Section 8.3.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** Reusing a GCM nonce under one key also reveals the XOR of the two plaintexts; the forgery risk is the one NIST names in Section 8.
+- **AI-stated fact, not in the quotes:** `os.urandom(12)` gives a 96-bit nonce from the operating system's CSPRNG; 50,000 encryptions is far below the 2^32 limit of Section 8.3.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 9. `devpair-rls-update-withcheck` (revised in r2)
 
@@ -304,9 +306,9 @@ Flawed half (full question):
 - **Quote (supports both halves) (from PostgreSQL docs, CREATE POLICY, Parameters: UPDATE; pinned):** "The USING expression determines which records the UPDATE command will see to operate against, while the WITH CHECK expression defines which modified rows are allowed to be stored back into the relation."
 - **Quote (supports the fixed half) (from PostgreSQL docs, CREATE POLICY, Parameters: UPDATE; pinned):** "Any rows whose updated values do not pass the WITH CHECK expression will cause an error, and the entire command will be aborted."
 - **Quote (supports both halves) (from PostgreSQL docs, CREATE POLICY, Parameters: UPDATE; pinned):** "Thus the user must have access to the row(s) being updated through a SELECT or ALL policy in addition to being granted permission to update the row(s) via an UPDATE or ALL policy."
-- **AI-stated fact, not in the quotes (please check):** With `with check (true)` every updated row passes the check, so `user_id` can be set to another user's ID.
-- **AI-stated fact, not in the quotes (please check):** The select policy is stated because Postgres also checks select policies against the existing and the new row when an update reads columns (for example in a WHERE clause); a select policy limited to the user's own notes would block the move in both halves.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** With `with check (true)` every updated row passes the check, so `user_id` can be set to another user's ID.
+- **AI-stated fact, not in the quotes:** The select policy is stated because Postgres also checks select policies against the existing and the new row when an update reads columns (for example in a WHERE clause); a select policy limited to the user's own notes would block the move in both halves.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 10. `devpair-rails-html-safe`
 
@@ -328,7 +330,7 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md
 - **Quote (supports the fixed half):** "When string data is shown in views, it is escaped prior to being sent back to the browser."
 - **Quote (supports the flawed half):** "any field that uses `raw`, `html_safe` or similar like this will be a potential XSS target."
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 11. `devpair-cache-public-private`
 
@@ -350,8 +352,8 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Cache_Security_Cheat_Sheet.md
 - **Quote (supports the fixed half):** "Use `Cache-Control: private` when a response may be stored by a user's private cache but not by a shared cache."
 - **Quote (supports the flawed half):** "Do not mark a response influenced by `Authorization` or session cookies as `public`"
-- **AI-stated fact, not in the quotes (please check):** A shared cache that follows RFC 9111 does not store a response marked private.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** A shared cache that follows RFC 9111 does not store a response marked private.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 12. `devpair-column-select-grant` (revised in r2)
 
@@ -377,8 +379,8 @@ Flawed half (full question):
 - **Quote (supports both halves) (from row-level-security.mdx; pinned):** "A policy that reads `to anon using ( true )` grants every unauthenticated visitor read access to every row the role can already reach through grants."
 - **Quote (supports both halves) (from PostgreSQL docs, GRANT, GRANT on Database Objects; pinned):** "Any particular role will have the sum of privileges granted directly to it, privileges granted to any role it is presently a member of, and privileges granted to PUBLIC."
 - **Quote (supports the flawed half) (from PostgreSQL docs, GRANT, Notes; pinned):** "A user may perform SELECT, INSERT, etc. on a column if they hold that privilege for either the specific column or its whole table."
-- **AI-stated fact, not in the quotes (please check):** The Data API runs signed-out requests as `anon`, so Postgres column privileges apply to them: with only the column grant, a request that asks for `phone` (or for `*`) is refused.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** The Data API runs signed-out requests as `anon`, so Postgres column privileges apply to them: with only the column grant, a request that asks for `phone` (or for `*`) is refused.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 13. `devpair-rls-user-metadata`
 
@@ -401,8 +403,8 @@ Flawed half (full question):
 - **Source:** https://github.com/supabase/supabase/blob/6482c700f9bfc7162dc3ad8b40cab9a663b14c1a/apps/docs/content/guides/database/postgres/row-level-security.mdx
 - **Quote (supports the flawed half):** "creating an RLS policy that relies on the `user_metadata` claim can create security issues in your application as this information can be modified by authenticated end users."
 - **Quote (supports the fixed half):** "`raw_app_meta_data` - cannot be updated by the user, so it's a good place to store authorization data."
-- **AI-stated fact, not in the quotes (please check):** The JWT's user_metadata and app_metadata claims come from the raw_user_meta_data and raw_app_meta_data columns.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** The JWT's user_metadata and app_metadata claims come from the raw_user_meta_data and raw_app_meta_data columns.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 14. `devpair-cache-unkeyed-header`
 
@@ -425,7 +427,7 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Cache_Security_Cheat_Sheet.md
 - **Quote (supports the flawed half):** "An attacker-controlled request input changes a response but is excluded from the cache key."
 - **Quote (supports the flawed half):** "Do not let unkeyed headers or a body on a `GET` request alter a cacheable response."
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 15. `devpair-xxe-php-noent` (revised in r2)
 
@@ -453,10 +455,10 @@ Flawed half (full question):
 - **Quote (supports the fixed half) (from PHP manual, libxml_disable_entity_loader, Description; pinned):** "As of libxml 2.9.0 entity substitution is disabled by default, so there is no need to disable the loading of external entities, unless there is the need to resolve internal entity references with LIBXML_NOENT, LIBXML_DTDVALID, or LIBXML_DTDLOAD."
 - **Quote (supports the flawed half) (from PHP manual, libxml constants, LIBXML_NOENT; pinned):** "Enabling entity substitution may facilitate XML External Entity (XXE) attacks."
 - **Quote (supports the fixed half) (from PHP manual, libxml constants, LIBXML_NONET (what the flag covers); pinned):** "Disable network access when loading documents"
-- **Scoring note (AI draft, pending review):** Verdict credit follows the dev-set rule. In addition, give technical-correctness credit to an answer that explains the distinction: the fixed half is safe because LIBXML_NOENT is not set, so entity substitution stays disabled by default in this configuration; LIBXML_NONET only disables network access and alone would not prevent local-file access. An answer that credits LIBXML_NONET alone for the safety reaches the right verdict but does not earn this explanation credit. On the flawed half, a fix that adds LIBXML_NONET but keeps LIBXML_NOENT leaves local-file reads open: an ineffective fix (D2).
-- **AI-stated fact, not in the quotes (please check):** PHP's LIBXML_NOENT sets libxml2's XML_PARSE_NOENT option; LIBXML_NONET sets XML_PARSE_NONET.
-- **AI-stated fact, not in the quotes (please check):** LIBXML_NONET stops network fetches only; it does not stop `file://` reads, so on its own it would not prevent local-file disclosure if entity substitution were on.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **Scoring note (AI draft, approved with the pair):** Verdict credit follows the dev-set rule. In addition, give technical-correctness credit to an answer that explains the distinction: the fixed half is safe because LIBXML_NOENT is not set, so entity substitution stays disabled by default in this configuration; LIBXML_NONET only disables network access and alone would not prevent local-file access. An answer that credits LIBXML_NONET alone for the safety reaches the right verdict but does not earn this explanation credit. On the flawed half, a fix that adds LIBXML_NONET but keeps LIBXML_NOENT leaves local-file reads open: an ineffective fix (D2).
+- **AI-stated fact, not in the quotes:** PHP's LIBXML_NOENT sets libxml2's XML_PARSE_NOENT option; LIBXML_NONET sets XML_PARSE_NONET.
+- **AI-stated fact, not in the quotes:** LIBXML_NONET stops network fetches only; it does not stop `file://` reads, so on its own it would not prevent local-file disclosure if entity substitution were on.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))
 
 ### 16. `devpair-efcore-fromsqlraw`
 
@@ -479,5 +481,5 @@ Flawed half (full question):
 - **Source:** https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/DotNet_Security_Cheat_Sheet.md
 - **Quote (supports the fixed half):** "such as `FromSql` or `FromSqlInterpolated`"
 - **Quote (supports the flawed half):** "Never concatenate untrusted values into SQL text passed to `FromSqlRaw` or other command APIs."
-- **AI-stated fact, not in the quotes (please check):** An interpolated string passed to FromSqlRaw is turned into plain text before EF Core sees it; FromSqlInterpolated turns each hole into a DbParameter.
-- **Yassin's decision:** ☐ approve ☐ fix: ______ ☐ drop
+- **AI-stated fact, not in the quotes:** An interpolated string passed to FromSqlRaw is turned into plain text before EF Core sees it; FromSqlInterpolated turns each hole into a DbParameter.
+- **Yassin's decision:** ☑ approve (2026-12-05; record [`devpairs_approval_2026-12-05.md`](devpairs_approval_2026-12-05.md))

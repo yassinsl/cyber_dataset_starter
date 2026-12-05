@@ -100,11 +100,13 @@
    e.g. dev-01: "We encrypt customers' API tokens with one 256-bit AES key from our sec…" -> key: devpair-aesgcm-nonce-fixed
    e.g. dev-02: "This pod resizes product images taken from a queue. It never calls the…" -> key: devpair-k8s-sa-token-mount-fixed
    e.g. dev-03: "Our .NET Framework 4.8 service imports supplier price lists uploaded a…" -> key: devpair-xxe-dotnet-dtd-fixed
+   wrote devpairs_dryrun_inputs.jsonl and devpairs_dryrun_key.jsonl to /tmp/claude-501/-Users-mac-vibeguard/18c0000f-2122-4e2b-a6d4-855a219060f0/scratchpad/dryrun2
 7. Revision r2 (the four pairs rewritten on Yassin's request of 2026-12-05)
    devpair-aesgcm-nonce               changed line: nonce = os.urandom(12)                         | quotes from the new pages: 3 | ok
    devpair-rls-update-withcheck       changed line: with check ( (select auth.uid()) = user_id );  | quotes from the new pages: 3 | ok
    devpair-column-select-grant        changed line: grant select (id, display_name) on public.memb | quotes from the new pages: 2 | ok
    devpair-xxe-php-noent              changed line: $feed = simplexml_load_string($xml, 'SimpleXML | quotes from the new pages: 3 | ok
-   pairs still at the first draft: 12; approved: 0
+   pairs still at the first draft: 12; rows marked approved inside the data file: 0
+   approval record (Yassin, 2026-12-05): applies: data file is byte-identical to the approved revision
 
 RESULT: all checks passed

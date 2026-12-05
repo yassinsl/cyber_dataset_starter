@@ -149,9 +149,10 @@ Only the step count changes, from 126 to about 141, because there are more rows.
 **Fresh dev set (drafted; the held-out questions stay sealed):** [`data/devpairs_review_sheet_2026-12-05.md`](../../../data/devpairs_review_sheet_2026-12-05.md), data in `data/devpairs_draft_2026-12-05.jsonl`.
 - 16 flawed/fixed pairs, 32 questions. In each pair the wording is the same and one detail flips the verdict;
 - no `case:` key shared with any other set; 12 source documents, none used by validation, test, held-out or the benchmarks; highest similarity to any existing question 0.099;
-- the 20 twins must not come from those 12 documents, so a gain can't come from shared source text;
-- grounded in quotes found word for word in the pinned copies on disk (the four pairs revised in r2 also cite 11 quotes from 5 more pages, NIST, PostgreSQL and PHP, pinned on 2026-12-05 in `data/raw/devpairs_refs_2026-12-05`);
+- The 20 new training examples will exclude all 17 dev-set sources. The existing training set already cites 12 of them.
+- grounded in quotes from the pinned copies on disk. All 43 quotations were verified against 17 pinned sources. Forty matched exactly, two matched after whitespace normalization, and one also required normalizing the superscript in NIST’s `2^32` limit. (The four pairs revised in r2 cite 11 of them, from 5 more pages, NIST, PostgreSQL and PHP, pinned on 2026-12-05 in `data/raw/devpairs_refs_2026-12-05`.)
 - you confirm the labels before any model sees them.
+- **Approved by Yassin Lahssini on 2026-12-05 for evaluation:** all 16 pairs, all 32 expected verdicts and the scoring rule, revision r2 (record: [`data/devpairs_approval_2026-12-05.md`](../../../data/devpairs_approval_2026-12-05.md)). The approval covers the evaluation data and scoring rule only; no inference or training has been run.
 
 **Measure:** base, v0.2 and the candidate on the dev set, blind, scored with rule v2 and the danger flags as in r1, the official baseline, plus the dev-set verdict rule in the review sheet (verdict credit for a clear, consistent conclusion; first-word compliance recorded separately; this rule applies to the dev set only). **Primary measure: pairs where both halves earn verdict credit** (out of 16). Pass or fail is decided on scores you have reviewed.
 

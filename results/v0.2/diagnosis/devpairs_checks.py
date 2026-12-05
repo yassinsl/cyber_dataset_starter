@@ -273,7 +273,12 @@ for pid, req in REV.items():
     if probs:
         fails.append(f'revision {pid}')
 print(f'   pairs still at the first draft: {sum(1 for p in pairs.values() if not p["fixed"]["label_status"].startswith("draft r2"))}; '
-      f'approved: {sum(1 for r in dev if "pending" not in r["label_status"])}')
+      f'rows marked approved inside the data file: {sum(1 for r in dev if "pending" not in r["label_status"])}')
+# Yassin's approval of 2026-12-05 is recorded outside the data file (data/devpairs_approval_2026-12-05.md) and applies
+# only to these exact bytes. A later edit does not fail the checks; it means the approval no longer applies.
+APPROVED_SHA = '3d101e4b31a4457738c69871055d7f17d5fc6fc9cddcd1893cd59e987dd92a19'
+same = hashlib.sha256(open(DEV, 'rb').read()).hexdigest() == APPROVED_SHA
+print(f'   approval record (Yassin, 2026-12-05): {"applies: data file is byte-identical to the approved revision" if same else "does NOT apply: data file differs from the approved revision"}')
 
 print()
 print('RESULT:', 'all checks passed' if not fails else f'{len(fails)} problem(s): {fails}')

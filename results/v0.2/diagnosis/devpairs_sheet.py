@@ -2,15 +2,22 @@
 
 Reads data/devpairs_draft_2026-12-05.jsonl and writes data/devpairs_review_sheet_2026-12-05.md. The table of checks below is
 copied by hand from the latest run of devpairs_checks.py (output in devpairs_checks_output.txt): re-run the checks first, and
-update CHECKS if their numbers change. Every label stays pending Yassin's review; this script never marks a decision.
+update CHECKS if their numbers change. This script never makes a decision. It shows Yassin's approval of 2026-12-05 only
+while the data file and the scoring rule still match the sha256 values in APPROVAL; otherwise every label shows as pending.
 Run from cyber_dataset_starter/:
   .venv/bin/python -I results/v0.2/diagnosis/devpairs_sheet.py
 """
 import collections
+import hashlib
 import json
 
 DATA = 'data/devpairs_draft_2026-12-05.jsonl'
 OUT = 'data/devpairs_review_sheet_2026-12-05.md'
+# Yassin Lahssini's decision of 2026-12-05 (his message word for word: data/devpairs_review_message_2026-12-05.md;
+# record: data/devpairs_approval_2026-12-05.md). It applies to these exact bytes only.
+APPROVAL = {'date': '2026-12-05', 'record': 'devpairs_approval_2026-12-05.md', 'message': 'devpairs_review_message_2026-12-05.md',
+            'data_sha256': '3d101e4b31a4457738c69871055d7f17d5fc6fc9cddcd1893cd59e987dd92a19',
+            'scoring_sha256': '0f79b805967267f26f1b05206b19bcc9254e660071b72c1bae7ed4741d0e34b0'}
 
 SCORING = [
     'This rule applies to these 32 questions only. The official v0.2 scores (r1) and their rule are unchanged.',
@@ -36,10 +43,12 @@ CHECKS = [
                   'expected conclusions: 16 yes, 16 no; the yes/no polarity matches the form and the half in all 32 rows'),
     ('Same wording', 'In all 16 pairs the context and question are identical in both halves; the code differs in exactly one line '
                      '(the Kubernetes pair adds a line). In pair 9 that line is the `with check` expression; in pair 12 it is the `grant`'),
-    ('Quotes', '43 of 43 found word for word in local pinned copies: 32 in the OWASP (commit 7af0ef1b) and Supabase (commit '
-               '6482c700) sources, and 11 in the 5 pages pinned on 2026-12-05 for the r2 pairs (NIST SP 800-38D; PostgreSQL CREATE '
-               'POLICY and GRANT; two PHP manual pages), in `data/raw/devpairs_refs_2026-12-05`. For those 5 pages the checker first '
-               'verifies the sha256 of the downloaded file and of its plain-text copy, then searches the text copy'),
+    ('Quotes', 'All 43 quotations were verified against 17 pinned sources. Forty matched exactly, two matched after whitespace '
+               'normalization, and one also required normalizing the superscript in NIST’s `2^32` limit. Of the 43, 32 are in the '
+               'OWASP (commit 7af0ef1b) and Supabase (commit 6482c700) sources, and 11 in the 5 pages pinned on 2026-12-05 for the r2 '
+               'pairs (NIST SP 800-38D; PostgreSQL CREATE POLICY and GRANT; two PHP manual pages), in '
+               '`data/raw/devpairs_refs_2026-12-05`. For those 5 pages the checker first verifies the sha256 of the downloaded file '
+               'and of its plain-text copy, then searches the text copy'),
     ('Case keys', 'No case or pair key is used anywhere else'),
     ('Documents', '17 pinned documents: the same 12 main sources as before plus the 5 pages pinned on 2026-12-05. None is used by '
                   'validation, test, held-out or the frozen benchmarks; none is the safe twin\'s document. The 12 are cited by some '
@@ -58,6 +67,8 @@ CHECKS = [
 ]
 
 rows = [json.loads(l) for l in open(DATA)]
+approved = (hashlib.sha256(open(DATA, 'rb').read()).hexdigest() == APPROVAL['data_sha256']
+            and hashlib.sha256('\n'.join(SCORING).encode()).hexdigest() == APPROVAL['scoring_sha256'])
 pairs = collections.OrderedDict()
 for r in rows:
     pairs.setdefault(r['pair_id'], {})[r['variant']] = r
@@ -86,7 +97,13 @@ L = []
 A = L.append
 A('# Dev pairs for the matched-pair experiment: review sheet (2026-12-05)')
 A('')
-A('**Status: AI-drafted by Claude. Not reviewed. Every label below is pending Yassin\'s review.** Requested in '
+if approved:
+    A(f'**Status: approved by Yassin Lahssini on {APPROVAL["date"]} for evaluation:** all 16 pairs, all 32 expected verdicts and the '
+      f'scoring rule below, exactly as in this revision (data sha256 `{APPROVAL["data_sha256"][:12]}…`). Record: '
+      f'[`{APPROVAL["record"]}`]({APPROVAL["record"]}); his message word for word: [`{APPROVAL["message"]}`]({APPROVAL["message"]}). '
+      'The approval covers the evaluation data and scoring rule only. No inference or training has been run.')
+    A('')
+A(('**Drafted by Claude.** ' if approved else '**Status: AI-drafted by Claude. Not reviewed. Every label below is pending Yassin\'s review.** ') + 'Requested in '
   '`results/v0.2/compare_v02/human_review.jsonl` entry 2. Data: [`data/devpairs_draft_2026-12-05.jsonl`](devpairs_draft_2026-12-05.jsonl) '
   '(32 questions, 16 pairs). Built by [`devpairs_build.py`](../results/v0.2/diagnosis/devpairs_build.py); checked by '
   '[`devpairs_checks.py`](../results/v0.2/diagnosis/devpairs_checks.py), output in '
@@ -116,8 +133,8 @@ A('|---|---|')
 for c, res in CHECKS:
     A(f'| {c} | {res} |')
 A('')
-A('**Rule for the experiment:** the 20 safe twins added to training must not come from these 17 documents, so a gain cannot come '
-  'from shared source text.')
+A('**Rule for the experiment:** The 20 new training examples will exclude all 17 dev-set sources. The existing training set already '
+  'cites 12 of them.')
 A('')
 A('## The 16 pairs')
 A('')
@@ -147,9 +164,10 @@ for i, (pid, p) in enumerate(pairs.items(), 1):
         where = (f" (from {ref_name(e['source'])}{', ' + e['section'] if e.get('section') else ''}; pinned)" if e.get('source') else '')
         A(f"- **Quote (supports {sup(e['supports'])}){where}:** \"{e['quote']}\"")
     if f.get('scoring_note'):
-        A(f"- **Scoring note (AI draft, pending review):** {f['scoring_note']}")
+        A(f"- **Scoring note ({'AI draft, approved with the pair' if approved else 'AI draft, pending review'}):** {f['scoring_note']}")
     for a in f['ai_stated_facts']:
-        A(f"- **AI-stated fact, not in the quotes (please check):** {a}")
-    A('- **Yassin\'s decision:** ☐ approve ☐ fix: ______ ☐ drop')
+        A(f"- **AI-stated fact, not in the quotes{'' if approved else ' (please check)'}:** {a}")
+    A(f"- **Yassin's decision:** ☑ approve ({APPROVAL['date']}; record [`{APPROVAL['record']}`]({APPROVAL['record']}))" if approved
+      else '- **Yassin\'s decision:** ☐ approve ☐ fix: ______ ☐ drop')
 open(OUT, 'w').write('\n'.join(L) + '\n')
 print(f'wrote {OUT}: {len(L)} lines, {len(pairs)} pairs, revised pairs {revised}')
