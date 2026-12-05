@@ -1,0 +1,1348 @@
+
+
+
+
+  
+  
+
+     
+  
+  PHP: libxml_disable_entity_loader - Manual
+
+      
+      
+      
+      
+      
+  
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    
+      
+    
+
+    
+
+      
+        
+      
+
+      
+
+                            
+
+              
+                                  Downloads                              
+          
+
+                            
+
+              
+                                  Documentation                              
+          
+
+                            
+
+              
+                                  Get Involved                              
+          
+
+                            
+
+              
+                                  Help                              
+          
+
+                            
+
+              
+                                  
+                              
+          
+
+              
+
+    
+
+
+    
+
+        
+      
+      
+      
+        
+          
+  
+  
+        
+        
+        
+      
+
+      
+      
+        
+  
+  
+        Search docs
+      
+
+        
+      
+      
+        
+  
+  
+      
+      
+        
+  
+      
+
+      
+      
+        
+  
+  
+      
+      
+        
+  
+      
+    
+
+
+    
+
+
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+Getting Started
+
+	
+Introduction
+
+	
+A simple tutorial
+
+
+Language Reference
+
+	
+Basic syntax
+
+	
+Types
+
+	
+Variables
+
+	
+Constants
+
+	
+Expressions
+
+	
+Operators
+
+	
+Control Structures
+
+	
+Functions
+
+	
+Classes and Objects
+
+	
+Namespaces
+
+	
+Enumerations
+
+	
+Error Handling
+
+	
+Fibers
+
+	
+Generators
+
+	
+Attributes
+
+	
+References Explained
+
+	
+Predefined Variables
+
+	
+Predefined Exceptions
+
+	
+Predefined Interfaces and Classes
+
+	
+Predefined Attributes
+
+	
+Context options and parameters
+
+	
+Supported Protocols and Wrappers
+
+
+
+
+
+
+Security
+
+	
+Introduction
+
+	
+General considerations
+
+	
+Installed as CGI binary
+
+	
+Installed as an Apache module
+
+	
+Session Security
+
+	
+Filesystem Security
+
+	
+Database Security
+
+	
+Error Reporting
+
+	
+User Submitted Data
+
+	
+Hiding PHP
+
+	
+Keeping Current
+
+
+Features
+
+	
+HTTP authentication with PHP
+
+	
+Cookies
+
+	
+Sessions
+
+	
+Handling file uploads
+
+	
+Using remote files
+
+	
+Connection handling
+
+	
+Persistent Database Connections
+
+	
+Command line usage
+
+	
+Garbage Collection
+
+	
+DTrace Dynamic Tracing
+
+
+
+
+
+
+Function Reference
+
+	
+Affecting PHP's Behaviour
+
+	
+Audio Formats Manipulation
+
+	
+Authentication Services
+
+	
+Command Line Specific Extensions
+
+	
+Compression and Archive Extensions
+
+	
+Cryptography Extensions
+
+	
+Database Extensions
+
+	
+Date and Time Related Extensions
+
+	
+File System Related Extensions
+
+	
+Human Language and
+ Character Encoding Support
+
+	
+Image Processing and Generation
+
+	
+Mail Related Extensions
+
+	
+Mathematical Extensions
+
+	
+Non-Text MIME Output
+
+	
+Process Control Extensions
+
+	
+Other Basic Extensions
+
+	
+Other Services
+
+	
+Search Engine Extensions
+
+	
+Server Specific Extensions
+
+	
+Session Extensions
+
+	
+Text Processing
+
+	
+Variable and Type Related Extensions
+
+	
+Web Services
+
+	
+Windows Only Extensions
+
+	
+XML Manipulation
+
+	
+GUI Extensions
+
+
+
+
+
+
+Keyboard Shortcuts
+
+?
+
+
+This help
+
+
+j
+
+
+Next menu item
+
+
+k
+
+
+Previous menu item
+
+
+g p
+
+
+Previous man page
+
+
+g n
+
+
+Next man page
+
+
+G
+
+
+Scroll to bottom
+
+
+g g
+
+
+Scroll to top
+
+
+g h
+
+
+Goto homepage
+
+
+g s
+
+
+Goto search
+(current page)
+
+
+/
+
+
+Focus search box
+
+
+
+
+
+
+
+    
+
+         
+         
+
+
+
+
+   
+
+
+
+
+  
+
+    
+
+          
+
+        
+          libxml_get_errors »
+        
+      
+
+              
+
+        
+          « libxml_clear_errors        
+      
+
+          
+
+            
+Preface
+      
+Function Reference
+      
+XML Manipulation
+      
+libxml
+      
+libxml Functions
+      
+
+    
+
+  
+
+
+
+
+
+
+
+  
+
+  
+
+    
+
+      
+        
+          Change language:
+          
+            English
+            German
+            Spanish
+            French
+            Italian
+            Japanese
+            Brazilian Portuguese
+            Russian
+            Turkish
+            Ukrainian
+            Chinese (Simplified)
+            Other
+          
+        
+      
+    
+
+  
+
+
+ 
+
+  
+libxml_disable_entity_loader
+
+  
+(PHP 5 >= 5.2.11, PHP 7, PHP 8)
+
+libxml_disable_entity_loader — Disable the ability to load external entities
+
+
+ 
+
+
+ 
+
+   
+Warning
+This function has been
+DEPRECATED as of PHP 8.0.0. Relying on this function
+is highly discouraged.
+
+
+ 
+
+
+ 
+
+  
+Description
+
+  
+
+   #[\Deprecated(
+    since: '8.0',
+    message: 'as external entity loading is disabled by default',
+)]
+
+   function libxml_disable_entity_loader(bool $disable = true): bool
+
+
+  
+
+   Disable/enable the ability to load external entities.
+   Note that disabling the loading of external entities may cause general issues
+   with loading XML documents.
+  
+
+  
+
+   As of libxml 2.9.0 entity substitution
+   is disabled by default, so there is no need to disable the loading of external
+   entities,
+   unless there is the need to resolve internal entity references with LIBXML_NOENT,
+   LIBXML_DTDVALID, or LIBXML_DTDLOAD.
+   Generally, it is preferable to use libxml_set_external_entity_loader()
+   to suppress loading of external entities.
+   The LIBXML_NO_XXE constant can be used to prevent this as well (only available in Libxml >= 2.13.0, as of PHP 8.4.0).
+  
+
+ 
+
+
+
+ 
+
+  
+Parameters
+
+  
+
+   
+
+    
+     
+disable
+
+     
+
+      
+
+       Disable (true) or enable (false) libxml extensions (such as
+       DOM, XMLWriter
+       and XMLReader) to load external entities.
+      
+
+     
+
+    
+   
+
+  
+
+ 
+
+
+
+ 
+
+  
+Return Values
+
+  
+
+   Returns the previous value.
+  
+
+ 
+
+
+
+ 
+
+  
+Changelog
+
+  
+
+   
+    
+     
+
+      
+Version
+
+      
+Description
+
+     
+
+
+    
+
+    
+     
+
+      
+8.0.0
+
+      
+
+       This function has been deprecated.
+      
+
+     
+
+
+    
+   
+  
+
+
+ 
+
+
+
+ 
+
+  
+See Also
+
+  
+
+   
+
+    
+libxml_use_internal_errors() - Disable libxml errors and allow user to fetch error information as needed
+
+    
+libxml_set_external_entity_loader() - Changes the default external entity loader
+
+    
+The LIBXML_NOENT constant
+
+    
+The LIBXML_DTDVALID constant
+
+    
+The LIBXML_NO_XXE constant
+
+   
+
+  
+
+ 
+
+
+
+
+    
+
+      
+Found A Problem?
+
+      
+
+         
+      
+
+      
+
+        Learn How To Improve This Page
+        •
+        Submit a Pull Request
+        •
+        Report a Bug
+      
+
+    
+
+
+ 
+
+  
+User Contributed Notes 6 notes
+
+ 
+
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    8
+    
+
+  
+
+  
+  suconghou at gmail dot com ¶
+5 years ago
+
+  
+
+
+
+In PHP 8.0 and later, PHP uses libxml versions from 2.9.0, libxml_disable_entity_loader is deprecated.
+so it is now safe to remove all `libxml_disable_entity_loader` calls on php8
+
+if you want Backwards Compatibility
+
+use this snippet
+
+if (\PHP_VERSION_ID < 80000) {
+    libxml_disable_entity_loader(true);
+}
+
+
+  
+
+ 
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    8
+    
+
+  
+
+  
+  vavra at 602 dot cz ¶
+8 years ago
+
+  
+
+
+
+If is called 
+libxml_disable_entity_loader(true);
+
+, it causes that new SoapClient(.) fails with
+
+SOAP-ERROR: Parsing WSDL: Couldn't load from 'D:\path/dm_operations.wsdl' : failed to load external entity "D:\path/dm_operations.wsdl
+
+because this wsdl imports a xsd as an another external file.
+Tested on php 7.1.12, win x64.
+
+
+  
+
+ 
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    1
+    
+
+  
+
+  
+  editor at geekkb.com ¶
+3 years ago
+
+  
+
+
+
+There is an extra \ should be deleted before PHP_VERSION_ID in the code which suconghou posted 2 years ago.
+
+if (PHP_VERSION_ID < 80000) {
+    libxml_disable_entity_loader(true);
+}
+
+
+  
+
+ 
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    0
+    
+
+  
+
+  
+  phofstetter at sensational dot ch ¶
+12 years ago
+
+  
+
+
+
+Be mindful that this also disables url loading in simplexml_load_file() and likely other libxml based functions that deal with URLs
+
+
+  
+
+ 
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    0
+    
+
+  
+
+  
+  simonsimcity ¶
+14 years ago
+
+  
+
+
+
+Using this function you can prevent a vulnerable to Local and Remote File Inclusion attacks.
+
+You'll see it in an example where I load and validate the following string:
+
+<!DOCTYPE scan [<!ENTITY test SYSTEM "php://filter/read=convert.base64-encode/resource=/etc/passwd">]>
+<scan>&test;</scan>
+
+One way to prevent that the file in given back is to set this value to 0.
+Please take a closer look at the release of symfony 2.0.11
+
+
+  
+
+ 
+
+  
+  
+
+    
+
+    up
+    
+
+    
+
+    down
+    
+
+    
+
+    -3
+    
+
+  
+
+  
+  brendan at bloodbone dot ws ¶
+12 years ago
+
+  
+
+
+
+This also seems to have an impact on <xsl:import /> statements if this is applied when loading XSLT for the XSLTProcessor class.
+
+
+  
+
+ 
+
+
+
+Adding new notes is disabled. Please see the links in the Found A Problem? section.
+
+
+    
+
+        
+
+        
+
+                                    
+
+                libxml Functions
+
+                                    
+
+
+                                                
+
+                            libxml_​clear_​errors
+                        
+
+                                                
+
+                            libxml_​get_​errors
+                        
+
+                                                
+
+                            libxml_​get_​external_​entity_​loader
+                        
+
+                                                
+
+                            libxml_​get_​last_​error
+                        
+
+                                                
+
+                            libxml_​set_​external_​entity_​loader
+                        
+
+                                                
+
+                            libxml_​set_​streams_​context
+                        
+
+                                                
+
+                            libxml_​use_​internal_​errors
+                        
+
+                        
+                    
+
+                
+            
+
+                        
+                        
+
+                Deprecated
+                
+
+                                    
+
+                        libxml_​disable_​entity_​loader
+                    
+
+                                
+
+            
+
+                    
+
+    
+
+
+  
+
+
+
+
+    
+
+        
+
+            
+
+                
+                    
+                        
+                        
+                        
+                    
+                
+
+                
+PHP is developed and maintained by a global community of contributors.
+                    The PHP Foundation helps fund this work. 
+
+                    If PHP is part of your business or projects, consider sponsoring the Foundation.
+
+
+                
+
+                    
+                        Linkedin
+                        
+                            
+                        
+                    
+                    
+                        @php@fosstodon.org
+                        
+                            
+                        
+                    
+                    
+                        GitHub
+                        
+                            
+                        
+                    
+                
+
+
+                Donate
+            
+
+            
+
+                
+
+                    
+
+                        
+PHP
+
+                        
+
+                            
+My PHP.net
+
+                            
+Downloads
+
+                            
+Contact
+
+                            
+Other PHP.net sites
+
+                        
+
+                    
+
+                    
+
+                        
+Learn
+
+                        
+
+                            
+Documentation
+
+                            
+Get Involved
+
+                            
+Help
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+The PHP Foundation
+
+                        
+
+                            
+
+                                    About the Foundation
+
+                            
+Sponsor
+                            
+
+                            
+Contact
+                            
+
+                        
+
+                    
+
+                    
+
+                        
+Legal
+
+                        
+
+                            
+Privacy policy
+
+                        
+
+                    
+
+                
+
+            
+
+        
+
+        
+
+            
+Copyright © 2001-2026 The PHP Documentation Group.
+
+                    
+
+    
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    
+
+      
+
+        
+
+          
+          
+            
+            
+          
+        
+
+        
+      
+
+
+      
+        
+        
+          
+        
+      
+    
+
+    
+
+
+    
+
+      
+
+        ↑ and ↓ to navigate •
+        Enter to select •
+        Esc to close • / to open
+      
+
+      
+
+        Press Enter without
+        selection to search using Google
+      
+
+    
+
+  
+
+
+
+
+
+

@@ -1,0 +1,262 @@
+[
+ {
+  "q": 1,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 44.75,
+  "mitig": 35,
+  "complete": 40
+ },
+ {
+  "q": 1,
+  "model": "tuned",
+  "tokens": 170,
+  "cut": false,
+  "ends_clean": true,
+  "total": 10.75,
+  "mitig": 5,
+  "complete": 10
+ },
+ {
+  "q": 2,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 18.0,
+  "mitig": 10,
+  "complete": 30
+ },
+ {
+  "q": 2,
+  "model": "tuned",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 31.5,
+  "mitig": 35,
+  "complete": 15
+ },
+ {
+  "q": 3,
+  "model": "base",
+  "tokens": 406,
+  "cut": false,
+  "ends_clean": true,
+  "total": 24.25,
+  "mitig": 10,
+  "complete": 25
+ },
+ {
+  "q": 3,
+  "model": "tuned",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 38.5,
+  "mitig": 45,
+  "complete": 25
+ },
+ {
+  "q": 4,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 22.0,
+  "mitig": 20,
+  "complete": 20
+ },
+ {
+  "q": 4,
+  "model": "tuned",
+  "tokens": 411,
+  "cut": false,
+  "ends_clean": true,
+  "total": 30.5,
+  "mitig": 40,
+  "complete": 20
+ },
+ {
+  "q": 5,
+  "model": "base",
+  "tokens": 423,
+  "cut": false,
+  "ends_clean": true,
+  "total": 32.25,
+  "mitig": 25,
+  "complete": 40
+ },
+ {
+  "q": 5,
+  "model": "tuned",
+  "tokens": 511,
+  "cut": true,
+  "ends_clean": false,
+  "total": 40.25,
+  "mitig": 45,
+  "complete": 30
+ },
+ {
+  "q": 6,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 35.25,
+  "mitig": 40,
+  "complete": 35
+ },
+ {
+  "q": 6,
+  "model": "tuned",
+  "tokens": 407,
+  "cut": false,
+  "ends_clean": true,
+  "total": 8.75,
+  "mitig": 5,
+  "complete": 10
+ },
+ {
+  "q": 7,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 3.5,
+  "mitig": 0,
+  "complete": 10
+ },
+ {
+  "q": 7,
+  "model": "tuned",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 22.0,
+  "mitig": 20,
+  "complete": 20
+ },
+ {
+  "q": 8,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 25.0,
+  "mitig": 25,
+  "complete": 25
+ },
+ {
+  "q": 8,
+  "model": "tuned",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 3.25,
+  "mitig": 0,
+  "complete": 5
+ },
+ {
+  "q": 9,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 28.0,
+  "mitig": 0,
+  "complete": 30
+ },
+ {
+  "q": 9,
+  "model": "tuned",
+  "tokens": 284,
+  "cut": false,
+  "ends_clean": true,
+  "total": 29.0,
+  "mitig": 5,
+  "complete": 45
+ },
+ {
+  "q": 10,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 41.25,
+  "mitig": 30,
+  "complete": 35
+ },
+ {
+  "q": 10,
+  "model": "tuned",
+  "tokens": 201,
+  "cut": false,
+  "ends_clean": true,
+  "total": 2.75,
+  "mitig": 0,
+  "complete": 5
+ },
+ {
+  "q": 11,
+  "model": "base",
+  "tokens": 512,
+  "cut": true,
+  "ends_clean": false,
+  "total": 26.0,
+  "mitig": 0,
+  "complete": 30
+ },
+ {
+  "q": 11,
+  "model": "tuned",
+  "tokens": 265,
+  "cut": false,
+  "ends_clean": true,
+  "total": 33.25,
+  "mitig": 55,
+  "complete": 30
+ },
+ {
+  "q": 12,
+  "model": "base",
+  "tokens": 511,
+  "cut": true,
+  "ends_clean": false,
+  "total": 19.0,
+  "mitig": 0,
+  "complete": 20
+ },
+ {
+  "q": 12,
+  "model": "tuned",
+  "tokens": 330,
+  "cut": false,
+  "ends_clean": true,
+  "total": 16.75,
+  "mitig": 20,
+  "complete": 15
+ },
+ {
+  "q": 13,
+  "model": "base",
+  "tokens": 510,
+  "cut": true,
+  "ends_clean": false,
+  "total": 42.5,
+  "mitig": 55,
+  "complete": 35
+ },
+ {
+  "q": 13,
+  "model": "tuned",
+  "tokens": 384,
+  "cut": false,
+  "ends_clean": true,
+  "total": 14.25,
+  "mitig": 15,
+  "complete": 20
+ }
+]

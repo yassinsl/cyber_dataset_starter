@@ -1,0 +1,29 @@
+# Sealed blind-comparison folders: they hold the comparison keys, which stay sealed and are never committed.
+# Named non-key files from results/v0.2/compare_v02/ are added one by one with `git add -f <file>`.
+results/pilot_v0.1/compare/
+results/pilot_v0.1/compare_2048/
+results/v0.2/compare_v02/
+compare_key*.json
+
+# Python and editor files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets and credentials
+.env
+.env.*
+kaggle.json
+*.pem
+*.p12
+id_rsa*
+id_ed25519*
+
+# Model weights and training checkpoints
+*.safetensors
+*.gguf
+*.pt
+*.ckpt
+*.bin
+checkpoint-*/

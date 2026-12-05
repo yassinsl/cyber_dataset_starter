@@ -1,0 +1,14 @@
+{
+ "rfc9068.txt": {
+  "url": "https://www.rfc-editor.org/rfc/rfc9068.txt",
+  "retrieved_at": "2026-12-02",
+  "sha256": "68d3ff3910c0f2340fd7b93b430e00053da845b6eebe095ebef0c8bfda5e14c5",
+  "note": "Unmodified copy of the RFC text, kept so the held-out evidence quotes can be re-checked."
+ },
+ "rfc8725.txt": {
+  "url": "https://www.rfc-editor.org/rfc/rfc8725.txt",
+  "retrieved_at": "2026-12-02",
+  "sha256": "737b7013a2495dcfd5481cf4c57c87e2455d537c4cec1140c9096a71fcef0812",
+  "note": "Unmodified copy of the RFC text, kept so the held-out evidence quotes can be re-checked."
+ }
+}

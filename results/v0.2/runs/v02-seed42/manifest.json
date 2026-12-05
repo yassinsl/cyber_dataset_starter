@@ -1,0 +1,14 @@
+{
+  "data_sha256": {
+    "train": "c947b60353cf9fa7dc98cc08c77576944c452223b643fd3e3239fc1a65e4ec9e",
+    "validation": "6299d369e99a9bc7750ea710a367094420e83a49fa202f303b7646d94ecf0256"
+  },
+  "smoke_only": false,
+  "chat_template_sha256": "2e2d2512cfe46af53dc1eed45368ecaab26ac4461c480e6b69fe571cf0ceaa75",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.20.2",
+  "optimizer_steps": 126,
+  "warmup_steps": 4
+}

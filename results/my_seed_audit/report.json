@@ -1,0 +1,14 @@
+{
+  "mode": "audit",
+  "input_sha256": "3c02daebc739b6663eb791d64a5b747fe8330881ec16c0c7bf6b6839e7402625",
+  "valid": 20,
+  "benchmark_records_checked": 0,
+  "limitations": [
+    "No semantic truth verifier",
+    "Regex PII screen is incomplete",
+    "Lexical dedup does not catch all paraphrases",
+    "Human review required"
+  ],
+  "training_ready": false,
+  "rejected": 0
+}

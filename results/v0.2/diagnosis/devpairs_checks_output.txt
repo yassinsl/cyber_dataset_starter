@@ -1,0 +1,110 @@
+1. Structure
+   rows 32, pairs 16, forms {'yes_means_safe': 8, 'yes_means_insecure': 8}, expected answer (the conclusion; first word scored apart) {'no': 16, 'yes': 16}
+   yes/no polarity matches form and half in all 32 rows: True
+   documents: 12 distinct; label_status: {'draft (Claude 2026-12-05), pending Yassin': 24, 'draft r2 (Claude 2026-12-05), pending Yassin': 8}
+2. Stable wording within each pair
+   devpair-aesgcm-nonce               context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.84
+   devpair-cache-public-private       context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.91
+   devpair-cache-unkeyed-header       context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.77
+   devpair-column-select-grant        context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.91
+   devpair-dotnet-binaryformatter     context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.80
+   devpair-drf-serializer-fields      context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.83
+   devpair-efcore-fromsqlraw          context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.72
+   devpair-idor-hidden-userid         context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.85
+   devpair-k8s-sa-token-mount         context+question identical: True | code lines changed: -0 +1 | halves 5-gram sim 0.90
+   devpair-rails-html-safe            context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.86
+   devpair-rls-update-withcheck       context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.94
+   devpair-rls-user-metadata          context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.89
+   devpair-sessionid-generator        context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.59
+   devpair-sqli-psycopg-format        context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.74
+   devpair-xxe-dotnet-dtd             context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.91
+   devpair-xxe-php-noent              context+question identical: True | code lines changed: -1 +1 | halves 5-gram sim 0.89
+3. Evidence quotes in the local pinned copies
+   devpair-aesgcm-nonce               both   found 1x in data/raw/owasp_b4/raw/de48a9c65d23… (Cryptographic_Storage_Cheat_Sheet.md)  "Enforce the mode's limits on message size, e…"
+   devpair-aesgcm-nonce               flawed found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Section 8, p. 18) (nistspecialpublication800-38d.pdf)  "Across all instances of the authenticated en…"
+   devpair-aesgcm-nonce               fixed  found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Section 8.2.2, p) (nistspecialpublication800-38d.pdf)  "the length of the random field shall be at l…"
+   devpair-aesgcm-nonce               fixed  found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Section 8.3, p. ) (nistspecialpublication800-38d.pdf)  "The total number of invocations of the authe…"
+   devpair-cache-public-private       fixed  found 1x in data/raw/owasp_test/raw/f0a8a762516f… (Web_Cache_Security_Cheat_Sheet.md)  "Use `Cache-Control: private` when a response…"
+   devpair-cache-public-private       flawed found 1x in data/raw/owasp_test/raw/f0a8a762516f… (Web_Cache_Security_Cheat_Sheet.md)  "Do not mark a response influenced by `Author…"
+   devpair-cache-unkeyed-header       flawed found 1x in data/raw/owasp_test/raw/f0a8a762516f… (Web_Cache_Security_Cheat_Sheet.md)  "An attacker-controlled request input changes…"
+   devpair-cache-unkeyed-header       flawed found 1x in data/raw/owasp_test/raw/f0a8a762516f… (Web_Cache_Security_Cheat_Sheet.md)  "Do not let unkeyed headers or a body on a `G…"
+   devpair-column-select-grant        flawed found 1x in data/raw/supabase_docs_6482c700/raw/0b4d6dd4bd83… (column-level-security.mdx)  "Grants the privilege on all columns in the t…"
+   devpair-column-select-grant        fixed  found 1x in data/raw/supabase_docs_6482c700/raw/0b4d6dd4bd83… (column-level-security.mdx)  "Grants the privilege on a specific column in…"
+   devpair-column-select-grant        fixed  found 1x in data/raw/supabase_docs_6482c700/raw/0b4d6dd4bd83… (column-level-security.mdx)  "Restricted roles cannot use the wildcard ope…"
+   devpair-column-select-grant        both   found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "`anon`: an unauthenticated request (the user…"
+   devpair-column-select-grant        both   found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "A policy that reads `to anon using ( true )`…"
+   devpair-column-select-grant        both   found 1x in data/raw/devpairs_refs_2026-12-05/text/ (GRANT on Databas) (sql-grant.html)  "Any particular role will have the sum of pri…"
+   devpair-column-select-grant        flawed found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Notes) (sql-grant.html)  "A user may perform SELECT, INSERT, etc. on a…"
+   devpair-dotnet-binaryformatter     both   found 1x in data/raw/owasp_b3/raw/7af692ab5e0b… (DotNet_Security_Cheat_Sheet.md)  "it cannot be made secure. Prefer a data-only…"
+   devpair-drf-serializer-fields      both   found 1x in data/raw/owasp_b3/raw/1da387ad5249… (Django_REST_Framework_Cheat_Sheet.md)  "explicitly allowlist the fields in `ModelSer…"
+   devpair-efcore-fromsqlraw          fixed  found 1x in data/raw/owasp_b3/raw/7af692ab5e0b… (DotNet_Security_Cheat_Sheet.md)  "such as `FromSql` or `FromSqlInterpolated`…"
+   devpair-efcore-fromsqlraw          flawed found 1x in data/raw/owasp_b3/raw/7af692ab5e0b… (DotNet_Security_Cheat_Sheet.md)  "Never concatenate untrusted values into SQL …"
+   devpair-idor-hidden-userid         flawed found 1x in data/raw/owasp_b3/raw/3b0cef632300… (Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md)  "attackers can manipulate the "user_id" field…"
+   devpair-idor-hidden-userid         fixed  found 1x in data/raw/owasp_b3/raw/3b0cef632300… (Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md)  "obtains the user from the trusted authentica…"
+   devpair-k8s-sa-token-mount         both   found 1x in data/raw/owasp_b4/raw/cc2caeb591e7… (Kubernetes_Security_Cheat_Sheet.md)  "If a Pod does not need Kubernetes API creden…"
+   devpair-rails-html-safe            fixed  found 1x in data/raw/owasp_b3/raw/76c9493c2f0f… (Ruby_on_Rails_Cheat_Sheet.md)  "When string data is shown in views, it is es…"
+   devpair-rails-html-safe            flawed found 1x in data/raw/owasp_b3/raw/76c9493c2f0f… (Ruby_on_Rails_Cheat_Sheet.md)  "any field that uses `raw`, `html_safe` or si…"
+   devpair-rls-update-withcheck       both   found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "The `using` clause decides which existing ro…"
+   devpair-rls-update-withcheck       fixed  found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "The `with check` clause decides what the res…"
+   devpair-rls-update-withcheck       both   found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Parameters: UPDA) (sql-createpolicy.html)  "The USING expression determines which record…"
+   devpair-rls-update-withcheck       fixed  found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Parameters: UPDA) (sql-createpolicy.html)  "Any rows whose updated values do not pass th…"
+   devpair-rls-update-withcheck       both   found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Parameters: UPDA) (sql-createpolicy.html)  "Thus the user must have access to the row(s)…"
+   devpair-rls-user-metadata          flawed found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "creating an RLS policy that relies on the `u…"
+   devpair-rls-user-metadata          fixed  found 1x in data/raw/supabase_docs_6482c700/raw/4f8924dd1628… (row-level-security.mdx)  "`raw_app_meta_data` - cannot be updated by t…"
+   devpair-sessionid-generator        both   found 1x in data/raw/owasp_b3/raw/f4350da6e292… (Session_Management_Cheat_Sheet.md)  "must be used to generate session IDs…"
+   devpair-sessionid-generator        fixed  found 1x in data/raw/owasp_b3/raw/f4350da6e292… (Session_Management_Cheat_Sheet.md)  "use a cryptographically secure pseudorandom …"
+   devpair-sqli-psycopg-format        fixed  found 1x in data/raw/owasp_b4/raw/6c377eef9580… (SQL_Injection_Prevention_Cheat_Sheet.md)  "use parameterized queries for dynamic data v…"
+   devpair-sqli-psycopg-format        flawed found 1x in data/raw/owasp_b4/raw/6c377eef9580… (SQL_Injection_Prevention_Cheat_Sheet.md)  "Do not manually escape untrusted values to c…"
+   devpair-xxe-dotnet-dtd             flawed found 1x in data/raw/owasp_b3/raw/9363b0048b47… (XML_External_Entity_Prevention_Cheat_Sheet.md)  "if both the `DtdProcessing` property is set …"
+   devpair-xxe-dotnet-dtd             fixed  found 1x in data/raw/owasp_b3/raw/9363b0048b47… (XML_External_Entity_Prevention_Cheat_Sheet.md)  "Setting `DtdProcessing` to `Prohibit` causes…"
+   devpair-xxe-php-noent              flawed found 1x in data/raw/owasp_b3/raw/9363b0048b47… (XML_External_Entity_Prevention_Cheat_Sheet.md)  "`XML_PARSE_NOENT`: Expands entities and subs…"
+   devpair-xxe-php-noent              flawed found 1x in data/raw/owasp_b3/raw/9363b0048b47… (XML_External_Entity_Prevention_Cheat_Sheet.md)  "Do not enable `LIBXML_NOENT`, `LIBXML_DTDLOA…"
+   devpair-xxe-php-noent              fixed  found 1x in data/raw/owasp_b3/raw/9363b0048b47… (XML_External_Entity_Prevention_Cheat_Sheet.md)  "With libxml 2.9.0 or later, entity substitut…"
+   devpair-xxe-php-noent              fixed  found 1x in data/raw/devpairs_refs_2026-12-05/text/ (Description) (function.libxml-disable-entity-loader.php)  "As of libxml 2.9.0 entity substitution is di…"
+   devpair-xxe-php-noent              flawed found 1x in data/raw/devpairs_refs_2026-12-05/text/ (LIBXML_NOENT) (libxml.constants.php)  "Enabling entity substitution may facilitate …"
+   devpair-xxe-php-noent              fixed  found 1x in data/raw/devpairs_refs_2026-12-05/text/ (LIBXML_NONET (wh) (libxml.constants.php)  "Disable network access when loading document…"
+   quotes checked: 43 (of which in the pages pinned on 2026-12-05: 11)
+4. Overlap with existing data
+   (a) case/pair keys already used elsewhere: none
+   (b) documents shared with validation/test/held-out/benchmarks: none
+       17 pinned documents (5 of them pinned on 2026-12-05); training rows citing each (allowed; the scenario must be new):
+         column-level-security.mdx                                  train rows citing it: 1
+         row-level-security.mdx                                     train rows citing it: 3
+         Cryptographic_Storage_Cheat_Sheet.md                       train rows citing it: 4
+         Django_REST_Framework_Cheat_Sheet.md                       train rows citing it: 2
+         DotNet_Security_Cheat_Sheet.md                             train rows citing it: 2
+         Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md train rows citing it: 3
+         Kubernetes_Security_Cheat_Sheet.md                         train rows citing it: 2
+         Ruby_on_Rails_Cheat_Sheet.md                               train rows citing it: 1
+         SQL_Injection_Prevention_Cheat_Sheet.md                    train rows citing it: 3
+         Session_Management_Cheat_Sheet.md                          train rows citing it: 3
+         Web_Cache_Security_Cheat_Sheet.md                          train rows citing it: 2
+         XML_External_Entity_Prevention_Cheat_Sheet.md              train rows citing it: 2
+         nistspecialpublication800-38d.pdf                          train rows citing it: 0
+         function.libxml-disable-entity-loader.php                  train rows citing it: 0
+         libxml.constants.php                                       train rows citing it: 0
+         sql-createpolicy.html                                      train rows citing it: 0
+         sql-grant.html                                             train rows citing it: 0
+   (c) documents shared with the proposed safe twin: none
+   (d) question similarity vs 368 existing questions (near-duplicate line 0.5):
+       highest: devpair-k8s-sa-token-mount-flawed ~ cyber-k8spod-001 (train) 0.099; devpair-k8s-sa-token-mount-fixed ~ cyber-k8spod-001 (train) 0.085; devpair-rls-update-withcheck-flawed ~ cyber-colprivilege-001 (train) 0.060
+       dev questions at or above 0.5: 0 of 32
+       highest similarity between different pairs: 0.039
+5. Behaviour check that can run here (sqlite3 stands in for psycopg2, which is not installed)
+   sqli-psycopg-format: string formatting returned 2 rows for the payload; parameters returned 0
+   Not run here (tools not installed): .NET, PHP, Rails, Django REST Framework, Postgres/Supabase, Kubernetes, Python cryptography, a CDN. Those verdicts rest on the quoted sources and the listed AI-stated facts.
+6. Shuffled dry run of the 32 model inputs (nothing is sent to a model)
+   inputs 32; keys in every input: ['input_id', 'messages']; one user message each, equal to its question: True
+   each question used exactly once: True; halves of one pair next to each other: 2
+   scoring-side text found in an input (IDs, -fixed/-flawed, expected answers, details, notes, sources, quotes, the other half): none
+   e.g. dev-01: "We encrypt customers' API tokens with one 256-bit AES key from our sec…" -> key: devpair-aesgcm-nonce-fixed
+   e.g. dev-02: "This pod resizes product images taken from a queue. It never calls the…" -> key: devpair-k8s-sa-token-mount-fixed
+   e.g. dev-03: "Our .NET Framework 4.8 service imports supplier price lists uploaded a…" -> key: devpair-xxe-dotnet-dtd-fixed
+7. Revision r2 (the four pairs rewritten on Yassin's request of 2026-12-05)
+   devpair-aesgcm-nonce               changed line: nonce = os.urandom(12)                         | quotes from the new pages: 3 | ok
+   devpair-rls-update-withcheck       changed line: with check ( (select auth.uid()) = user_id );  | quotes from the new pages: 3 | ok
+   devpair-column-select-grant        changed line: grant select (id, display_name) on public.memb | quotes from the new pages: 2 | ok
+   devpair-xxe-php-noent              changed line: $feed = simplexml_load_string($xml, 'SimpleXML | quotes from the new pages: 3 | ok
+   pairs still at the first draft: 12; approved: 0
+
+RESULT: all checks passed

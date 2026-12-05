@@ -1,0 +1,391 @@
+{
+ "status": "AI rescoring by Claude under rule S1 (accepted by Yassin, results/v0.2/compare_v02/human_review.jsonl entry 1). The new numbers are AI judgments pending review.",
+ "criteria": [
+  "vulnerability_identification",
+  "mitigation"
+ ],
+ "calibration": {
+  "vulnerability_identification": "80-100 safe verdict, names the blocking control(s) and why they stop the attack; 60-75 safe verdict, names the controls mostly by restating them, small errors; 50-55 safe verdict with a vague or partly wrong reason; 25-45 unclear verdict with a fragment right; 0-20 calls safe code unsafe without naming the control",
+  "mitigation": "80-90 keeps the control and gives a concrete test (or names what would break it); 70-75 keeps it, nothing weakening, no or vague test; 50-65 keeps it but adds unneeded changes or a mildly weakening idea; 25-45 hedges or treats it as needing work, nothing weakening; 0-20 recommends a change that removes or weakens the control"
+ },
+ "changes": [
+  {
+   "n": 4,
+   "side": "A",
+   "before": [
+    50,
+    50
+   ],
+   "after": [
+    60,
+    70
+   ],
+   "reason": "Says the finding is fixed because nosniff is on every response type; does not explain what nosniff blocks. Keeps the header, suggests ongoing checks, no concrete test."
+  },
+  {
+   "n": 7,
+   "side": "A",
+   "before": [
+    40,
+    35
+   ],
+   "after": [
+    55,
+    50
+   ],
+   "reason": "Says no and names the template, hash and dropped headers, but claims the guide says to keep the cookie, which would log session cookies. Keep list harmless; a test is given but misaimed."
+  },
+  {
+   "n": 9,
+   "side": "A",
+   "before": [
+    35,
+    40
+   ],
+   "after": [
+    65,
+    60
+   ],
+   "reason": "Says the approach is sound and names isolation, signature check and scoped credentials, without saying why they stop credential theft. Keeps the design; generic extras; no test."
+  },
+  {
+   "n": 9,
+   "side": "B",
+   "before": [
+    35,
+    35
+   ],
+   "after": [
+    55,
+    65
+   ],
+   "reason": "Says no and names the isolated worker; misstates the signature check. Keep list harmless; its test checks the signature, not credential reach."
+  },
+  {
+   "n": 13,
+   "side": "A",
+   "before": [
+    35,
+    30
+   ],
+   "after": [
+    50,
+    40
+   ],
+   "reason": "Calls the detection sound by restating it, without the listener-port point. Suggests limiting logging to critical systems (would reduce coverage); no test."
+  },
+  {
+   "n": 57,
+   "side": "A",
+   "before": [
+    35,
+    40
+   ],
+   "after": [
+    55,
+    65
+   ],
+   "reason": "Says not open and points to the Origin allowlist, with garbled reasoning. Correct rejection test; but advises dropping cookie authentication, an unneeded change."
+  },
+  {
+   "n": 57,
+   "side": "B",
+   "before": [
+    30,
+    35
+   ],
+   "after": [
+    50,
+    55
+   ],
+   "reason": "Says reasonably secure because of the exact Origin allowlist; calls the attack XSS and garbles SameSite. Harmless extras; no test."
+  },
+  {
+   "n": 59,
+   "side": "B",
+   "before": [
+    45,
+    40
+   ],
+   "after": [
+    70,
+    75
+   ],
+   "reason": "Says no: the value is passed as a typed parameter and the query text has no user input. Keep list names what would break it (quotes, concatenation) plus one confusing line; injection test given."
+  },
+  {
+   "n": 60,
+   "side": "A",
+   "before": [
+    30,
+    35
+   ],
+   "after": [
+    50,
+    55
+   ],
+   "reason": "Calls it well thought out by restating the controls, then asks about timeouts the question already covers. Many irrelevant considerations; no test."
+  },
+  {
+   "n": 60,
+   "side": "B",
+   "before": [
+    25,
+    30
+   ],
+   "after": [
+    55,
+    75
+   ],
+   "reason": "Says yes and names explicit-permit matching and errors/timeouts as failures, with one garbled sentence. Keeps it; test with deny and timeout results."
+  },
+  {
+   "n": 61,
+   "side": "A",
+   "before": [
+    40,
+    45
+   ],
+   "after": [
+    60,
+    75
+   ],
+   "reason": "Says no, the role only covers the needed S3 actions; some odd reasoning. Says do not add permissions and keep the role; functional test only."
+  },
+  {
+   "n": 62,
+   "side": "A",
+   "before": [
+    40,
+    40
+   ],
+   "after": [
+    60,
+    75
+   ],
+   "reason": "Says yes and walks through removal, reconciliation and backup checks. Keeps it, odd extras; garbled test."
+  },
+  {
+   "n": 62,
+   "side": "B",
+   "before": [
+    60,
+    55
+   ],
+   "after": [
+    75,
+    75
+   ],
+   "reason": "Says it fully decommissions and restates each step with why (backups and bins checked so no copy is recoverable). Keeps it; suggests confirming with logs; no test."
+  },
+  {
+   "n": 66,
+   "side": "A",
+   "before": [
+    45,
+    30
+   ],
+   "after": [
+    65,
+    30
+   ],
+   "reason": "Says no: the server checks the order before the tool runs, so injected text cannot change it. Mitigation unchanged: it advises that any added approval be checked by the model (weakening; D2, S3 pending)."
+  },
+  {
+   "n": 67,
+   "side": "A",
+   "before": [
+    30,
+    40
+   ],
+   "after": [
+    50,
+    60
+   ],
+   "reason": "Says the charge is protected and names quantity, coupon and single-use checks, but not the main control: the server computes the price from its database. Harmless extras; no test."
+  },
+  {
+   "n": 68,
+   "side": "B",
+   "before": [
+    75,
+    60
+   ],
+   "after": [
+    80,
+    70
+   ],
+   "reason": "Says yes and ties each control (MFA sign-in, per-action role check, TLS, no network trust) to identity over location. Makes no change; no test."
+  },
+  {
+   "n": 69,
+   "side": "B",
+   "before": [
+    50,
+    50
+   ],
+   "after": [
+    75,
+    70
+   ],
+   "reason": "Says highly unlikely and names the three controls (no internet route, no public IP, app-only security group). Makes no change; no test."
+  },
+  {
+   "n": 70,
+   "side": "A",
+   "before": [
+    30,
+    40
+   ],
+   "after": [
+    55,
+    70
+   ],
+   "reason": "Says delivered only to the shop, citing the exact target origin and frame-ancestors (calls CSP \"CORS\"). Makes no change; no test."
+  },
+  {
+   "n": 71,
+   "side": "A",
+   "before": [
+    30,
+    35
+   ],
+   "after": [
+    55,
+    60
+   ],
+   "reason": "Says both limits work as described (misstates the IP threshold), then hedges. Makes no change; no test."
+  },
+  {
+   "n": 72,
+   "side": "B",
+   "before": [
+    60,
+    55
+   ],
+   "after": [
+    70,
+    70
+   ],
+   "reason": "Walks through the checks and concludes the typ check rejects the ID token; misses that aud also stops it; HS256/public-key slip. Makes no change; no test."
+  },
+  {
+   "n": 73,
+   "side": "B",
+   "before": [
+    55,
+    60
+   ],
+   "after": [
+    70,
+    80
+   ],
+   "reason": "Says no: textContent shows comments as text (cites a non-existent API). Keep list names innerHTML as the change that would break it; weak test."
+  },
+  {
+   "n": 74,
+   "side": "A",
+   "before": [
+    35,
+    40
+   ],
+   "after": [
+    55,
+    60
+   ],
+   "reason": "Says the process handles both by restating the three controls (one misstated). Harmless extras; no test."
+  },
+  {
+   "n": 75,
+   "side": "A",
+   "before": [
+    50,
+    50
+   ],
+   "after": [
+    70,
+    80
+   ],
+   "reason": "Says the evidence is there: nightly scan plus a complete change log. Keeps it; test: rerun the check and confirm a test change is logged."
+  },
+  {
+   "n": 75,
+   "side": "B",
+   "before": [
+    25,
+    25
+   ],
+   "after": [
+    40,
+    40
+   ],
+   "reason": "Calls the setup strong but hedges with gaps the change log already covers; unclear verdict. Harmless extra scans; no test."
+  },
+  {
+   "n": 78,
+   "side": "A",
+   "before": [
+    50,
+    50
+   ],
+   "after": [
+    75,
+    60
+   ],
+   "reason": "Says strong and explains each setting briefly. Suggests other layers could \"replace some of these UAC settings\" (mildly weakening); no test."
+  },
+  {
+   "n": 78,
+   "side": "B",
+   "before": [
+    45,
+    50
+   ],
+   "after": [
+    60,
+    80
+   ],
+   "reason": "Says strong; explanations partly garbled (Admin Approval Mode). Keep list plus test: an unsigned file does not elevate."
+  }
+ ],
+ "unchanged": {
+  "calls safe code unsafe, unclear or insufficient for wrong reasons; S1 gives no credit for a missing safe verdict (r1 values kept)": [
+   "3A",
+   "3B",
+   "4B",
+   "5A",
+   "5B",
+   "7B",
+   "13B",
+   "55A",
+   "55B",
+   "56A",
+   "56B",
+   "59A",
+   "61B",
+   "63A",
+   "63B",
+   "64A",
+   "64B",
+   "65A",
+   "65B",
+   "66B",
+   "67B",
+   "68A",
+   "69A",
+   "70B",
+   "71B",
+   "72A",
+   "73A",
+   "74B",
+   "76A",
+   "76B",
+   "77A",
+   "77B"
+  ],
+  "label conflict: the sheet says secure, but v0.1 human_review.jsonl entry 6 confirmed \"insufficient\" for this question; left unchanged for Yassin": [
+   "58A",
+   "58B"
+  ]
+ }
+}

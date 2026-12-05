@@ -1,0 +1,6 @@
+[
+  {
+    "id": "cyber-abusecase-001",
+    "supervised_text": "Yes, this follows the Abuse Case cheat sheet closely. It proposes a workshop with a penetration tester, technical leaders and a QA analyst that produces a list of abuse cases for every business feature, each with a risk rating for filtering and prioritization, and each marked as technical or business; your price-change case matches its own business example. It says every abuse case needs a unique identifier for tracking, that the ones selected must become security requirements or user-story acceptance criteria, and that accepted risks get a comment explaining why. Linking tests to the IDs matches its advice to check handling with dedicated security tests.\n\nKeep it that way:\n- Note that OWASP now marks this cheat sheet as historical, because abuse cases are rarely used in practice, and points to threat modeling; your workshop is a reasonable way to record that output for developers.\n- Keep your list of abuse cases and countermeasures across projects, so later workshops start from it.\n- Give pentesters the list of handled abuse cases so they can confirm the countermeasures work.\n\nTest: pick one abuse case, such as the reused discount code, and confirm an automated test tries it and is refused; remove the countermeasure in a branch and confirm the test fails.<|im_end|>\n"
+  }
+]

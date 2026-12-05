@@ -1,0 +1,19 @@
+{
+  "mode": "release",
+  "input_sha256": "0d0cdb0fd82cf16c6a156ad35b5abb858d140789fd51b995bf8a05179ca41aa0",
+  "valid": 30,
+  "benchmark_records_checked": 18,
+  "limitations": [
+    "No semantic truth verifier",
+    "Regex PII screen is incomplete",
+    "Lexical dedup does not catch all paraphrases",
+    "Human review required"
+  ],
+  "split_counts": {
+    "train": 24,
+    "validation": 3,
+    "test": 3
+  },
+  "training_ready": true,
+  "rejected": 0
+}

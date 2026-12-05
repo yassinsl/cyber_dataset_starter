@@ -1,0 +1,5 @@
+{"bytes":271960,"retrieved_at":"2026-12-05T21:40:22.010043+00:00","sha256":"d99f3921ccebca049e7522426553aba071dae14ec3d5b6041e8c111a6cb57bba","url":"https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf"}
+{"bytes":47531,"retrieved_at":"2026-12-05T21:40:22.833321+00:00","sha256":"ce699085639c555aaff4c74793f6425fa04dc107a22de956c61e6086ea29d97b","url":"https://www.postgresql.org/docs/current/sql-createpolicy.html"}
+{"bytes":37248,"retrieved_at":"2026-12-05T21:40:24.239436+00:00","sha256":"ab4d756c168020cf3f232f64cc80a053b890db7345d3976c517036086960de4d","url":"https://www.postgresql.org/docs/current/sql-grant.html"}
+{"bytes":47866,"retrieved_at":"2026-12-05T21:40:24.475786+00:00","sha256":"d3bcf252b48e79b37f5335599cd9172d3c30eacf3f9e76f2a97db528aea1b8a3","url":"https://www.php.net/manual/en/function.libxml-disable-entity-loader.php"}
+{"bytes":60175,"retrieved_at":"2026-12-05T21:40:25.551894+00:00","sha256":"de8b56e20d521ef36e0385279e49ebd6a25c831eeae29e89a8271f0c5c144b91","url":"https://www.php.net/manual/en/libxml.constants.php"}

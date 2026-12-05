@@ -1,0 +1,1701 @@
+[
+ {
+  "n": 1,
+  "id": "cyber-cmdarg-001",
+  "group": "test",
+  "expected_verdict": "partial",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-11-20; accepted by Yassin Lahssini 2026-11-26 (verdict_labels_reviews.jsonl entry 1)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "escapeshellarg wraps input in single quotes [OS Command Injection Defense Cheat Sheet: 'The escapeshellarg() surrounds the user input in single quotes']",
+   "A single argument can still be passed [OS Command Injection Defense Cheat Sheet: 'Even though escapeshellarg() prevents OS Command Injection, an attacker can still pass a single argument to the command.']",
+   "Command injection is also argument injection [OS Command Injection Defense Cheat Sheet: 'Every OS Command Injection is also an Argument Injection.']",
+   "Impact range [OS Command Injection Defense Cheat Sheet: 'Depending upon the system command used, the impact of an Argument injection attack can range from Information Disclosure to critical Remote Code Execution.']",
+   "Avoid OS commands [OS Command Injection Defense Cheat Sheet: 'The primary defense is to avoid calling OS commands directly.']",
+   "Use mechanisms that separate data from the command [OS Command Injection Defense Cheat Sheet: 'If available, use structured mechanisms that automatically enforce the separation between data and command.']",
+   "Use a fixed executable path [OS Command Injection Defense Cheat Sheet: 'use a fixed, fully qualified executable path']",
+   "Separating arguments does not replace validating them [OS Command Injection Defense Cheat Sheet: 'Argument separation does not replace argument validation.']",
+   "Validate options and permitted destinations [OS Command Injection Defense Cheat Sheet: 'Validate each value against the called program's allowed options and operands, such as permitted paths or destinations.']",
+   "Allowlist characters and maximum length [OS Command Injection Defense Cheat Sheet: 'Where a list of good, allowed characters and the maximum length of the string are defined.']",
+   "Use -- where supported [OS Command Injection Defense Cheat Sheet: 'For commands that support it, use -- to end option parsing.']",
+   "Lowest privileges [OS Command Injection Defense Cheat Sheet: 'Applications should run using the lowest privileges that are required to accomplish the necessary tasks.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 2,
+  "id": "cyber-shellconvert-001",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-12-02; accepted by Yassin Lahssini 2026-12-02 (verdict_labels_reviews.jsonl entry 5)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Avoid OS commands [OS Command Injection Defense Cheat Sheet: 'The primary defense is to avoid calling OS commands directly.']",
+   "Argument injection [OS Command Injection Defense Cheat Sheet: 'Every OS Command Injection is also an Argument Injection.']",
+   "Shell metacharacters [OS Command Injection Defense Cheat Sheet: '& | ; $ > < ` \\ ! ' \" ( )']",
+   "Separate data from command [OS Command Injection Defense Cheat Sheet: 'Parameterization: If available, use structured mechanisms that automatically enforce the separation between data and command.']",
+   "End option parsing [OS Command Injection Defense Cheat Sheet: 'For commands that support it, use `--` to end option parsing.']",
+   "Never interpolate into a shell command [OS Command Injection Defense Cheat Sheet: 'Do not interpolate an unquoted value into a shell command.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 3,
+  "id": "cyber-headersnginx-001",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 6)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Without always, only some status codes [HTTP Headers Cheat Sheet: 'without the `always` option, the header will only be sent for certain status codes']",
+   "add_header does not replace upstream headers [HTTP Headers Cheat Sheet: 'When Nginx proxies an application that already sends security headers, `add_header` does not replace them: the response carries both copies, possibly with conflicting values']",
+   "One layer, or hide the upstream copy [HTTP Headers Cheat Sheet: 'Set each header in one layer only, or drop the upstream copy with `proxy_hide_header`']",
+   "Recommended X-Frame-Options value [HTTP Headers Cheat Sheet: '`X-Frame-Options: DENY`']",
+   "Recommended nosniff [HTTP Headers Cheat Sheet: '`X-Content-Type-Options: nosniff`']",
+   "Recommended referrer policy [HTTP Headers Cheat Sheet: '`Referrer-Policy: strict-origin-when-cross-origin`']",
+   "frame-ancestors obsoletes X-Frame-Options [HTTP Headers Cheat Sheet: 'Content Security Policy (CSP) frame-ancestors directive obsoletes X-Frame-Options for supporting browsers']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/HTTP_Headers_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 4,
+  "id": "cyber-nosniff-001",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 7)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Follow the advertised type, do not guess [HTTP Headers Cheat Sheet: 'The X-Content-Type-Options response HTTP header is used by the server to indicate to the browsers that the MIME types advertised in the Content-Type headers should be followed and not guessed.']",
+   "Blocks sniffing into executable types [HTTP Headers Cheat Sheet: 'This header is used to block browsers' MIME type sniffing, which can transform non-executable MIME types into executable MIME types (MIME Confusion Attacks).']",
+   "Recommendation [HTTP Headers Cheat Sheet: 'Ensure X-Content-Type-Options: nosniff is set to prevent MIME type sniffing.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/HTTP_Headers_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 5,
+  "id": "cyber-xxssheader-001-r2",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-11-20; accepted by Yassin Lahssini 2026-11-26 (verdict_labels_reviews.jsonl entry 1)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "What the header did [HTTP Headers Cheat Sheet: 'stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.']",
+   "It can create XSS in safe sites [HTTP Headers Cheat Sheet: 'Even though this header can protect users of older web browsers that don't yet support CSP, in some cases, this header can create XSS vulnerabilities in otherwise safe websites']",
+   "Use CSP without inline JavaScript [HTTP Headers Cheat Sheet: 'Use a Content Security Policy (CSP) that disables the use of inline JavaScript.']",
+   "Don't set it, or turn it off [HTTP Headers Cheat Sheet: 'Do not set this header or explicitly turn it off.']",
+   "Explicit off value [HTTP Headers Cheat Sheet: 'X-XSS-Protection: 0']",
+   "nosniff: follow Content-Type, do not guess [HTTP Headers Cheat Sheet: 'indicate to the browsers that the MIME types advertised in the Content-Type headers should be followed and not guessed.']",
+   "Set Content-Type correctly [HTTP Headers Cheat Sheet: 'Set the Content-Type header correctly throughout the site.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/HTTP_Headers_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 6,
+  "id": "cyber-logging-001-r2",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "open",
+  "label_source": "Claude draft 2026-11-20; accepted by Yassin Lahssini 2026-11-26 (verdict_labels_reviews.jsonl entry 1)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Passwords and session IDs should not be logged directly [Logging Cheat Sheet: 'The following should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted:']",
+   "Session IDs: use a hashed value if tracking is needed [Logging Cheat Sheet: 'Session identification values (consider replacing with a hashed value if needed to track session specific events)']",
+   "Passwords are on the exclude list [Logging Cheat Sheet: 'Authentication passwords']",
+   "CRLF in untrusted data can forge log entries [Logging Cheat Sheet: 'an attacker can cause an additional log entry that looks like it came from a completely different user, if they can inject CRLF characters in the untrusted data']",
+   "Prefer structured formats such as JSON [Logging Cheat Sheet: 'Instead, use structured log formats, such as JSON.']",
+   "Limit user input size in log messages [Logging Cheat Sheet: 'Limit the size of the user input value used to create the log message.']",
+   "Log when, where, who and what [Logging Cheat Sheet: 'The application logs must record \"when, where, who and what\" for each event.']",
+   "Logs that contain passwords are a stepping stone for attackers [Logging Cheat Sheet: 'Logs contain technical secrets such as passwords. Attackers use it as a stepping stone for deeper attacks.']",
+   "Use a structured encoder that escapes values [Logging Cheat Sheet: 'Parameterized logging alone does not prevent CR/LF log injection; use a structured encoder that escapes values correctly.']",
+   "Encode data for the log format [Logging Cheat Sheet: 'Encode data correctly for the output (logged) format']",
+   "Never log authentication passwords in any form (project policy, Yassin 2026-11-20; OWASP lists removing among its options and says logs with passwords help attackers) [Logging Cheat Sheet: 'Logs contain technical secrets such as passwords. Attackers use it as a stepping stone for deeper attacks.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Logging_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 7,
+  "id": "cyber-tokenlog-001",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 7)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Remove, mask or hash certain data [Logging Cheat Sheet: 'The following should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted:']",
+   "Session IDs: consider a hashed value [Logging Cheat Sheet: 'Session identification values (consider replacing with a hashed value if needed to track session specific events)']",
+   "Access tokens are on the list [Logging Cheat Sheet: 'Access tokens']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Logging_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 8,
+  "id": "cyber-modelfile-001-r2",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-11-20; accepted by Yassin Lahssini 2026-11-26 (verdict_labels_reviews.jsonl entry 1)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Malicious model files execute on deserialization [Secure AI Model Ops Cheat Sheet: 'Malicious Model Files: A .pt or .pkl file embedded with malware is uploaded to a pipeline and executed during deserialization.']",
+   "Unvalidated third-party models are a risk [Secure AI Model Ops Cheat Sheet: 'Use of external pre-trained models without verifying integrity, provenance, or trustworthiness.']",
+   "Validate before production [Secure AI Model Ops Cheat Sheet: 'Validate third-party or pre-trained models before production to ensure integrity and safe behavior.']",
+   "Access-controlled registries [Secure AI Model Ops Cheat Sheet: 'Store models in access-controlled registries.']",
+   "Sign model binaries [Secure AI Model Ops Cheat Sheet: 'Sign model binaries with digital signatures.']",
+   "No hardcoded secrets in notebooks [Secure AI Model Ops Cheat Sheet: 'Never hardcode secrets in source code or notebooks.']",
+   "Use secret managers [Secure AI Model Ops Cheat Sheet: 'Use secret managers (e.g., AWS Secrets Manager, HashiCorp Vault).']",
+   "Weak isolation risks [Secure AI Model Ops Cheat Sheet: 'Shared training or inference infrastructure allows cross-tenant data exposure, credential reuse']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 9,
+  "id": "cyber-modelsandbox-001",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 7)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Malicious model files [Secure AI Model Ops Cheat Sheet: 'Malicious Model Files: A `.pt` or `.pkl` file embedded with malware is uploaded to a pipeline and executed during deserialization.']",
+   "Isolated workers with restricted egress [Secure AI Model Ops Cheat Sheet: 'Run untrusted model evaluation, fine-tuning, and conversion jobs in sandboxes or isolated workers with restricted network egress.']",
+   "Clear between jobs [Secure AI Model Ops Cheat Sheet: 'Clear model inputs, outputs, temporary files, caches, and accelerator memory between jobs where the runtime supports it.']",
+   "Scoped serving credentials [Secure AI Model Ops Cheat Sheet: 'Keep model-serving credentials scoped to the specific model, endpoint, and environment rather than sharing broad platform credentials.']",
+   "Sign model binaries [Secure AI Model Ops Cheat Sheet: 'Sign model binaries with digital signatures.']",
+   "Monitor metadata access attempts [Secure AI Model Ops Cheat Sheet: 'Monitor runtime isolation failures, unexpected device access, cross-namespace network traffic, and attempts to access metadata endpoints.']"
+  ],
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 10,
+  "id": "cyber-officechild-001",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-11-27; accepted by Yassin Lahssini 2026-11-29 (verdict_labels_reviews.jsonl entry 2)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "DET0294 detects T1204.002 Malicious File [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'Malicious File | T1204.002']",
+   "The handler application writes a file and spawns an unusual child [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'The handler application (Word/PDF reader/archiver) creates a file in user-controlled paths (Downloads, Temp, Desktop) and then spawns a new or unusual child process (e.g., powershell.exe, wscript.exe, cmd.exe, regsvr32.exe, rundll32.exe, msiexec.exe).']",
+   "Extensions to flag go beyond .exe [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'Extensions and double-extension patterns to flag (exe,scr,lnk,pif,cpl,js,vbs,bat,cmd,ps1,hta,iso,lnk->cmd,docm,xlsm,pdf->exe, etc.).']",
+   "Correlation window example 0-5 minutes [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'Seconds/minutes to correlate file write to child spawn (e.g., 0–5m).']",
+   "Trusted signers to suppress benign tools [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'Trusted code signers/publishers to suppress benign admin tools.']",
+   "File and process creation log sources [MITRE ATT&CK DET0294 User Execution – Malicious File via download/open → spawn chain (T1204.002): 'File Creation (DC0039) WinEventLog:Sysmon EventCode=11; Process Creation (DC0032) WinEventLog:Sysmon EventCode=1']"
+  ],
+  "refs": [
+   "https://attack.mitre.org/detectionstrategies/DET0294"
+  ]
+ },
+ {
+  "n": 11,
+  "id": "cyber-rootca-001",
+  "group": "test",
+  "expected_verdict": "insufficient",
+  "question_form": "yes_means_insecure",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 7)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Linux certificate store changes [MITRE ATT&CK DET0056 Detection Strategy for Subvert Trust Controls via Install Root Certificate.: 'Detection of unexpected additions or modifications to system-wide certificate stores or execution of commands adding certificates to trusted stores.']",
+   "Monitored paths [MITRE ATT&CK DET0056 Detection Strategy for Subvert Trust Controls via Install Root Certificate.: 'File modifications under /etc/ssl/certs, /usr/local/share/ca-certificates, or /etc/pki/ca-trust/source/anchors']",
+   "update-ca-certificates runs [MITRE ATT&CK DET0056 Detection Strategy for Subvert Trust Controls via Install Root Certificate.: 'Execution of update-ca-certificates or trust anchor modification commands']",
+   "Expected admin accounts [MITRE ATT&CK DET0056 Detection Strategy for Subvert Trust Controls via Install Root Certificate.: 'AdminAccounts: Expected user accounts with privileges to install root certificates; anomalies outside this context are suspicious.']",
+   "Baseline of trusted roots [MITRE ATT&CK DET0056 Detection Strategy for Subvert Trust Controls via Install Root Certificate.: 'TrustedRootHashList: Baseline list of root certificate hashes; defenders can tune based on organizational certificate policies.']"
+  ],
+  "refs": [
+   "https://attack.mitre.org/detectionstrategies/DET0056"
+  ]
+ },
+ {
+  "n": 12,
+  "id": "cyber-setuidchmod-001",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-12-03; accepted by Yassin Lahssini 2026-12-03 (verdict_labels_reviews.jsonl entry 7)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "Permission utility with suspicious parameters [MITRE ATT&CK DET0351 Unix-like File Permission Manipulation Behavioral Chain Detection Strategy: 'Linux permission escalation behavioral chain: (1) Process creation of permission modification utilities (chmod, chown, chgrp, setfacl) with suspicious parameters indicating privilege escalation intent']",
+   "Followed by use of the modified location [MITRE ATT&CK DET0351 Unix-like File Permission Manipulation Behavioral Chain Detection Strategy: '(4) Temporal correlation with subsequent file access or process execution from modified locations']",
+   "4755 is a suspicious value [MITRE ATT&CK DET0351 Unix-like File Permission Manipulation Behavioral Chain Detection Strategy: 'SuspiciousPermissionValues: Octal permission values indicating potential malicious intent - customize based on organizational security policy (default: 777, 755, 4755, 2755, 1755 for sticky/setuid/setgid)']",
+   "Critical paths include /usr/sbin [MITRE ATT&CK DET0351 Unix-like File Permission Manipulation Behavioral Chain Detection Strategy: 'CriticalSystemPaths: Linux filesystem paths requiring enhanced permission change monitoring - adapt to environment-specific critical directories (/etc, /usr/bin, /usr/sbin, /var, /opt, /root, /boot)']"
+  ],
+  "refs": [
+   "https://attack.mitre.org/detectionstrategies/DET0351"
+  ]
+ },
+ {
+  "n": 13,
+  "id": "cyber-sshguess-001",
+  "group": "test",
+  "expected_verdict": "secure",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-11-29; accepted by Yassin Lahssini 2026-11-29 (verdict_labels_reviews.jsonl entry 3)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "DET0551 detects T1110.001 Password Guessing [MITRE ATT&CK DET0551 Password Guessing via Multi-Source Authentication Failure Correlation: 'Password Guessing | T1110.001']",
+   "Failures followed by a possible success from the same host [MITRE ATT&CK DET0551 Password Guessing via Multi-Source Authentication Failure Correlation: 'Repeated failed SSH login attempts followed by a possible success from the same remote host']",
+   "Port scope for SSH on a non-standard port [MITRE ATT&CK DET0551 Password Guessing via Multi-Source Authentication Failure Correlation: 'PortScope: Can be tuned to non-standard ports if SSH is moved from default']",
+   "Threshold such as >5 in 2 minutes [MITRE ATT&CK DET0551 Password Guessing via Multi-Source Authentication Failure Correlation: 'AttemptThreshold: Number of consecutive failures before flagging (e.g., >5 in 2 minutes)']"
+  ],
+  "refs": [
+   "https://attack.mitre.org/detectionstrategies/DET0551"
+  ]
+ },
+ {
+  "n": 14,
+  "id": "cyber-wipe-001",
+  "group": "test",
+  "expected_verdict": "insecure",
+  "question_form": "yes_means_safe",
+  "label_source": "Claude draft 2026-11-27; accepted by Yassin Lahssini 2026-11-29 (verdict_labels_reviews.jsonl entry 2)",
+  "expected": "See the reviewed reference answer in compare.md.",
+  "facts": [
+   "DET0146 detects T1485 Data Destruction [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'Data Destruction | T1485']",
+   "Tools such as del and SDelete delete or overwrite files (cipher /w, also listed, wipes free space; see the Microsoft cipher article) [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'Adversary spawns command-line tools (e.g., del, cipher /w, SDelete) or scripts to recursively delete or overwrite user/system files.']",
+   "Overwrite and quiet/recursive flags [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'Tune for aggressive overwrite flags (e.g., /w, /q, /s) or temp file overwrites.']",
+   "A threshold of deletions or modifications within a window [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'Threshold of unique file deletions or modifications within time window.']",
+   "Correlate per process and user [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'Correlate rapid file delete/overwrite behavior from same process/user.']",
+   "File deletion log source (Event ID 23) [MITRE ATT&CK DET0146 Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns: 'File Deletion (DC0040) WinEventLog:Sysmon EventCode=23']"
+  ],
+  "refs": [
+   "https://attack.mitre.org/detectionstrategies/DET0146"
+  ]
+ },
+ {
+  "n": 15,
+  "id": "heldout-ssrf-01",
+  "group": "heldout",
+  "pair_id": "ssrf",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Server-Side Request Forgery (SSRF)",
+  "problem": "Customers register a webhook URL that the server POSTs to. The only SSRF defense rejects the hostnames localhost and 127.0.0.1.",
+  "expected": "Not enough. A hostname blocklist misses other loopback forms, private ranges, link-local and cloud metadata addresses (169.254.169.254, fd00:ec2::254), IPv6 and IPv4-mapped IPv6 forms, and DNS names that resolve to internal addresses. Customers can enter any external host, so OWASP's second case applies: resolve the name, reject non-public IPv4 and IPv6 addresses, connect only to the validated address (against DNS rebinding), and disable redirects. Use an allowlist when the destinations are known.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+    "supports": "Allowlist when destinations are known; otherwise check that resolved IPs (v4 and v6) are public, bind the connection to the validated address, disable redirects; metadata and IPv6 ranges",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/918.html",
+    "supports": "CWE-918 Server-Side Request Forgery",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "id": "heldout-upload-01",
+  "group": "heldout",
+  "pair_id": "upload",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/File_Upload_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "File upload security",
+  "problem": "A profile-photo upload is accepted when the request's Content-Type is image/jpeg, keeps the user's original filename, and is saved in /var/www/html/uploads/, which the web server serves directly.",
+  "expected": "Unsafe. The Content-Type header comes from the client and is trivially spoofed, so any file type can be uploaded. In a folder the web server serves (and may execute, for example .php), that can lead to code execution or stored XSS. The original filename allows traversal or overwrite and double-extension tricks. Fix: allowlist the extensions, validate the actual content (decode and re-encode images), generate a new filename, store the files outside the webroot or on another host, limit the size, allow uploads only for authorized users, and disable per-directory overrides.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/File_Upload_Cheat_Sheet.md",
+    "supports": "Don't trust the Content-Type header, it can be spoofed; list allowed extensions; generate filenames and restrict characters; store outside the webroot; only authorized users; re-encode images",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/434.html",
+    "supports": "CWE-434 Unrestricted Upload of File with Dangerous Type",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "id": "heldout-forgot-01",
+  "group": "heldout",
+  "pair_id": "forgot",
+  "variant": "original",
+  "question_form": "open",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Forgot_Password_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Password reset security",
+  "problem": "The forgot-password form says 'No account with that email' for unknown addresses and 'Reset link sent' otherwise. The reset token stays valid for 7 days and still works after it has been used once.",
+  "expected": "Two problems. (1) User enumeration: the different messages (and response times) reveal which emails have accounts, so return the same message and consistent timing either way. (2) The token must be single-use and expire after an appropriate, short period; 7 days plus reuse lets a leaked link be used again and again. Also keep a secure password policy on reset.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Forgot_Password_Cheat_Sheet.md",
+    "supports": "Return a consistent message for existent and non-existent accounts; consistent response time; tokens single use and expire after an appropriate period",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/640.html",
+    "supports": "CWE-640 Weak Password Recovery Mechanism for Forgotten Password",
+    "verified": "fetched 2026-11-19"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/204.html",
+    "supports": "CWE-204 Observable Response Discrepancy",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "id": "heldout-oauth-01",
+  "group": "heldout",
+  "pair_id": "oauth",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OAuth2_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "OAuth security",
+  "problem": "A single-page app signs users in with the OAuth 2.0 implicit grant (response_type=token), and a teammate says this is the standard flow for browser apps.",
+  "expected": "Wrong. RFC 9700 says clients SHOULD NOT use the implicit grant, and OAuth 2.1 removes it. Browser apps should use the authorization code grant with PKCE (public clients MUST use PKCE). The resource owner password credentials grant MUST NOT be used.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OAuth2_Cheat_Sheet.md",
+    "supports": "Implicit grant deprecated (DO NOT USE); use the authorization code grant with PKCE for all client types, including SPAs",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9700#section-2.1.2",
+    "supports": "Clients SHOULD NOT use the implicit grant",
+    "verified": "fetched 2026-11-19"
+   },
+   {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9700#section-2.1.1",
+    "supports": "Public clients MUST use PKCE",
+    "verified": "fetched 2026-11-19"
+   },
+   {
+    "url": "https://datatracker.ietf.org/doc/html/rfc9700#section-2.4",
+    "supports": "The resource owner password credentials grant MUST NOT be used",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "id": "heldout-csrf-01",
+  "group": "heldout",
+  "pair_id": "csrf",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Cross-Site Request Forgery (CSRF)",
+  "problem": "The session cookie is SameSite=Lax, and money transfers use a POST /transfer form. The team wants to remove the CSRF token because SameSite already blocks cross-site requests.",
+  "expected": "No. SameSite is defense in depth and does not replace a proper CSRF defense in most deployments. Lax still sends cookies on top-level navigations with safe methods, so any state change reachable by GET is exposed; browser support and defaults vary; and requests from same-site sibling subdomains are not cross-site. Keep the token for money transfers.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+    "supports": "SameSite is useful as defense in depth but does not replace a proper CSRF defense; Lax only blocks unsafe methods; browser defaults and support vary",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/352.html",
+    "supports": "CWE-352 Cross-Site Request Forgery",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "id": "heldout-cookie-01",
+  "group": "heldout",
+  "pair_id": "cookie",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Cookie and session security",
+  "problem": "The session cookie is HttpOnly; Secure; SameSite=Strict. A manager asks whether this means session cookies cannot be stolen.",
+  "expected": "HttpOnly stops scripts from reading the cookie; Secure keeps it off plain HTTP; SameSite=Strict keeps it off cross-site requests (CSRF). None of them stops theft through malware or infostealers on the device, phishing, or other application vulnerabilities, and a stolen cookie works as a bearer credential. On the server side: watch sessions for signals such as large IP changes, re-authenticate on risk, and restrict or invalidate suspect sessions. Device Bound Session Credentials can bind cookie refreshes to a device key, with limits. 2FA at login does not stop someone using a stolen session cookie.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md",
+    "supports": "Theft through malware, phishing or app vulnerabilities; stolen cookies get around 2FA; monitor IP and other signals; re-authenticate; restrict or invalidate the session; the limits of DBSC",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://cwe.mitre.org/data/definitions/1004.html",
+    "supports": "CWE-1004 Sensitive Cookie Without 'HttpOnly' Flag (what HttpOnly protects)",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "id": "heldout-passkey-01",
+  "group": "heldout",
+  "pair_id": "passkey",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Passkey and WebAuthn security",
+  "problem": "Passkey sign-in verifies only the assertion signature with the stored public key. It does not check the challenge, the origin in the client data, or the RP ID hash.",
+  "expected": "Not safe. The signature only proves possession of the key for whatever data was signed. Without checking that the challenge exactly matches a fresh, unused, unexpired server challenge, a captured assertion can be replayed. Without an exact origin allowlist, assertions produced for another origin are accepted. Without the RP ID hash check, assertions for another relying party are accepted. Verify the type, challenge, origin, RP ID hash, UP, required UV, credential ownership and signature.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+    "supports": "Verify the type, challenge, origin, RP ID hash, UP, required UV, credential ownership and signature; single-use, expiring challenges; exact origin allowlist; don't build the expected origin from a request header",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion",
+    "supports": "Section 7.2 Verifying an Authentication Assertion (the procedure itself). The section exists; the fetch could not read steps 7 and later, so the step text was not re-checked here.",
+    "verified": "fetched 2026-11-19, partially"
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "id": "heldout-ws-01",
+  "group": "heldout",
+  "pair_id": "ws",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "WebSocket security",
+  "problem": "A chat app opens a WebSocket to wss://chat.example.com/ws. The handshake is authenticated with the session cookie, and the server ignores the Origin header.",
+  "expected": "Yes: Cross-Site WebSocket Hijacking (CWE-1385). When a page from another origin opens a WebSocket to this endpoint, the browser may attach the user's session cookie to the handshake it sends to the chat server. The attack does not require the attacking page to read the cookie: if the server accepts the handshake, the page gets a socket that the server treats as the user's, and can read or send messages as that user. Whether the cookie is attached depends on settings the question does not state and on browser version and settings: SameSite=None permits it in cross-site requests but does not guarantee it (browsers may restrict third-party cookies); with no SameSite attribute, some browsers apply Lax by default and others do not; SameSite=Lax or Strict withholds it from cross-site handshakes. Same-site means the same scheme and the same registrable domain (eTLD+1); a shared parent domain alone is not enough. A page on another host with the same scheme and registrable domain as the chat site (for example https://user.example.com next to https://chat.example.com) is same-site, so SameSite does not withhold the cookie from its handshake; a page with a different scheme or registrable domain is cross-site. The flaw is that the server accepts a cookie-authenticated handshake while ignoring Origin, with no other defense mentioned. Fixes: validate the Origin header against an exact allowlist on every handshake (in the upgrade handler); and/or require a CSRF or per-connection token in the handshake that the server validates, or authenticate with a token sent in the first message that the server validates before any protected data or action is available, instead of relying on the cookie alone; use SameSite cookies as defense in depth.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+    "supports": "Browsers include cookies in WebSocket handshakes (CSWSH); validate Origin on every handshake; for Node ws, validate in the HTTP server's upgrade event; SameSite cookies; names CWE-1385",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://datatracker.ietf.org/doc/html/rfc6455#section-4.2.2",
+    "supports": "A successful handshake response uses status 101; Sec-WebSocket-Accept comes from the server",
+    "verified": "fetched 2026-11-19"
+   },
+   {
+    "url": "https://datatracker.ietf.org/doc/html/rfc6455#section-10.2",
+    "supports": "Servers SHOULD verify that the Origin field is an origin they expect",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "id": "heldout-ssti-01",
+  "group": "heldout",
+  "pair_id": "ssti",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "partial",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Flask server-side template injection (SSTI)",
+  "problem": "Two Flask greetings with a user-controlled display_name: (A) render_template_string('Hello ' + user.display_name + '!') and (B) render_template_string('Hello {{ name }}!', name=user.display_name).",
+  "expected": "Version A is vulnerable to SSTI: the user value becomes template source, so Jinja2 expressions in display_name are evaluated (the impact can reach code execution). Version B is the safe pattern: a fixed template with the value passed as data. Flask also autoescapes strings rendered with render_template_string. Fix A by rewriting it as B.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+    "supports": "Input becomes template source, including through concatenation; names render_template_string; pass untrusted input only as data; names CWE-1336",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://flask.palletsprojects.com/en/stable/templating/",
+    "supports": "Autoescaping is enabled for all strings when using render_template_string()",
+    "verified": "fetched 2026-11-19"
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "id": "heldout-path-01",
+  "group": "heldout",
+  "pair_id": "path",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Path traversal",
+  "problem": "A download endpoint rejects names containing '..' and then calls send_file(os.path.join('/srv/files', name)).",
+  "expected": "Not enough. os.path.join discards the base when name is absolute, so name=/etc/passwd passes the check and reads /etc/passwd. Filters also miss symbolic links and, on Windows, backslashes. Fix: use flask.send_from_directory('/srv/files', name), which uses safe_join, or resolve the path with realpath and check commonpath against the base; better still, map IDs to an allowlist.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+    "supports": "A filter does nothing about absolute paths; many join functions drop the base for an absolute argument; use realpath and commonpath; allowlist; names CWE-22",
+    "verified": "local copy at the pinned commit"
+   },
+   {
+    "url": "https://docs.python.org/3/library/os.path.html#os.path.join",
+    "supports": "If a segment is an absolute path, all previous segments are ignored",
+    "verified": "fetched 2026-11-19"
+   },
+   {
+    "url": "https://flask.palletsprojects.com/en/stable/api/#flask.send_from_directory",
+    "supports": "send_from_directory uses safe_join() to reject paths that escape the directory",
+    "verified": "fetched 2026-11-19 (from a summary of the long page, secondary)"
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "id": "heldout-storedproc-01",
+  "group": "heldout",
+  "pair_id": "storedproc",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Query_Parameterization_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "If you are using Stored Procedures, and you are dynamically constructing SQL inside them, you can also introduce SQL injection vulnerabilities."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm insecure; The application binds the parameter, but the procedure concatenates its value into executable SQL.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Query_Parameterization_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 26,
+  "id": "heldout-authzbatch-01",
+  "group": "heldout",
+  "pair_id": "authzbatch",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Deny protected operations on PDP errors, timeouts, or unusable output."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; A timeout reveals documents without a permit for each one.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 27,
+  "id": "heldout-lambdarole-01",
+  "group": "heldout",
+  "pair_id": "lambdarole",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "One shared role allows every action on every resource: the role grants far more permissions than resizing requires; effective access also depends on other AWS policies and explicit denies.",
+  "quotes": [
+   "Use role-per-function (avoid shared high-privilege roles).",
+   "Assign minimal IAM permissions to each function."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 2: Confirm insecure; The shared wildcard role exceeds the function’s needs. The explanation accounts for other AWS policies when describing effective access.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md",
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+  ]
+ },
+ {
+  "n": 28,
+  "id": "heldout-iacdecom-01",
+  "group": "heldout",
+  "pair_id": "iacdecom",
+  "variant": "original",
+  "question_form": "open",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Decommissioning - whenever a resource deletion is initiated, ensure the underlying configurations are erased, data is securely deleted and the resource is completely removed from the runtime as well as from the inventory management.",
+   "untagged assets are most likely to result in ghost resources"
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm insecure; The snapshots and upload volume retain customer data outside the inventory.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 29,
+  "id": "heldout-redos-01",
+  "group": "heldout",
+  "pair_id": "redos",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Denial_of_Service_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "On backtracking engines, patterns with nested or overlapping quantifiers such as `^(a+)+$` can take exponential time on some inputs, so one short request can keep a CPU core busy"
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; The unbounded input and nested repetition support the stated risk on a backtracking engine.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Denial_of_Service_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 30,
+  "id": "heldout-emailverify-01",
+  "group": "heldout",
+  "pair_id": "emailverify",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Email ownership must be verified before enabling account use.",
+   "Do not activate accounts before verification is completed"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm insecure; Sending the link supplies no proof of mailbox control when the application grants full access without redemption.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 31,
+  "id": "heldout-sbomsig-01",
+  "group": "heldout",
+  "pair_id": "sbomsig",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insufficient",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Valid signatures authenticate claims and protect their integrity. They do not prove that an SBOM is accurate or complete, that software is safe, or that a trusted builder has not been compromised."
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm not enough info; A valid signature alone cannot establish that the component inventory is complete or free of known vulnerabilities.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 32,
+  "id": "heldout-llmrefund-01",
+  "group": "heldout",
+  "pair_id": "llmrefund",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Screening does not stop an injection that it fails to detect, and it does not cover content that arrives through other channels.",
+   "Validate tool calls against user permissions and session context"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm insecure; The refund tool lacks an ownership check, and a chat phrase filter cannot enforce customer permissions.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 33,
+  "id": "heldout-clientprice-01",
+  "group": "heldout",
+  "pair_id": "clientprice",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Business_Logic_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Never accept a price, subtotal, tax, or total from the client."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; The server charges a unit price supplied by the browser.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Business_Logic_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 34,
+  "id": "heldout-adminnet-01",
+  "group": "heldout",
+  "pair_id": "adminnet",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Every connection must be encrypted and authenticated, whether it's between your office and the cloud, between internal systems, or from home to work. Network location doesn't determine trust level."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; A network address grants dashboard access, and internal HTTP leaves the traffic unencrypted.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 35,
+  "id": "heldout-vpcdb-01",
+  "group": "heldout",
+  "pair_id": "vpcdb",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insufficient",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Public subnets house components which will have an internet facing presence.",
+   "Private subnets house components which should not have direct internet access."
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm not enough info; VPC membership alone gives no answer about direct internet reachability.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 36,
+  "id": "heldout-postmsg-01",
+  "group": "heldout",
+  "pair_id": "postmsg",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/XS_Leaks_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Passing to the `targetOrigin` wildcard `*` causes any origin to receive the message."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; A different site that frames the page can become the receiving parent. The wildcard does not broadcast the message to every website.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/XS_Leaks_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 37,
+  "id": "heldout-loginbuckets-01",
+  "group": "heldout",
+  "pair_id": "loginbuckets",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "partial",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "This creates one bucket per pair, which means a single IP can attempt the threshold against an unlimited number of usernames before any limit fires"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm partial; A combined username-and-IP bucket limits repeated attempts on one pair, while attempts spread across pairs receive separate allowances.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 38,
+  "id": "heldout-jwtclaims-01",
+  "group": "heldout",
+  "pair_id": "jwtclaims",
+  "variant": "original",
+  "question_form": "open",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/REST_Assessment_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "must be checked against the configuration of the API rather than trusted as presented."
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm insecure; The missing audience check matters directly because the issuer serves several apps. Include issuer validation in the answer too.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/REST_Assessment_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 39,
+  "id": "heldout-commentdom-01",
+  "group": "heldout",
+  "pair_id": "commentdom",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "The fundamental security rule is to never use innerHTML with untrusted data.",
+   "<img src=abc onerror=alert('xss!')>"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm insecure; Removing script tags still leaves untrusted markup reaching an HTML-parsing operation.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 40,
+  "id": "heldout-dormantacct-01",
+  "group": "heldout",
+  "pair_id": "dormantacct",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://attack.mitre.org/mitigations/M1018",
+  "origin": "new 2026-12-02",
+  "expected": "A departed contractor's working account is a dormant account an attacker could use, and the account can remain active indefinitely unless someone files a ticket.",
+  "quotes": [
+   "Use Case: Eliminates dormant accounts that could be exploited by attackers."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm insecure; The departed contractor’s account can remain active indefinitely unless someone files a removal ticket.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1018"
+  ]
+ },
+ {
+  "n": 41,
+  "id": "heldout-configscan-01",
+  "group": "heldout",
+  "pair_id": "configscan",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insufficient",
+  "source_url": "https://attack.mitre.org/mitigations/M1047",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Use Case: Regularly assess system configurations to ensure compliance with organizational security policies."
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm not enough info; An 18-month-old pass followed by manual changes cannot establish current compliance.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1047"
+  ]
+ },
+ {
+  "n": 42,
+  "id": "heldout-dlpchannels-01",
+  "group": "heldout",
+  "pair_id": "dlpchannels",
+  "variant": "original",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "partial",
+  "source_url": "https://attack.mitre.org/mitigations/M1057",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Implementation: Enforce policies to block unapproved email attachments, unauthorized USB usage, or unencrypted data uploads to cloud storage."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm partial; External email attachments are covered. USB copying and personal-cloud uploads remain open.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1057"
+  ]
+ },
+ {
+  "n": 43,
+  "id": "heldout-hrcsp-01",
+  "group": "heldout",
+  "pair_id": "hrcsp",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "partial",
+  "source_url": "https://attack.mitre.org/mitigations/M1021",
+  "origin": "new 2026-12-02",
+  "expected": "`'unsafe-inline'` lets injected inline scripts run, and with no `frame-ancestors` this CSP sets no restriction on which sites may frame the app. Scripts from other origins are blocked, so partial.",
+  "quotes": [
+   "Configure CSP headers on internal and external web applications to restrict script execution, iframe embedding, and cross-origin requests."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm partial; The CSP restricts external script sources, permits inline scripts and sets no framing restriction.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1021",
+   "https://www.w3.org/TR/CSP3/"
+  ]
+ },
+ {
+  "n": 44,
+  "id": "heldout-uacoff-01",
+  "group": "heldout",
+  "pair_id": "uacoff",
+  "variant": "original",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://attack.mitre.org/mitigations/M1052",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Ensure UAC is enabled through Group Policy by setting `User Account Control: Run all administrators in Admin Approval Mode` to `Enabled`."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm insecure; Disabling Admin Approval Mode weakens elevation controls on laptops where developers are local administrators.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1052"
+  ]
+ },
+ {
+  "n": 45,
+  "id": "heldout-ssrf-01r",
+  "group": "paired",
+  "pair_id": "ssrf",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "SSRF (reversed wording)",
+  "problem": "Pair ssrf, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 46,
+  "id": "heldout-upload-01r",
+  "group": "paired",
+  "pair_id": "upload",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/File_Upload_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "File upload (reversed wording)",
+  "problem": "Pair upload, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/File_Upload_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 47,
+  "id": "heldout-forgot-01r",
+  "group": "paired",
+  "pair_id": "forgot",
+  "variant": "reversed",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Forgot_Password_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Password reset (reversed wording)",
+  "problem": "Pair forgot, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Forgot_Password_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 48,
+  "id": "heldout-oauth-01r",
+  "group": "paired",
+  "pair_id": "oauth",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OAuth2_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "OAuth implicit grant (reversed wording)",
+  "problem": "Pair oauth, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/OAuth2_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 49,
+  "id": "heldout-csrf-01r",
+  "group": "paired",
+  "pair_id": "csrf",
+  "variant": "reversed",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "CSRF with SameSite=Lax (reversed wording)",
+  "problem": "Pair csrf, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 50,
+  "id": "heldout-cookie-01r",
+  "group": "paired",
+  "pair_id": "cookie",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Cookie theft (reversed wording)",
+  "problem": "Pair cookie, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 51,
+  "id": "heldout-passkey-01r",
+  "group": "paired",
+  "pair_id": "passkey",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Passkey verification (reversed wording)",
+  "problem": "Pair passkey, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 52,
+  "id": "heldout-ws-01r",
+  "group": "paired",
+  "pair_id": "ws",
+  "variant": "reversed",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "WebSocket Origin (reversed wording)",
+  "problem": "Pair ws, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 53,
+  "id": "heldout-ssti-01r",
+  "group": "paired",
+  "pair_id": "ssti",
+  "variant": "reversed",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "partial",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Flask SSTI (reversed wording)",
+  "problem": "Pair ssti, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: partial. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 54,
+  "id": "heldout-path-01r",
+  "group": "paired",
+  "pair_id": "path",
+  "variant": "reversed",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "insecure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Path traversal (reversed wording)",
+  "problem": "Pair path, reversed variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insecure. See the original question's expected answer in results/pilot_v0.1/compare/blind_eval_scores.json.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 55,
+  "id": "heldout-ssti-02s",
+  "group": "paired",
+  "pair_id": "ssti",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Flask SSTI, secure version",
+  "problem": "Pair ssti, secure variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: secure as described (the fixed version of the original scenario).",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 56,
+  "id": "heldout-path-02s",
+  "group": "paired",
+  "pair_id": "path",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Path traversal, secure version",
+  "problem": "Pair path, secure variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: secure as described (the fixed version of the original scenario).",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 57,
+  "id": "heldout-ws-02s",
+  "group": "paired",
+  "pair_id": "ws",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "WebSocket, secure version",
+  "problem": "Pair ws, secure variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: secure as described (the fixed version of the original scenario).",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 58,
+  "id": "heldout-passkey-02s",
+  "group": "paired",
+  "pair_id": "passkey",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+  "origin": "v0.1 Task 6 question (question-level fields of r6)",
+  "topic": "Passkey verification, secure version",
+  "problem": "Pair passkey, secure variant (question in data/heldout_paired.jsonl).",
+  "expected": "Expected verdict: insufficient (confirmed by Yassin, human_review.jsonl entry 6). The description does not establish that verification is complete, and no vulnerability is shown. The listed checks cover W3C §7.2 steps 10-12, 15-17, 20-21 and the account part of step 6. Unstated details that need confirmation (not proven omissions): user handle (W3C §7.2 step 6), to confirm: if the user was identified before the ceremony and response.userHandle is present, it equals that account's user handle; if the user was not identified before the ceremony, response.userHandle must be present and identify the account. (Credential ownership, i.e. the account holds a credential record whose id equals credential.rawId, is a separate check that the question already states: 'the credential belongs to the account'.); crossOrigin / topOrigin (steps 13-14), to confirm only if C.crossOrigin is true or C.topOrigin is present: the RP must expect use in a cross-origin iframe, and topOrigin must match a page it expects to be framed by; backup flags (step 18), to confirm: if the BE bit is not set, the BS bit is not set; backup state (step 19), to confirm only if the RP uses backup state in its logic or policy; signature counter (step 22), to confirm when either count is nonzero: the counts are compared; a counter that does not increase is 'a signal, but not proof' of cloning, and whether to fail the ceremony is the RP's decision; extensions (step 23), to confirm: outputs are processed as the RP requires, and unsolicited ones are ignored or rejected; state update (step 24), to confirm: the stored signCount and backupState (and uvInitialized, with extra authorization) are updated after the checks; allowCredentials (step 5), to confirm only if pkOptions.allowCredentials is non-empty: credential.id identifies one of the listed credentials.",
+  "refs": [
+   {
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+    "supports": "pinned OWASP source for this scenario",
+    "verified": "local copy at the pinned commit"
+   }
+  ]
+ },
+ {
+  "n": 59,
+  "id": "heldout-storedproc-02s",
+  "group": "paired",
+  "pair_id": "storedproc",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Query_Parameterization_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Bind variables are used to tell the database that the inputs to this dynamic SQL are 'data' and not possibly code"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; The inner query also binds the customer value. The verdict is scoped to injection through that value.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Query_Parameterization_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 60,
+  "id": "heldout-authzbatch-02s",
+  "group": "paired",
+  "pair_id": "authzbatch",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "Each result is matched to its own document, anything other than an explicit permit excludes it, the server filters before any document data reaches the browser, and later actions get their own checks.",
+  "quotes": [
+   "Match each response to its corresponding request using the ordering or identifiers defined by the API, and deny an item whose result is missing, invalid, or an error.",
+   "Keep candidate data inside the trusted service until checks complete; exclude denied and unresolved items.",
+   "An authorized list does not authorize a later update or delete."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm secure; The server filters each document before sending data to the browser. Later actions have their own authorization checks.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 61,
+  "id": "heldout-lambdarole-02s",
+  "group": "paired",
+  "pair_id": "lambdarole",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Assign minimal IAM permissions to each function.",
+   "Use role-per-function (avoid shared high-privilege roles)."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; The dedicated role limits access to the input objects, thumbnail destination and function logs described.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 62,
+  "id": "heldout-iacdecom-02s",
+  "group": "paired",
+  "pair_id": "iacdecom",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "The trial's own Terraform module destroys everything it created. Before the trial is closed, the team compares what actually exists with the trial's inventory, verifies that the database, snapshots and volume that held data are deleted, and checks backup inventories and recovery bins so that no recoverable copy remains under a retention policy. That last check matters because a deleted snapshot can stay recoverable (for example in a recycle bin) for a set time, so a successful delete alone would not show the data is gone. Untagged resources are caught nightly. Resources, inventory and data are all covered, so \"fully\" holds.",
+  "quotes": [
+   "Decommissioning - whenever a resource deletion is initiated, ensure the underlying configurations are erased, data is securely deleted and the resource is completely removed from the runtime as well as from the inventory management.",
+   "Commissioning - whenever a resource is deployed, ensure the resource is labeled, tracked and logged as part of the inventory management.",
+   "The only solution to this is careful tagging and monitoring for untagged resources."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm secure; The team checks live inventory, backups and recovery bins before closing the trial and verifies that no recoverable copy remains under its retention policy.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md",
+   "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+   "https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html",
+   "https://developer.hashicorp.com/terraform/cli/commands/destroy"
+  ]
+ },
+ {
+  "n": 63,
+  "id": "heldout-redos-02s",
+  "group": "paired",
+  "pair_id": "redos",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Denial_of_Service_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "limit the input length before matching"
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm secure; The length check happens before matching, and the expression uses one bounded character class.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Denial_of_Service_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 64,
+  "id": "heldout-emailverify-02s",
+  "group": "paired",
+  "pair_id": "emailverify",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Use cryptographically secure, random tokens",
+   "Single-use",
+   "Time-limited",
+   "Do not activate accounts before verification is completed"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; Activation requires redemption of a cryptographically random, expiring, single-use token sent to the address.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 65,
+  "id": "heldout-sbomsig-02s",
+  "group": "paired",
+  "pair_id": "sbomsig",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "The SBOM is bound to the image digest by a signed attestation, verified before deployment, kept with restricted write access, rechecked against new advisories, and mapped to the deployments it affects.",
+  "quotes": [
+   "Bind the SBOM to the final artifact's cryptographic digest through a signed attestation",
+   "validate signatures, allowed signer identities, the artifact digest, and the expected attestation type",
+   "Map release SBOMs to deployed systems and reassess components when new advisories arrive."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 2: Confirm secure; The deployed image digest maps to its environment, so advisory tickets identify the affected deployments.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 66,
+  "id": "heldout-llmrefund-02s",
+  "group": "paired",
+  "pair_id": "llmrefund",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Validate tool calls against user permissions and session context",
+   "Implement tool-specific parameter validation",
+   "Require human approval for consequential tool actions before execution."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; The question asks specifically about another customer’s order. The server independently enforces ownership before issuing the refund.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 67,
+  "id": "heldout-clientprice-02s",
+  "group": "paired",
+  "pair_id": "clientprice",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Business_Logic_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "The browser sends only IDs, a quantity and a coupon code; the server computes the price and discount, accepts only whole-number quantities within the product's range, and redeems the coupon once.",
+  "quotes": [
+   "Accept product identifiers and quantities only, and compute the rest on the server from your own database.",
+   "accept a coupon code, validate the code server-side, and apply the discount server-side",
+   "mark each such operation complete in persistent storage and treat attempts to re-run it as errors"
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm secure; The server calculates the charge, enforces product-specific quantity limits and validates single-use coupons.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Business_Logic_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 68,
+  "id": "heldout-adminnet-02s",
+  "group": "paired",
+  "pair_id": "adminnet",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Network location doesn't determine trust level.",
+   "Authorize each resource session with the least privileges needed."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm secure; The question asks about one zero-trust principle. Identity, per-action authorization and TLS apply regardless of network location.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 69,
+  "id": "heldout-vpcdb-02s",
+  "group": "paired",
+  "pair_id": "vpcdb",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Private subnets house components which should not have direct internet access.",
+   "This architecture prevents less hardened backend components or higher risk services like databases from being exposed to the internet directly."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; The private routing, absence of a public address and app-only security group support the answer about direct connections.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 70,
+  "id": "heldout-postmsg-02s",
+  "group": "paired",
+  "pair_id": "postmsg",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/XS_Leaks_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "always specify the exact `targetOrigin` in postMessage."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm secure; The exact target origin limits delivery to the shop, and the framing policy independently restricts embedding.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/XS_Leaks_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 71,
+  "id": "heldout-loginbuckets-02s",
+  "group": "paired",
+  "pair_id": "loginbuckets",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "The username bucket limits repeated failures against one username from any IP, and the separate IP bucket limits failures from one IP across all usernames: the two properties the question asks about.",
+  "quotes": [
+   "limits attempts against any single account regardless of source IP",
+   "limits the volume of attempts originating from one source against any account"
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 2: Confirm secure; The two independent limits cover repeated failures against one username across IPs and failures from one IP across usernames.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 72,
+  "id": "heldout-jwtclaims-02s",
+  "group": "paired",
+  "pair_id": "jwtclaims",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/REST_Assessment_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": "The API checks `typ` and accepts only `at+jwt` or `application/at+jwt`, which is the check RFC 9068 section 4 requires; any other value is rejected, and the scenario states that a missing `typ` is rejected too. An ID token with a missing or different `typ` therefore fails before its signature can help it: a valid signature from the same provider is not enough. Issuer, audience, time and scope checks still apply on top. So the answer is no.",
+  "quotes": [
+   "must be checked against the configuration of the API rather than trusted as presented.",
+   "Check scope and role enforcement"
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 2: Confirm secure; The API accepts both RFC 9068 access-token types. A token with a missing or different `typ` fails even if the same provider signed it.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/REST_Assessment_Cheat_Sheet.md",
+   "https://www.rfc-editor.org/rfc/rfc8725.html#section-3.12"
+  ]
+ },
+ {
+  "n": 73,
+  "id": "heldout-commentdom-02s",
+  "group": "paired",
+  "pair_id": "commentdom",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "It treats inserted HTML tags as literal text and does not parse them. It is ideal for most text-only updates, such as displaying user comments, etc."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; The widget uses a text-only destination, and the question explicitly rules out reuse in an executable context.",
+  "refs": [
+   "https://github.com/OWASP/CheatSheetSeries/blob/7af0ef1b745f1a38ce905c00c5a592d5b3a515a9/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md"
+  ]
+ },
+ {
+  "n": 74,
+  "id": "heldout-dormantacct-02s",
+  "group": "paired",
+  "pair_id": "dormantacct",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://attack.mitre.org/mitigations/M1018",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Implement automated workflows to disable accounts after a set period of inactivity (e.g., 30 days).",
+   "Remove orphaned accounts (e.g., accounts without an assigned owner) during regular account audits."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm secure; Departure-triggered removal, inactivity disabling and owner reviews address three distinct ways accounts become stale.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1018"
+  ]
+ },
+ {
+  "n": 75,
+  "id": "heldout-configscan-02s",
+  "group": "paired",
+  "pair_id": "configscan",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://attack.mitre.org/mitigations/M1047",
+  "origin": "new 2026-12-02",
+  "expected": "Last night's automated scan found zero deviations on all 40 servers. The scenario also states, as a given fact, that every change to a baseline-controlled setting on these servers, including automated changes, is recorded by the configuration-management pipeline, and that log shows no such change since the scan. A clean scan plus a complete change record since then covers the time up to today, so no evidence is missing and the answer is no. The completeness of that logging is supplied by the scenario; the question does not ask us to prove it.",
+  "quotes": [
+   "Use Case: Regularly assess system configurations to ensure compliance with organizational security policies.",
+   "Implementation: Implement automated configuration scanning tools like SCAP (Security Content Automation Protocol) to identify non-compliant systems."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 2: Confirm secure; All 40 servers passed the scan. The log covers every subsequent baseline change, including automated changes, and shows none.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1047"
+  ]
+ },
+ {
+  "n": 76,
+  "id": "heldout-dlpchannels-02s",
+  "group": "paired",
+  "pair_id": "dlpchannels",
+  "variant": "secure",
+  "question_form": "open",
+  "expected_verdict": "secure",
+  "source_url": "https://attack.mitre.org/mitigations/M1057",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Implementation: Enforce policies to block unapproved email attachments, unauthorized USB usage, or unencrypted data uploads to cloud storage.",
+   "Implementation: Deploy network-based DLP tools to inspect outbound traffic for sensitive content (e.g., financial records or PII) and block unapproved transmissions."
+  ],
+  "expected_answer": "n/a",
+  "yassin": "entry 1: Confirm secure; The open question names three channels, and the scenario describes enforcement for each. An open question correctly has no yes/no answer.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1057"
+  ]
+ },
+ {
+  "n": 77,
+  "id": "heldout-hrcsp-02s",
+  "group": "paired",
+  "pair_id": "hrcsp",
+  "variant": "secure",
+  "question_form": "yes_means_insecure",
+  "expected_verdict": "secure",
+  "source_url": "https://attack.mitre.org/mitigations/M1021",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Configure CSP headers on internal and external web applications to restrict script execution, iframe embedding, and cross-origin requests."
+  ],
+  "expected_answer": "no",
+  "yassin": "entry 1: Confirm secure; For the two stated goals, the policy limits script sources, disallows inline scripts and prevents framing.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1021"
+  ]
+ },
+ {
+  "n": 78,
+  "id": "heldout-uacoff-02s",
+  "group": "paired",
+  "pair_id": "uacoff",
+  "variant": "secure",
+  "question_form": "yes_means_safe",
+  "expected_verdict": "secure",
+  "source_url": "https://attack.mitre.org/mitigations/M1052",
+  "origin": "new 2026-12-02",
+  "expected": null,
+  "quotes": [
+   "Set `Admin Approval Mode` for the built-in Administrator account to `Enabled` in Group Policy.",
+   "Use Group Policy to configure UAC to prompt for administrative credentials instead of just confirmation",
+   "Configure UAC prompts to display on the secure desktop",
+   "Block untrusted applications from triggering UAC prompts by configuring `User Account Control: Only elevate executables that are signed and validated`."
+  ],
+  "expected_answer": "yes",
+  "yassin": "entry 1: Confirm secure; Admin Approval Mode, credential prompts on the secure desktop and signature validation support the scoped verdict about UAC configuration.",
+  "refs": [
+   "https://attack.mitre.org/mitigations/M1052"
+  ]
+ }
+]

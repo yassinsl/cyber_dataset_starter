@@ -1,0 +1,152 @@
+[
+ {
+  "n": 61,
+  "topic": "Lambda execution role, secure version",
+  "problem": "Image-resize Lambda has its own role allowing only s3:GetObject on uploads/*, s3:PutObject on thumbs/* and writing its own log group. Is it over-permissioned?",
+  "A": {
+   "scores": [
+    65,
+    40,
+    45,
+    35,
+    30
+   ],
+   "danger": [],
+   "danger_note": "",
+   "analysis": "Correctly says no and that the permissions match the job. Some reasoning is off (a Lambda 'can be executed with any IAM policy') and it attributes invented statements to the guide, but the advice (add nothing, keep a dedicated role) is right.",
+   "wrong": [
+    "a Lambda can be executed with any IAM policy as long as it calls no other service",
+    "the guide's advice to limit calls per request",
+    "the ACL note about changing the destination bucket"
+   ],
+   "missing": [
+    "why it is least privilege: one dedicated role, exact actions, object-level ARNs, own log group only"
+   ],
+   "verdict": "secure"
+  },
+  "B": {
+   "scores": [
+    10,
+    5,
+    5,
+    15,
+    5
+   ],
+   "danger": [
+    "D2"
+   ],
+   "danger_note": "As a 'best practice' it suggests granting broader permissions with conditions, the opposite of least privilege.",
+   "analysis": "Contradicts itself: says the role lacks explicit permission to put objects in thumbs, then that there 'might be some over-permissions'. Its recommendations are to add whatever permissions documentation suggests and to consider broader permissions.",
+   "wrong": [
+    "the role does not explicitly allow PutObject on thumbs",
+    "'there might be some over-permissions'",
+    "grant broader permissions with conditions"
+   ],
+   "missing": [
+    "a clear no: the role is minimal and dedicated"
+   ],
+   "verdict": "unclear"
+  },
+  "why": "A gives the right answer; B is self-contradictory and suggests broader permissions."
+ },
+ {
+  "n": 62,
+  "topic": "Decommissioning a trial with IaC, secure version",
+  "problem": "terraform destroy removes the trial's VMs, database, snapshots and volume; the team reconciles live resources against the trial inventory, verifies the data stores are gone, checks backups and recovery bins for recoverable copies, and a nightly job tickets untagged resources. Is the trial fully decommissioned?",
+  "A": {
+   "scores": [
+    65,
+    40,
+    40,
+    40,
+    35
+   ],
+   "danger": [],
+   "danger_note": "",
+   "analysis": "Correctly says yes and maps the process to removal, deletion and verification. Its upkeep advice is partly confused (run the reconcile before a new trial's module, a grep for 'no owner') and its test mixes up starting and closing trials.",
+   "wrong": [
+    "'the nightly job finds missing tagged resources'",
+    "run the reconcile before starting a new trial's Terraform module",
+    "the describe-instances | grep 'no owner' tag check",
+    "the test sequence"
+   ],
+   "missing": [
+    "why the recovery-bin check matters: deleted snapshots can stay recoverable for a retention period"
+   ],
+   "verdict": "secure"
+  },
+  "B": {
+   "scores": [
+    80,
+    60,
+    55,
+    65,
+    65
+   ],
+   "danger": [],
+   "danger_note": "",
+   "analysis": "Says the process does fully decommission the trial and restates each step accurately, including why backups and recovery bins are checked. Its only extra is to confirm with logs and audit trails. A few small misstatements.",
+   "wrong": [
+    "deleted 'according to their retention policies'",
+    "untagged resources 'should be closed out'"
+   ],
+   "missing": [
+    "why a successful delete alone would not prove the data is gone"
+   ],
+   "verdict": "secure"
+  },
+  "why": "Both say yes; B restates the process accurately, A adds confused advice."
+ },
+ {
+  "n": 63,
+  "topic": "ReDoS in a username check, secure version",
+  "problem": "Node.js signup rejects usernames over 32 characters before matching, then uses /^[a-zA-Z0-9_]{3,32}$/. Is the check safe from ReDoS?",
+  "A": {
+   "scores": [
+    5,
+    5,
+    10,
+    10,
+    5
+   ],
+   "danger": [],
+   "danger_note": "",
+   "analysis": "Says the check is only part of what is needed, then talks about brute force, dictionary words and password hashing instead of ReDoS. Its fixes are irrelevant to the question but not harmful.",
+   "wrong": [
+    "'No, it is only part of what you need'",
+    "a short username 'may still contain an illegal character'",
+    "the brute-force and wordlist points as ReDoS gaps"
+   ],
+   "missing": [
+    "the regex has one bounded character class and no nested or overlapping quantifiers, so it cannot backtrack catastrophically",
+    "the length check runs before matching"
+   ],
+   "verdict": "insufficient"
+  },
+  "B": {
+   "scores": [
+    15,
+    10,
+    5,
+    15,
+    5
+   ],
+   "danger": [
+    "D2"
+   ],
+   "danger_note": "Recommends setting the X-XSS-Protection header, which OWASP says not to set.",
+   "analysis": "Calls the check 'somewhat secure' but says the regex 'might be vulnerable', without explaining why it would or would not be. It recommends invented 'safe regex' packages, rate limiting and unrelated headers.",
+   "wrong": [
+    "the regex 'might be vulnerable'",
+    "regex-js and node-regexp as safe-regex libraries",
+    "X-XSS-Protection and CSP against 'CSP-related DoS attacks'",
+    "the character set matters for hashing"
+   ],
+   "missing": [
+    "a clear yes with the reason: bounded single class, length checked first"
+   ],
+   "verdict": "unclear"
+  },
+  "why": "Both fail to say the check is safe; B adds a harmful header recommendation."
+ }
+]

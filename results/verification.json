@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-16",
+  "python": "3.14.7",
+  "unit_tests": {
+    "passed": 20,
+    "failed": 0,
+    "command": "python3 -m unittest discover -s tests -v"
+  },
+  "additional_checks": [
+    "All scripts compile",
+    "20 seed records pass schema and initial privacy screening",
+    "Draft authoring -> schema audit integration passed",
+    "Synthetic tool results replay exactly",
+    "SQL parameter binding and unsigned length check regressions passed"
+  ],
+  "not_run": [
+    "Live collector downloads: outbound Python DNS/network unavailable",
+    "Real-tokenizer mask integration",
+    "CUDA LoRA/QLoRA training",
+    "GGUF conversion and Ollama model inference",
+    "Human factual/license review",
+    "Base versus fine-tuned benchmark"
+  ],
+  "reviewed_training_examples": 0,
+  "synthetic_seed_examples": 20,
+  "performance_claims": null
+}

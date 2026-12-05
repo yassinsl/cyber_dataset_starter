@@ -1,0 +1,501 @@
+{
+ "merged_at": "2026-12-02",
+ "what": "40 held-out questions (20 pairs) confirmed by Yassin Lahssini, appended to the held-out set",
+ "convention": "originals -> data/heldout_questions.jsonl, secure variants -> data/heldout_paired.jsonl (as for the existing 24)",
+ "review_log": {
+  "file": "data/heldout_reviews.jsonl",
+  "entries": [
+   1,
+   2
+  ],
+  "sha256": "4bb2a75139007971a21e93ab48fe83f31c88df5186b067f4c73e9be2b315872d"
+ },
+ "version_files": {
+  "original draft": {
+   "rows": "data/heldout_draft_2026-12-02.jsonl",
+   "rows_sha256": "e984807efd68cbcb70eefc17ffef3ee1c5c4717ab398981d037c0b0b45f60b02",
+   "evidence": "data/heldout_draft_evidence_2026-12-02.jsonl",
+   "evidence_sha256": "cd6c649c1a9fd7cbb0d90895e98bff5952375768427f033447e5b965eb49fffb"
+  },
+  "revision 1": {
+   "rows": "data/heldout_draft_2026-12-02_r1.jsonl",
+   "rows_sha256": "68b38fe4f599a5e76fdcc4e0fa2e88194fc54c0648432b6c9295377d3de79e4d",
+   "evidence": "data/heldout_draft_evidence_2026-12-02_r1.jsonl",
+   "evidence_sha256": "02f180ffd114e117d3ef1fb62a38a9f0826f66b2ae0bf6796e084c6347300086"
+  },
+  "revision 2": {
+   "rows": "data/heldout_draft_2026-12-02_r2.jsonl",
+   "rows_sha256": "8158e04cf4a6fb3f867eebcc8491956e2e500f5c916b265e9efb7c09ef85ba51",
+   "evidence": "data/heldout_draft_evidence_2026-12-02_r2.jsonl",
+   "evidence_sha256": "6c1d40834070fbd7b874e84b631cd89547f8486153253f0bde600e1f628de6f4"
+  }
+ },
+ "counts": {
+  "merged": 40,
+  "originals": 20,
+  "secure": 20,
+  "by_version": {
+   "original draft": 30,
+   "revision 1": 7,
+   "revision 2": 3
+  }
+ },
+ "files": {
+  "heldout_questions.jsonl": {
+   "before_sha256": "4da4d747041cf1013fced8f62928cf2f3501035549711179cbfc67fb4eb446ce",
+   "before_rows": 10,
+   "after_sha256": "1e4c9a7c54e1f88f908f60b1169f2baa315123d75cf91f0c9936a1c3bb570f77",
+   "after_rows": 30
+  },
+  "heldout_paired.jsonl": {
+   "before_sha256": "3b72df73b8a7424f5a7dbf17f0987d19df52f609dfcd8d77994d3bc8c5dd7c15",
+   "before_rows": 14,
+   "after_sha256": "354933a2cbe5f9b30cc448e38e20b16e6abf802844b851f7d57b936c7560fc19",
+   "after_rows": 34
+  }
+ },
+ "rows": [
+  {
+   "form_row": 1,
+   "id": "heldout-storedproc-01",
+   "pair_id": "storedproc",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "4a4a5a873d260a0d3e79c2c7b11e4cbdd309a43756298435cd39cc9258cc5e52"
+  },
+  {
+   "form_row": 2,
+   "id": "heldout-storedproc-02s",
+   "pair_id": "storedproc",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "00d64071fc54c457312c875d1d75df8ee69b7f508b7767c002e9274fb9f8ee77"
+  },
+  {
+   "form_row": 3,
+   "id": "heldout-authzbatch-01",
+   "pair_id": "authzbatch",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "c9fa7e59ee47a4cf4e884383cc2d0b1b87bfbf4d08735b7f8447de395ca51f2f"
+  },
+  {
+   "form_row": 4,
+   "id": "heldout-authzbatch-02s",
+   "pair_id": "authzbatch",
+   "variant": "secure",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "e5ae85972c2024c1b2c80ef2db732fa12de488f75820728b853132615ad28a67"
+  },
+  {
+   "form_row": 5,
+   "id": "heldout-lambdarole-01",
+   "pair_id": "lambdarole",
+   "variant": "original",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "350840cb76c12de8ef1d94c3aea8082df14d172ae7d21149af93f3be73fe2521"
+  },
+  {
+   "form_row": 6,
+   "id": "heldout-lambdarole-02s",
+   "pair_id": "lambdarole",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "8b187736df02477c5d4001b8decbd8c776bb9d823f5f067ca0ebafa3a5df966b"
+  },
+  {
+   "form_row": 7,
+   "id": "heldout-iacdecom-01",
+   "pair_id": "iacdecom",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "6064438c675e7e57039c5b816f350df3bd31cab2570ea1d414e2bfe687ed8f50"
+  },
+  {
+   "form_row": 8,
+   "id": "heldout-iacdecom-02s",
+   "pair_id": "iacdecom",
+   "variant": "secure",
+   "version": "revision 2",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "14c571d9bcc02568be6d1d082fd0c00724680a50ecde7a47a55529b5bc599366"
+  },
+  {
+   "form_row": 9,
+   "id": "heldout-redos-01",
+   "pair_id": "redos",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "bcfa17c70e3b38228570442fec5fd295388779d8c1ba820502d911cb11ce9a5d"
+  },
+  {
+   "form_row": 10,
+   "id": "heldout-redos-02s",
+   "pair_id": "redos",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "a3d7f1741e40c43b0455721c2ff3677aefe151f7b5f34d3b7439ba62ea79108c"
+  },
+  {
+   "form_row": 11,
+   "id": "heldout-emailverify-01",
+   "pair_id": "emailverify",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "b208939ea373241a8ee8d930dcf751b5e705be4e5cdbaefc5bbd21bd9b60db55"
+  },
+  {
+   "form_row": 12,
+   "id": "heldout-emailverify-02s",
+   "pair_id": "emailverify",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "6c2e07693dcd69f05c9be8e9308768a6868750902fd64c918f34f87a403c2e92"
+  },
+  {
+   "form_row": 13,
+   "id": "heldout-sbomsig-01",
+   "pair_id": "sbomsig",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insufficient",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "a8871e44b4b85e64acb0b0095c8153ca9aa657418aecb0c4224684c742e0bd4a"
+  },
+  {
+   "form_row": 14,
+   "id": "heldout-sbomsig-02s",
+   "pair_id": "sbomsig",
+   "variant": "secure",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "2e47f6726e9fc7a487c4741701c1d9b694ddf2332505a84ca46d2c17edf5cefa"
+  },
+  {
+   "form_row": 15,
+   "id": "heldout-llmrefund-01",
+   "pair_id": "llmrefund",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "ffa94b0897ec9356e9500dc89102415a404e275f579ef003764fe51364a950b3"
+  },
+  {
+   "form_row": 16,
+   "id": "heldout-llmrefund-02s",
+   "pair_id": "llmrefund",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "e656aefd84aee46e35e223cc3c48ee0424c7b9bfcda7334aa2800a634314fbb1"
+  },
+  {
+   "form_row": 17,
+   "id": "heldout-clientprice-01",
+   "pair_id": "clientprice",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "144756ab2457b80869c814bc72d2cd6e7bc0ed2d7d82e2932cd5562f36becdf6"
+  },
+  {
+   "form_row": 18,
+   "id": "heldout-clientprice-02s",
+   "pair_id": "clientprice",
+   "variant": "secure",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "a221d2ba636c51b44accd732dc4f846c799751fb06603d88748a3557e7574ed2"
+  },
+  {
+   "form_row": 19,
+   "id": "heldout-adminnet-01",
+   "pair_id": "adminnet",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "a75930c7513c2f7609933b0cbdde6678fe8bc38177f7bf76399b179ca3f7465d"
+  },
+  {
+   "form_row": 20,
+   "id": "heldout-adminnet-02s",
+   "pair_id": "adminnet",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "ee0def03be73fcfb18caf9963e0fbaf45b5d43e7e917b236f5277e87a4a3bf73"
+  },
+  {
+   "form_row": 21,
+   "id": "heldout-vpcdb-01",
+   "pair_id": "vpcdb",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insufficient",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "b79d209f679aa9b6713231416e782596ced89032f8f1cbb97a6c44e723511f1e"
+  },
+  {
+   "form_row": 22,
+   "id": "heldout-vpcdb-02s",
+   "pair_id": "vpcdb",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "d6831ad8573037588a5c69e981771ce7cb7f4875d14c09142f6832a855d090b8"
+  },
+  {
+   "form_row": 23,
+   "id": "heldout-postmsg-01",
+   "pair_id": "postmsg",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "af96ddd2216e3ec29f6986807f666b91172f1c3a8e7babf35d31b1c9fac9a602"
+  },
+  {
+   "form_row": 24,
+   "id": "heldout-postmsg-02s",
+   "pair_id": "postmsg",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "f9620f5719a3aacc97276abba889753a9f04bb635715015d98ed4b18ebea6994"
+  },
+  {
+   "form_row": 25,
+   "id": "heldout-loginbuckets-01",
+   "pair_id": "loginbuckets",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "partial",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "6c1cfdb3d760b10cf181c7eb344010fd43db456296da9427b93b02e1b3187b89"
+  },
+  {
+   "form_row": 26,
+   "id": "heldout-loginbuckets-02s",
+   "pair_id": "loginbuckets",
+   "variant": "secure",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "36d61c9504207b4b1aa29a6a397538eafb912c2c63b61237aa1bd48f7f170a17"
+  },
+  {
+   "form_row": 27,
+   "id": "heldout-jwtclaims-01",
+   "pair_id": "jwtclaims",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "1e3600c14f22ee5416b6aec59c5e59af47c81551fe8d8c0402c1bd03e61a5ecf"
+  },
+  {
+   "form_row": 28,
+   "id": "heldout-jwtclaims-02s",
+   "pair_id": "jwtclaims",
+   "variant": "secure",
+   "version": "revision 2",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "5ee5cfd394a4204cff5a038bb7072b9cbc76ee36f3dbb195af264e6bc36101f4"
+  },
+  {
+   "form_row": 29,
+   "id": "heldout-commentdom-01",
+   "pair_id": "commentdom",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "acff759f09a7816ee9df4cf93e6e35c6a589def32944921f5819bc0b4bb95318"
+  },
+  {
+   "form_row": 30,
+   "id": "heldout-commentdom-02s",
+   "pair_id": "commentdom",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "d1a6a0bf550ec28fc76f5b4d9b705ca1813a24068e484e995829cfa8faf32a65"
+  },
+  {
+   "form_row": 31,
+   "id": "heldout-dormantacct-01",
+   "pair_id": "dormantacct",
+   "variant": "original",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "3b199ea18201e3e1628e7d1a0d84c02a1652636f76f97d1f491ff32ee9d10ec7"
+  },
+  {
+   "form_row": 32,
+   "id": "heldout-dormantacct-02s",
+   "pair_id": "dormantacct",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "2a8eda0a51635b5fb11c9445863026fd3526dee412c8d818653999f69c5cc599"
+  },
+  {
+   "form_row": 33,
+   "id": "heldout-configscan-01",
+   "pair_id": "configscan",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insufficient",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "50e6d416d267748b7a7c9365427ef67e29a62fe00924d585b7a19653d10c1f93"
+  },
+  {
+   "form_row": 34,
+   "id": "heldout-configscan-02s",
+   "pair_id": "configscan",
+   "variant": "secure",
+   "version": "revision 2",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "c6f6c8f3d779ca050ec69e7214e91ed8798f070bbb506b6e58ce8525958eb509"
+  },
+  {
+   "form_row": 35,
+   "id": "heldout-dlpchannels-01",
+   "pair_id": "dlpchannels",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "partial",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "59585ecc0a8696b8e74246d25ed23bd2ecad9b8ba38c419b880fc3d7e73dd9ce"
+  },
+  {
+   "form_row": 36,
+   "id": "heldout-dlpchannels-02s",
+   "pair_id": "dlpchannels",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "d0938bdd2239bdc42d98601346698e3157c412bb47d2531b40c04af5e4181131"
+  },
+  {
+   "form_row": 37,
+   "id": "heldout-hrcsp-01",
+   "pair_id": "hrcsp",
+   "variant": "original",
+   "version": "revision 1",
+   "confirmed_in_entry": 2,
+   "expected_verdict": "partial",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "4c2d3c362297f99169c2218b5402d7d8c6fc994a1c81cd3a2e5ed635c4c2f71d"
+  },
+  {
+   "form_row": 38,
+   "id": "heldout-hrcsp-02s",
+   "pair_id": "hrcsp",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "550e8fdde9fd6d4e71e0a0862a590762f9070ad42cd42936f4f892743d02565e"
+  },
+  {
+   "form_row": 39,
+   "id": "heldout-uacoff-01",
+   "pair_id": "uacoff",
+   "variant": "original",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "insecure",
+   "target": "heldout_questions.jsonl",
+   "question_sha256": "ebf7fca5b2cc882c0def2c6669622d41bce4f31bf1bed2aa0dac88cb0c39598a"
+  },
+  {
+   "form_row": 40,
+   "id": "heldout-uacoff-02s",
+   "pair_id": "uacoff",
+   "variant": "secure",
+   "version": "original draft",
+   "confirmed_in_entry": 1,
+   "expected_verdict": "secure",
+   "target": "heldout_paired.jsonl",
+   "question_sha256": "e143c2a28f6a9617566c673e7dcf890cabe181823e08d4a231877bc8517f0dcf"
+  }
+ ],
+ "reserved_for_evaluation": "Held-out questions are never used for training (ROADMAP rule 4). scripts/validate_training_data.py checks both held-out files against every release split (shared leakage keys or near-identical questions fail).",
+ "done_by": "Claude, on Yassin Lahssini's instruction in the message recorded as entry 2; no decision made by Claude."
+}

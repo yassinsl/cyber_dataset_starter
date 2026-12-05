@@ -1,0 +1,3 @@
+# Local, CPU-only checks (masking/tokenization validation). Same transformers as the Kaggle pilot run.
+transformers==5.20.2
+jinja2>=3.1

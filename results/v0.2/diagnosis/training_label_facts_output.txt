@@ -1,0 +1,29 @@
+Join: 165 training rows, each matched exactly once in data/verdict_labels_reviewed_2026-12-03_batch9_10.jsonl (214 label rows; 49 labels belong to rows outside train).
+Training verdicts: {'insecure': 72, 'secure': 39, 'insufficient': 28, 'partial': 23, 'explanation': 3}
+Secure: 39 of 165 training rows; 15 of 44 code-review rows {'insecure': 26, 'secure': 15, 'partial': 2, 'insufficient': 1}
+Projection: adding 20 reviewed secure twins would give 59 secure training rows.
+
+Source URLs: 118; with both a secure and an insecure training row: 16
+  CORS_Security_Cheat_Sheet.md                               secure ['cyber-corsallow-001'] insecure ['cyber-cors-001-r2']
+  Cryptographic_Storage_Cheat_Sheet.md                       secure ['cyber-aesgcm-001', 'cyber-csprng-001'] insecure ['cyber-ecbcolumn-001']
+  DOM_based_XSS_Prevention_Cheat_Sheet.md                    secure ['cyber-domxss-001'] insecure ['cyber-settimeouthash-001']
+  Database_Security_Cheat_Sheet.md                           secure ['cyber-dbprivate-001'] insecure ['cyber-dbrootnoverify-001', 'cyber-dbthick-001']
+  Key_Management_Cheat_Sheet.md                              secure ['cyber-kmsenvelope-001'] insecure ['cyber-dekleak-001', 'cyber-keymgmt-001']
+  LDAP_Injection_Prevention_Cheat_Sheet.md                   secure ['cyber-ldapfilter-001'] insecure ['cyber-ldapbind-001']
+  M1042                                                      secure ['cyber-sshdhardening-001'] insecure ['cyber-addins-001']
+  Network_Segmentation_Cheat_Sheet.md                        secure ['cyber-segmentdmz-001'] insecure ['cyber-segment-001-r2']
+  SQL_Injection_Prevention_Cheat_Sheet.md                    secure ['cyber-sqlparam-001'] insecure ['cyber-storedproc-001']
+  Session_Management_Cheat_Sheet.md                          secure ['cyber-idletimeout-001'] insecure ['cyber-session-001', 'cyber-sessionlogout-001']
+  Symfony_Cheat_Sheet.md                                     secure ['cyber-symfonyremove-001'] insecure ['cyber-twigraw-001']
+  Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md          secure ['cyber-redirect-001'] insecure ['cyber-nextprefix-001']
+  Workload_Identity_Federation_Cheat_Sheet.md                secure ['cyber-wifscoped-001'] insecure ['cyber-wif-001']
+  XML_External_Entity_Prevention_Cheat_Sheet.md              secure ['cyber-defusedxml-001'] insecure ['cyber-xxe-001-r2']
+  access-control.mdx                                         secure ['cyber-anonrestrict-001'] insecure ['cyber-anonread-001']
+  row-level-security.mdx                                     secure ['cyber-viewinvoker-001'] insecure ['cyber-rlsnoto-001', 'cyber-rlsoff-001']
+
+Deliberately matched flawed/fixed pairs:
+  (a) pairing fields: none
+  (b) pairing words in notes/generation/leakage keys: none
+  (c) shared case-key stems: none
+  (d) same-source opposite-label row combinations: 21; question similarity >= 0.80: 0; highest: [(0.38, 'cyber-cors-001-r2', 'cyber-corsallow-001'), (0.15, 'cyber-anonread-001', 'cyber-anonrestrict-001'), (0.14, 'cyber-rlsnoto-001', 'cyber-viewinvoker-001')]
+  => deliberately matched pairs found: 0

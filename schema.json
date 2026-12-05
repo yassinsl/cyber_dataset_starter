@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cybersecurity conversation v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "system",
+              "user",
+              "assistant",
+              "tool"
+            ]
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "function"
+                },
+                "function": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "arguments": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "arguments"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "function"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "tool_call_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "category": {
+      "enum": [
+        "linux_security",
+        "web_security",
+        "network_security",
+        "identity_security",
+        "vulnerability_analysis",
+        "malware_defense",
+        "cryptography",
+        "secure_coding",
+        "incident_response",
+        "ai_security"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "task_type": {
+      "enum": [
+        "explanation",
+        "code_review",
+        "root_cause",
+        "patch_validation",
+        "log_analysis",
+        "tool_interpretation",
+        "uncertainty",
+        "prompt_injection"
+      ]
+    },
+    "language": {
+      "const": "en"
+    },
+    "leakage_keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "accessed_at": {
+            "type": "string"
+          },
+          "source_license": {
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "reference",
+              "training",
+              "evaluation"
+            ]
+          },
+          "transformation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "url",
+          "revision",
+          "content_sha256",
+          "accessed_at",
+          "source_license",
+          "purpose",
+          "transformation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "properties": {
+        "record_license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending_review",
+            "approved",
+            "excluded"
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_license",
+        "status",
+        "attribution",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "review_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accuracy": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "evidence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "clarity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_status",
+        "reviewer",
+        "reviewed_at",
+        "accuracy",
+        "evidence",
+        "clarity",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "generation": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "original_synthetic",
+            "human_authored",
+            "source_adapted",
+            "lab_recorded"
+          ]
+        },
+        "generator": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "generator",
+        "generated_at",
+        "prompt_version"
+      ],
+      "additionalProperties": false
+    },
+    "lab": {
+      "type": "object",
+      "properties": {
+        "authorized": {
+          "type": "boolean"
+        },
+        "environment": {
+          "enum": [
+            "conceptual",
+            "isolated_fixture"
+          ]
+        },
+        "executed": {
+          "type": "boolean"
+        },
+        "fixture_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "authorized",
+        "environment",
+        "executed",
+        "fixture_id"
+      ],
+      "additionalProperties": false
+    },
+    "verified_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim",
+          "evidence",
+          "check"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "function"
+          },
+          "function": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "parameters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "function"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "messages",
+    "category",
+    "difficulty",
+    "task_type",
+    "language",
+    "leakage_keys",
+    "provenance",
+    "licensing",
+    "quality",
+    "generation",
+    "lab",
+    "verified_facts",
+    "tools"
+  ],
+  "additionalProperties": false
+}

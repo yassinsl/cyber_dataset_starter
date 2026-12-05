@@ -1,0 +1,20 @@
+{
+  "_note": "v0.2 config, drafted by Claude on 2026-12-05 for release v2 (165 train rows); pending Yassin's review. Same model, revision, LoRA, learning rate, batch and epochs as the v0.1 pilot, so only the data changes. eval_steps 10 instead of 3, because 165 rows give 42 steps per epoch.",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 42,
+  "max_length": 2048,
+  "quantization": "nf4",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "learning_rate": 0.0001,
+  "epochs": 3,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "eval_steps": 10
+}

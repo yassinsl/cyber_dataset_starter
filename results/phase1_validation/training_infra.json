@@ -1,0 +1,267 @@
+{
+  "tokens": {
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|endoftext|>",
+    "im_end_id": 151645,
+    "chat_template_sha256": "2e2d2512cfe46af53dc1eed45368ecaab26ac4461c480e6b69fe571cf0ceaa75",
+    "matches_run_manifest": true
+  },
+  "masking": {
+    "rows_checked": 30,
+    "rows_with_problems": 0,
+    "longest_row_tokens": 495,
+    "max_length": 2048,
+    "multi_turn_rows": 0,
+    "tool_rows": 0,
+    "rows": [
+      {
+        "id": "cyber-aiagent-001",
+        "split": "train",
+        "tokens": 429,
+        "supervised_tokens": 293,
+        "problems": []
+      },
+      {
+        "id": "cyber-cmdarg-001",
+        "split": "train",
+        "tokens": 433,
+        "supervised_tokens": 313,
+        "problems": []
+      },
+      {
+        "id": "cyber-cors-001",
+        "split": "train",
+        "tokens": 428,
+        "supervised_tokens": 272,
+        "problems": []
+      },
+      {
+        "id": "cyber-csprng-001",
+        "split": "train",
+        "tokens": 389,
+        "supervised_tokens": 272,
+        "problems": []
+      },
+      {
+        "id": "cyber-ctoolchain-001",
+        "split": "train",
+        "tokens": 495,
+        "supervised_tokens": 338,
+        "problems": []
+      },
+      {
+        "id": "cyber-dbthick-001",
+        "split": "train",
+        "tokens": 362,
+        "supervised_tokens": 251,
+        "problems": []
+      },
+      {
+        "id": "cyber-domxss-001",
+        "split": "train",
+        "tokens": 393,
+        "supervised_tokens": 254,
+        "problems": []
+      },
+      {
+        "id": "cyber-drfperm-001",
+        "split": "train",
+        "tokens": 416,
+        "supervised_tokens": 314,
+        "problems": []
+      },
+      {
+        "id": "cyber-hsts-001",
+        "split": "train",
+        "tokens": 460,
+        "supervised_tokens": 321,
+        "problems": []
+      },
+      {
+        "id": "cyber-idor-001",
+        "split": "train",
+        "tokens": 419,
+        "supervised_tokens": 267,
+        "problems": []
+      },
+      {
+        "id": "cyber-inputval-001",
+        "split": "train",
+        "tokens": 348,
+        "supervised_tokens": 240,
+        "problems": []
+      },
+      {
+        "id": "cyber-k8spod-001",
+        "split": "train",
+        "tokens": 430,
+        "supervised_tokens": 257,
+        "problems": []
+      },
+      {
+        "id": "cyber-keymgmt-001",
+        "split": "train",
+        "tokens": 390,
+        "supervised_tokens": 272,
+        "problems": []
+      },
+      {
+        "id": "cyber-mfachange-001",
+        "split": "train",
+        "tokens": 387,
+        "supervised_tokens": 273,
+        "problems": []
+      },
+      {
+        "id": "cyber-modelfile-001",
+        "split": "train",
+        "tokens": 323,
+        "supervised_tokens": 217,
+        "problems": []
+      },
+      {
+        "id": "cyber-railslink-001",
+        "split": "train",
+        "tokens": 322,
+        "supervised_tokens": 213,
+        "problems": []
+      },
+      {
+        "id": "cyber-redirect-001",
+        "split": "train",
+        "tokens": 374,
+        "supervised_tokens": 257,
+        "problems": []
+      },
+      {
+        "id": "cyber-segment-001",
+        "split": "train",
+        "tokens": 356,
+        "supervised_tokens": 238,
+        "problems": []
+      },
+      {
+        "id": "cyber-session-001",
+        "split": "train",
+        "tokens": 429,
+        "supervised_tokens": 295,
+        "problems": []
+      },
+      {
+        "id": "cyber-sqlorder-001",
+        "split": "train",
+        "tokens": 378,
+        "supervised_tokens": 247,
+        "problems": []
+      },
+      {
+        "id": "cyber-threatmodel-001",
+        "split": "train",
+        "tokens": 259,
+        "supervised_tokens": 171,
+        "problems": []
+      },
+      {
+        "id": "cyber-vpatch-001",
+        "split": "train",
+        "tokens": 358,
+        "supervised_tokens": 237,
+        "problems": []
+      },
+      {
+        "id": "cyber-webcache-001",
+        "split": "train",
+        "tokens": 306,
+        "supervised_tokens": 190,
+        "problems": []
+      },
+      {
+        "id": "cyber-xxssheader-001",
+        "split": "train",
+        "tokens": 317,
+        "supervised_tokens": 208,
+        "problems": []
+      },
+      {
+        "id": "cyber-ldapbind-001",
+        "split": "validation",
+        "tokens": 375,
+        "supervised_tokens": 202,
+        "problems": []
+      },
+      {
+        "id": "cyber-sri-001",
+        "split": "validation",
+        "tokens": 418,
+        "supervised_tokens": 297,
+        "problems": []
+      },
+      {
+        "id": "cyber-wif-001",
+        "split": "validation",
+        "tokens": 367,
+        "supervised_tokens": 239,
+        "problems": []
+      },
+      {
+        "id": "cyber-logging-001",
+        "split": "test",
+        "tokens": 399,
+        "supervised_tokens": 267,
+        "problems": []
+      },
+      {
+        "id": "cyber-pqc-001",
+        "split": "test",
+        "tokens": 373,
+        "supervised_tokens": 254,
+        "problems": []
+      },
+      {
+        "id": "cyber-xxe-001",
+        "split": "test",
+        "tokens": 416,
+        "supervised_tokens": 289,
+        "problems": []
+      }
+    ]
+  },
+  "duplicates_and_leakage": {
+    "near_duplicates": [],
+    "max_question_similarity": 0.045,
+    "keys_shared_between_splits": {},
+    "documents_shared_between_splits": {},
+    "heldout_or_benchmark_overlaps": [],
+    "thresholds": {
+      "question": 0.5,
+      "answer": 0.5
+    }
+  },
+  "reproducibility": {
+    "data_sha256_matches_manifest": {
+      "train": true,
+      "validation": true
+    },
+    "config_vs_resolved_diff": {},
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "seed": 42,
+    "environment_freeze_present": true,
+    "script_sha256": {
+      "train.py": "fcfde814b54b983dfed3220ca3e97796490d791957b1ec0e0549cc2f2ac2acb9",
+      "tokenize_data.py": "b32f9f289c04572fb4d6117fad7c12c5b3cf0bd6a0d24d2c1932f109a49f58c8",
+      "preprocess.py": "1ae37bdbdabb93a9a84d89daef8376965e4613adfafb8fd021af71240e75e5a3",
+      "kaggle_compare.py": "a2dcf732bc541e89327600b127997dbf3c417067e90c585e90a5161bb6f97d39"
+    }
+  },
+  "preserve": {
+    "verified_files": 18,
+    "changed_or_missing": [],
+    "new_files": [
+      "compare/blind_eval_v2.md",
+      "compare/unblinded_summary.json"
+    ]
+  },
+  "fails": [],
+  "warnings": []
+}

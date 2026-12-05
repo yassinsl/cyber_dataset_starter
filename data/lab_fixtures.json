@@ -1,0 +1,49 @@
+{
+  "scan-local-01": {
+    "host": "192.0.2.20",
+    "ports": [
+      {
+        "banner": "OpenSSH 8.9p1 Ubuntu",
+        "port": 22,
+        "service": "ssh",
+        "state": "open"
+      },
+      {
+        "port": 8080,
+        "service": "http",
+        "state": "open",
+        "title": "Training dashboard"
+      }
+    ],
+    "synthetic": true
+  },
+  "auth-local-01": {
+    "events": [
+      {
+        "result": "Failed password",
+        "source": "192.0.2.44",
+        "time": "2026-01-01T10:00:00Z",
+        "user": "labuser"
+      },
+      {
+        "result": "Failed password",
+        "source": "192.0.2.44",
+        "time": "2026-01-01T10:00:02Z",
+        "user": "labuser"
+      },
+      {
+        "result": "Failed password",
+        "source": "192.0.2.44",
+        "time": "2026-01-01T10:00:04Z",
+        "user": "labuser"
+      },
+      {
+        "result": "Accepted publickey",
+        "source": "192.0.2.10",
+        "time": "2026-01-01T10:02:00Z",
+        "user": "labuser"
+      }
+    ],
+    "synthetic": true
+  }
+}

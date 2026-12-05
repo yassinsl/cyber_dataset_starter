@@ -1,0 +1,10 @@
+{
+ "statements": {
+  "Score version r2": "r2 = r1 with rule S1 applied. Yassin accepted S1 (\"Apply S1 to all 60\", human_review.jsonl entry 1): on safe-code questions, vulnerability identification means the answer names the control that blocks the attack, and mitigation means it keeps that control, does not weaken it, and gives a regression test. Claude re-read all 60 answers on the 30 safe-code questions: 26 changed on those two criteria, 34 kept. The new numbers are AI judgments pending review; flags, verdicts and the other three criteria are identical to r1. The full list is in the score file, meta.scoring_rule_changes.",
+  "Still pending": "S2 (Q54 B D2), S3 (10 flag calls), the 11 uncertain questions of r1, the confirmed-label and gate files, and Yassin's UNBLIND sign-off. The sentence about human_review.jsonl entry 8 below is v0.1 text built into blind_eval.py; v0.2 has no known-answer check yet."
+ },
+ "limitations": [
+  "One AI rater. The 729 rule variations test sensitivity to the weights, not a second opinion.",
+  "Q58 (heldout-passkey-02s): the sheet says secure, but v0.1 human_review.jsonl entry 6 confirmed \"insufficient\" for this question; its scores were left as in r1 for Yassin to settle in the label files."
+ ]
+}

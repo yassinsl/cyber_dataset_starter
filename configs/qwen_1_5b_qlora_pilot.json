@@ -1,0 +1,20 @@
+{
+  "_note": "Pilot config for 30-50 reviewed rows. Same model/LoRA as qwen_1_5b_qlora.json; smaller accumulation, more epochs, frequent eval so a tiny dataset still gets ~15-30 optimizer steps and a validation signal. Not for the 800-row run.",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 42,
+  "max_length": 2048,
+  "quantization": "nf4",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "learning_rate": 0.0001,
+  "epochs": 3,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "eval_steps": 3
+}

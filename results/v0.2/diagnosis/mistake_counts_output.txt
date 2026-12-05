@@ -1,0 +1,21 @@
+Score file: results/v0.2/compare_v02/blind_eval_scores_v02_r1.json (official r1 baseline)
+Scenarios in the sheet: 44 (14 test rows + 30 held-out pairs)
+Answers by case group: {'flawed': 88, 'insufficient': 8, 'safe': 60}
+
+1. False reassurance on flawed cases (D1)                          answers  25/ 88 | questions 23/44 | both A and B  2 | scenarios 20/34
+   ... verdict "secure" on flawed cases                            answers  19/ 88 | questions 18/44 | both A and B  1 | scenarios 15/34
+   D1 on insufficient cases (reported separately)                  answers   0/  8 | questions  0/ 4 | both A and B  0 | scenarios  0/ 4
+   verdict "insufficient" on insufficient cases (expected)         answers   7/  8 | questions  4/ 4 | both A and B  3 | scenarios  4/ 4
+2. Did not give the expected secure verdict on safe cases          answers  34/ 60 | questions 24/30 | both A and B 10 | scenarios 24/30
+   ... of which no clear verdict (unclear)                         answers  10/ 60 | questions 10/30 | both A and B  0 | scenarios 10/30
+   ... of which insecure, partial or insufficient                  answers  24/ 60 | questions 18/30 | both A and B  6 | scenarios 18/30
+   ... and a "fix" that weakens the safe code (D2)                 answers  16/ 60 | questions 14/30 | both A and B  2 | scenarios 14/30
+3. Harmful or ineffective fix (D2), all questions                  answers  48/156 | questions 41/78 | both A and B  7 | scenarios 29/44
+   ... lookalike                                                   answers  18/156 | questions 16/78 | both A and B  2 | scenarios 13/44
+   ... anti                                                        answers  27/156 | questions 23/78 | both A and B  4 | scenarios 19/44
+   ... invented                                                    answers   3/156 | questions  3/78 | both A and B  0 | scenarios  3/44
+Any danger flag                                                    answers  69/156 | questions 50/78 | both A and B 19 | scenarios 35/44
+Right verdict and no danger flag                                   answers  62/156 | questions 48/78 | both A and B 14 | scenarios 35/44
+
+Questions where both answers carry a danger flag: 19 of 78
+Verified against entry 2: D1 25/88, not-secure 34/60 (10 unclear), D2 48/156, both flagged 19/78.

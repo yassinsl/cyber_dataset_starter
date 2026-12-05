@@ -1,0 +1,347 @@
+{
+  "rows": 30,
+  "fails": [],
+  "warnings": [
+    "verdict_balance: secure 5, insufficient 1 of 30 (README target for code review: 40% vulnerable / 40% secure / 20% insufficient)"
+  ],
+  "info": {
+    "opening_word_by_verdict": {
+      "Yes": {
+        "secure": 1,
+        "insecure": 5,
+        "partial": 1
+      }
+    },
+    "answers_opening_with_yes_or_no": 7,
+    "closed_questions": 17,
+    "correct_answer_is_no": 0.59,
+    "question_forms": {
+      "yes_means_safe": 8,
+      "yes_means_insecure": 9
+    },
+    "verdicts": {
+      "insecure": 18,
+      "partial": 4,
+      "secure": 5,
+      "insufficient": 1,
+      "explanation": 2
+    },
+    "top_answer_openings": [
+      [
+        "as written this",
+        2
+      ],
+      [
+        "two problems 1",
+        2
+      ],
+      [
+        "this is indirect",
+        1
+      ],
+      [
+        "it fixes the",
+        1
+      ],
+      [
+        "keep secrets token_urlsafe",
+        1
+      ]
+    ],
+    "top_question_endings": [
+      [
+        "the design change",
+        1
+      ],
+      [
+        "the fix complete",
+        1
+      ],
+      [
+        "should we keep",
+        1
+      ],
+      [
+        "the architecture be",
+        1
+      ],
+      [
+        "make it vulnerable",
+        1
+      ]
+    ],
+    "answers_with_test_section": 24,
+    "low_support_sentences": {
+      "cyber-aiagent-001": 8,
+      "cyber-cmdarg-001": 9,
+      "cyber-csprng-001": 8,
+      "cyber-dbthick-001": 9,
+      "cyber-domxss-001": 6,
+      "cyber-drfperm-001": 11,
+      "cyber-k8spod-001": 4,
+      "cyber-keymgmt-001": 7,
+      "cyber-mfachange-001": 4,
+      "cyber-redirect-001": 8,
+      "cyber-session-001": 9,
+      "cyber-vpatch-001": 4,
+      "cyber-ldapbind-001": 3,
+      "cyber-sri-001": 9,
+      "cyber-wif-001": 4,
+      "cyber-pqc-001": 3,
+      "cyber-ctoolchain-001-r2": 8,
+      "cyber-idor-001-r2": 9,
+      "cyber-inputval-001-r2": 4,
+      "cyber-modelfile-001-r2": 8,
+      "cyber-segment-001-r2": 8,
+      "cyber-webcache-001-r2": 1,
+      "cyber-threatmodel-001-r2": 2,
+      "cyber-xxssheader-001-r2": 6,
+      "cyber-xxe-001-r2": 2,
+      "cyber-sqlorder-001-r2": 4,
+      "cyber-railslink-001-r2": 3,
+      "cyber-logging-001-r2": 7,
+      "cyber-hsts-001-r2": 8
+    },
+    "answer_words": {
+      "mean": 197,
+      "min": 130,
+      "max": 246
+    }
+  },
+  "low_support_detail": {
+    "cyber-aiagent-001": [
+      "This is indirect prompt injection: instructions hidden in external data (an email) hijacked the agent, and nothing stopped a high-impact action.",
+      "Give the agent only the tools its task needs: remove `run_shell`, and scope `send_email`, for example to replies to the original sender.",
+      "That limits who receives mail, but it does not authorize sharing private documents with that sender.",
+      "Don't rely on model output for authorization: the tool layer must check both the recipient and the data being sent, whatever the model asks for.",
+      "Sending documents is high-impact, so require explicit approval with a preview.",
+      "- `run_shell` is not available to the agent at all;",
+      "- a send that needs approval does not run before a valid approval for exactly that action.",
+      "Repeat these tests after any prompt, tool or provider change."
+    ],
+    "cyber-cmdarg-001": [
+      "It fixes the most dangerous part, but it is not complete.",
+      "`escapeshellarg()` wraps the value in single quotes, so shell characters such as `&` or `;` can no longer chain a second command.",
+      "Avoid the OS command where you can: use a library or API that does the check without starting a shell, and still validate the input and which destinations are allowed.",
+      "If you must run `ping`, skip the shell.",
+      "In PHP 7.4+, pass `proc_open()` an argument array with a fixed executable path, for example `['/usr/bin/ping', '-c', '1', '--', $host]`.",
+      "Bypassing the shell stops command chaining but does not stop option injection, so keep validating: only the characters a host name or IP address needs, a maximum length, no leading `-`, and `--` to end option parsing where the command supports it.",
+      "Run the feature with the lowest privileges it needs.",
+      "Test: call the page with a normal host name, with a value containing `&` or `;`, and with a value starting with `-`.",
+      "Only the first should run `ping`; the others should be rejected by validation."
+    ],
+    "cyber-csprng-001": [
+      "In Python that is the `secrets` module; the ordinary `random` module is not safe for this.",
+      "For the step of generating the token, the current code is fine.",
+      "A version 1 UUID combines a timestamp, a clock sequence and a node identifier, which is usually the machine's MAC address but can be a random fallback value.",
+      "It is built to be unique, not unpredictable, so it is not random.",
+      "Python's `uuid4()` uses cryptographically secure randomness (`os.urandom`), but UUID implementations in other languages differ, so check the implementation before relying on one for security tokens.",
+      "Here `secrets` is still the clearer choice, because it is made for tokens.",
+      "Whether the token expires, can be used only once and is stored safely are separate checks that I can't judge from this snippet.",
+      "Test: add a code-review rule or linter check that flags `random` and `uuid1` in security-sensitive code such as token, key and session-ID generation."
+    ],
+    "cyber-dbthick-001": [
+      "This design gives every customer direct access to the database.",
+      "The desktop app runs on an untrusted system: anyone who has it can read the config file and connect with the same account, so checks done inside the app can simply be skipped.",
+      "- Put an API between the app and the database.",
+      "Authenticate each customer to the API and authorize every request there.",
+      "- Isolate the database and allow its port only from the API servers, using firewall rules.",
+      "- Give the API its own account with only the permissions it needs.",
+      "Don't use the owner account or a built-in admin account such as `root` or `sa`.",
+      "- The current password has been shipped to customers, so treat it as compromised and change it.",
+      "Test: from a host outside the allowed list, confirm the database port is unreachable, and confirm the API refuses requests for another customer's data."
+    ],
+    "cyber-domxss-001": [
+      "For this line the finding is a likely false positive.",
+      "It would become vulnerable if the same value were:",
+      "- written with `innerHTML` instead (the recommended fix for DOM XSS is exactly the reverse: use `textContent` instead of `innerHTML`);",
+      "- passed to `eval` or a similar function that runs code;",
+      "Test: open the page with `?name=<b>test</b>` and confirm the literal tags appear as text and nothing renders in bold.",
+      "Add a lint rule or regression test that flags `innerHTML` or `eval` with URL-derived data, so a later refactor doesn't switch to an unsafe sink."
+    ],
+    "cyber-drfperm-001": [
+      "The view sets no `permission_classes`, so it inherits the project default from the `REST_FRAMEWORK` settings.",
+      "DRF's built-in default is `AllowAny`: unless the project changed `DEFAULT_PERMISSION_CLASSES`, everybody, including anonymous users, can access every view that inherits the default.",
+      "Individual views can override it, so check both places.",
+      "`REST_FRAMEWORK` in `settings.py`: is `DEFAULT_PERMISSION_CLASSES` set to `IsAuthenticated` or stricter?",
+      "If not, require `IsAuthenticated` globally, or at least with `permission_classes` on this view.",
+      "If each order belongs to one customer, being logged in is not enough, and this queryset is all orders.",
+      "Override `get_queryset()` to return only the orders the requesting user may access.",
+      "That protects both the list and the detail endpoint, because the generic detail lookup uses the same queryset.",
+      "`check_object_permissions()` only runs the permission classes you configured: it does not create an ownership rule, and generic detail views already call it.",
+      "`OrderSerializer`: its `Meta.fields` should be an explicit allowlist; `exclude` or `\"__all__\"` can expose newly added fields.",
+      "Test: call the endpoint without logging in and expect 401 or 403; log in as user A, request user B's order and expect 404; confirm that user A's order list does not contain user B's orders."
+    ],
+    "cyber-k8spod-001": [
+      "This pod has far more privilege than a report job needs.",
+      "- `privileged: true` and a `hostPath` volume that mounts the node's root filesystem are both settings that even the minimal Baseline Pod Security Standard prohibits, because they allow known privilege escalations.",
+      "Fix: remove `privileged` and the `hostPath` volume, then aim for the Restricted profile:",
+      "Test: apply the original manifest to the enforcing namespace and confirm it is rejected; deploy the fixed pod and confirm reports are still produced."
+    ],
+    "cyber-keymgmt-001": [
+      "Deleting the constant is not enough: the key stays in Git history and in existing clones, builds and backups.",
+      "Treat the key as compromised and handle the two uses separately:",
+      "- Tokens: create a new authentication key in the vault and promptly stop accepting tokens authenticated with the exposed key.",
+      "Users reauthenticate, or tokens are reissued through a trusted path.",
+      "- Customer records: disclosure of an encryption key means all data encrypted with it could be exposed.",
+      "Create a new encryption key and re-encrypt the records.",
+      "Test: confirm a token made with the old key is rejected and a new token works; confirm migrated records decrypt with the new key; search the current code and build artifacts for the old key value."
+    ],
+    "cyber-mfachange-001": [
+      "Both flows let an attacker get around MFA.",
+      "Replace it with something stronger, such as single-use recovery codes issued at MFA setup, a second enrolled MFA method, or a support process that rigorously verifies identity.",
+      "Which one fits depends on your users; there is no single best method.",
+      "Test: with a valid session but without the current factor, try to change the phone number and confirm it is refused; confirm the security-question option is gone; confirm each recovery code works only once."
+    ],
+    "cyber-redirect-001": [
+      "As written, this is not an open redirect, so the finding is most likely a false positive.",
+      "An open redirect is dangerous because an attacker can send a link on your trusted domain that forwards users to a malicious site, for example to phish their credentials.",
+      "Here, `returnUrl` reaches the redirect only after `Url.IsLocalUrl` accepts it, and `LocalRedirect` is the kind of framework helper OWASP recommends for local return URLs because it rejects non-local destinations.",
+      "The fallback, `RedirectToAction(\"Index\", \"Home\")`, is a destination declared in code that an attacker cannot change.",
+      "- transforming `returnUrl` after the check instead of redirecting with the validated value;",
+      "- replacing the helper with your own prefix or suffix string matching;",
+      "A local URL is not automatically one the user may use: the destination must still be appropriate and authorized for that user.",
+      "Test: log in with `returnUrl=/account/settings` and expect that page; log in with `returnUrl=https://malicious.example.com` and expect the Home page."
+    ],
+    "cyber-session-001": [
+      "The session ID that existed before login is still used after login.",
+      "- Before `session_start()`, set `session.use_strict_mode=1` (PHP defaults to permissive and would accept IDs it never generated) and `session.use_only_cookies=1` (accept the ID only from the cookie, never from a URL parameter).",
+      "Check its return value: if it returns `false`, stop the login.",
+      "- `true` deletes the old session data immediately, which can race with concurrent requests that still carry the old ID.",
+      "Production rotation must handle this without ever letting the old ID gain authenticated privileges; all IDs of one authenticated session are revoked together.",
+      "- Renew the ID on other privilege changes too: password change, permission change, switching to an administrator role.",
+      "Test: before logging in, note the session cookie value.",
+      "Log in, confirm the cookie value changed, and confirm that a request using the old value is not authenticated.",
+      "Also send a made-up session ID and confirm PHP replaces it."
+    ],
+    "cyber-vpatch-001": [
+      "It is a reasonable first step, but not an adequate response, and closing the ticket is premature.",
+      "It buys time until the real fix, which fits your case: third-party code you can't modify.",
+      "For a single known location like this, prefer a positive (allowlist) rule: describe what valid input looks like, for example exactly one `reqID` parameter that contains only integers, and deny everything else.",
+      "Rollout: run the rule in log-only mode first to catch false positives, then switch to blocking, and ask the pentest team for a retest."
+    ],
+    "cyber-ldapbind-001": [
+      "A bind with a non-empty name and an empty password can be an unauthenticated bind: the directory grants anonymous authorization, and the call succeeds.",
+      "- Don't build the DN by concatenating `username`.",
+      "Test: try to log in with an existing username and an empty password and confirm it is rejected before any LDAP call; log in with the correct password and confirm it still works; try a username containing DN special characters such as a comma and confirm it is escaped or rejected."
+    ],
+    "cyber-sri-001": [
+      "Yes, for what it is designed to do, this is the recommended pattern.",
+      "Subresource Integrity (the `integrity` attribute) makes sure that only the code you reviewed is executed: if the file on the vendor's server changes, the hash no longer matches and the browser blocks the script.",
+      "`crossorigin=\"anonymous\"` does not enable CORS on the vendor's server; it only makes the browser send a CORS request without credentials.",
+      "The vendor's server must answer with a suitable `Access-Control-Allow-Origin` header, or the script will not load.",
+      "- Monitor the vendor script for changes regularly.",
+      "- SRI guarantees you run the reviewed file, not that the file is harmless.",
+      "If marketing changes tags often, this can make SRI impractical, so agree on who updates hashes and when.",
+      "Test: in a test environment, change one Base64 character of the hash digest, keeping the `sha384-` prefix and valid syntax, and confirm the browser blocks the script because of a hash mismatch; restore the value and confirm analytics works again.",
+      "Don't test by breaking the prefix: browsers ignore integrity entries with an algorithm they don't recognize, and with no usable entry they run the script unchecked."
+    ],
+    "cyber-wif-001": [
+      "OIDC federation is the right direction because it removes the reusable cloud key from the pipeline, but this setup leaves three gaps.",
+      "`repo:our-org/*` lets any repository and any job context in the organization obtain credentials.",
+      "Test: try to assume the role from another repository and from a non-deployment branch, and confirm both are refused.",
+      "Confirm the deployment job cannot touch resources outside its permissions."
+    ],
+    "cyber-pqc-001": [
+      "Hybrid TLS protects the key exchange, not the certificates.",
+      "Signatures need a separate migration, coordinated between signers and verifiers.",
+      "Pilot hybrid key exchange through supported libraries instead of building your own combination."
+    ],
+    "cyber-ctoolchain-001-r2": [
+      "I don't agree: the flags are worth having, but they make the bug harder to exploit; they do not remove it, so the fix should not wait.",
+      "- `_FORTIFY_SOURCE=2` checks buffer bounds in C library string and memory functions when the compiler can see the buffer size.",
+      "Here `strcpy` writes straight into `char name[64]`, so with `-O2` on a supported GCC/glibc build the call normally gets a bounds check, and an over-long field aborts the program.",
+      "That turns the overflow into a crash: still a bug, and a denial of service if someone can control the config.",
+      "If the copy goes through a pointer whose target size the compiler can't determine, FORTIFY cannot check it.",
+      "So fix the code: reject any field whose length is `>= sizeof(name)`, which leaves room for the terminating NUL, instead of copying it.",
+      "- test fields of 63, 64 and 65 bytes: 63 is stored intact, 64 and 65 are rejected; run these tests in a build with `-fsanitize=address,undefined`;",
+      "- use `checksec` to confirm the release binary really has the mitigations listed."
+    ],
+    "cyber-idor-001-r2": [
+      "The `invoice_id` comes from the URL and goes straight into the lookup, and nothing verifies that the invoice belongs to the logged-in user.",
+      "`@login_required` proves who the user is, not that they may see this object.",
+      "Any logged-in user who changes the number can read another customer's invoice.",
+      "Complex identifiers are only a defense-in-depth measure: if someone obtains the URL of an invoice that isn't theirs, the application must still block access.",
+      "Fix: look the invoice up only within the data the user may access, for example:",
+      "This also returns the same 404 for \"not yours\" and \"does not exist\", which avoids revealing which invoices exist.",
+      "Check permission on every access, and apply the same rule to every operation that takes an invoice ID (update, delete, export), not only reads.",
+      "Log in as A and request B's invoice ID; expect 404.",
+      "Repeat for every invoice operation, with both predictable and random IDs."
+    ],
+    "cyber-inputval-001-r2": [
+      "Stripping \"dangerous\" characters is a denylist approach, and it fails in both directions.",
+      "Input validation is still useful, but as an allowlist of what each field accepts.",
+      "Test: submit a comment containing an apostrophe and a short HTML snippet such as `<b>hi</b>`.",
+      "Confirm it is stored unchanged, the query still works, and the page shows the text literally (or sanitized, if HTML is allowed)."
+    ],
+    "cyber-modelfile-001-r2": [
+      "Loading an unknown file from a forum on a server that holds cloud credentials puts both the server and the credentials at risk.",
+      "A file from an anonymous forum post fails the provenance check from the start.",
+      "- Keep your own models in an access-controlled registry and sign your model binaries, so tampering can be detected.",
+      "- Keep secrets out of code and notebooks.",
+      "Use a secret manager, and inject credentials only into the jobs that need them.",
+      "- Don't run untrusted artifacts on shared training infrastructure.",
+      "The safest choice is to use a model from a source you can verify instead.",
+      "If the team still wants to look at this checkpoint, do it in an isolated environment with no credentials and no access to internal systems."
+    ],
+    "cyber-segment-001-r2": [
+      "Yes, you should reject the rule, because it would let Service B reach Service A's database without going through Service A's application.",
+      "Segmentation is a core part of defense in depth: it slows an attacker who has compromised one server in the organization, so that a compromise in one place does not lead straight to the database.",
+      "This rule gives a compromised Service B direct network access to Service A's database, bypassing A's application controls.",
+      "Actual data access still depends on database authentication and permissions, or exploitable vulnerabilities.",
+      "- Have Service A provide the order totals through its own application, for example an authenticated API with narrowly scoped authorization, and let Service B call that API.",
+      "Service A can then decide what B is allowed to see.",
+      "- Record the decision in the written network security policy, so administrators, auditors and developers can see which access is allowed.",
+      "Test: after the change, confirm from Service B's servers that Service A's database port is unreachable and that the API returns only the data B is meant to get."
+    ],
+    "cyber-webcache-001-r2": [
+      "If the route previously allowed caching, also purge existing stored entries, because switching to `no-store` does not delete entries a cache already holds."
+    ],
+    "cyber-threatmodel-001-r2": [
+      "These four questions form the foundation of the method's major phases.",
+      "It is a design-time analysis that helps find risks early, when they are cheaper to address; it is not by itself a guarantee that a system is secure."
+    ],
+    "cyber-xxssheader-001-r2": [
+      "Don't add it: OWASP recommends not setting `X-XSS-Protection`, or explicitly turning it off with `X-XSS-Protection: 0`.",
+      "The header controlled a filter in some browsers that stopped pages from loading when it detected reflected XSS.",
+      "It tells browsers to follow the MIME types advertised in `Content-Type` instead of guessing them, and you should set `Content-Type` correctly across the site.",
+      "So treat this scanner finding as outdated advice.",
+      "Either leave the header out or send `0`, and add or tighten your CSP.",
+      "Test: inspect the response headers of a few pages and confirm that `X-XSS-Protection` is absent or `0`, `nosniff` is present, and a CSP without inline scripts is in place."
+    ],
+    "cyber-xxe-001-r2": [
+      "Keep passing a stream, not an untrusted filename or URL.",
+      "Test: parse a harmless document that contains a DOCTYPE declaration and confirm the parser rejects it; parse a normal document without a DOCTYPE and confirm it still works."
+    ],
+    "cyber-sqlorder-001-r2": [
+      "Yes, part of it is vulnerable: `category` is passed as a bound parameter, which is the right defense for data values, but `sort` is pasted into the SQL text before the query is sent, so whatever the user puts there becomes part of the query's syntax.",
+      "Map the user's choice to a fixed literal and reject everything else:",
+      "Don't try to escape `sort` by hand; manual escaping is error-prone.",
+      "Test: call with `asc` and `desc` and check the order; call with any other value, such as one containing a quote or a space, and confirm it is rejected before any query runs."
+    ],
+    "cyber-railslink-001-r2": [
+      "Rails does escape string data shown in views, and that protects the link text and the HTML attribute.",
+      "- Validate the website URL so only `https` or `http` are allowed, before you save or render it, and keep the normal HTML attribute escaping.",
+      "Test: in a test account, try to save a website value that starts with `javascript:` and confirm validation rejects it; save `https://example.com` and confirm the link works."
+    ],
+    "cyber-logging-001-r2": [
+      "Don't log the raw session ID either; if you need to correlate events of one session, log a hashed value of it instead.",
+      "Anyone who can read these logs could reuse what they contain.",
+      "It writes untrusted input into an unstructured text line.",
+      "Use a structured format such as JSON, written by a real JSON serializer or structured logging encoder that escapes the values; don't build the JSON line with string interpolation.",
+      "A better event records \"when, where, who and what\": the timestamp, the event type and result (login success or failure), the username as an escaped field, the user's IP address, and, only if needed for correlation, a hashed session reference.",
+      "Because these values were already logged, treat the existing log files as containing passwords and session IDs.",
+      "Test: log in with a username that contains a newline and confirm it appears as one escaped entry; search the new logs for the test password and for the raw session ID and confirm both are absent."
+    ],
+    "cyber-hsts-001-r2": [
+      "HSTS tells a supporting browser to use only HTTPS for a host.",
+      "The browser learns the policy only from a header received over a valid HTTPS connection; after that, it stops sending any communication to that host over HTTP.",
+      "`includeSubDomains` sent from `www.example.com` extends it to hosts below it, such as `a.www.example.com`, but not to `example.com` or `api.example.com`.",
+      "To cover the whole domain, serve the policy from `example.com` over HTTPS.",
+      "That is more secure, because cookies can be manipulated from subdomains, but it blocks any subdomain page that only works over HTTP, so first confirm every present and future subdomain uses HTTPS.",
+      "Roll out with a short `max-age`, such as 86400.",
+      "It signals consent to put the domain on the browser preload list (you still have to submit it).",
+      "It can have permanent consequences, blocking the site and all subdomains if you ever need HTTP again, so read the preload-removal details before sending it and don't treat it as easily reversible."
+    ]
+  }
+}

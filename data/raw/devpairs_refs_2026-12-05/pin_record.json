@@ -1,0 +1,15 @@
+{
+  "pinned_by": "Claude",
+  "date": "2026-12-05",
+  "approval": "Yassin, in chat: \"Yes, pin them\"",
+  "why": "evidence quotes for the dev pairs revised in r2 (data/devpairs_draft_2026-12-05.jsonl): pairs 8, 9, 12 and 15",
+  "use": "evidence for draft dev-set labels only; not training data",
+  "licence": "not reviewed; only short quotes are used",
+  "urls": [
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+    "https://www.postgresql.org/docs/current/sql-createpolicy.html",
+    "https://www.postgresql.org/docs/current/sql-grant.html",
+    "https://www.php.net/manual/en/function.libxml-disable-entity-loader.php",
+    "https://www.php.net/manual/en/libxml.constants.php"
+  ]
+}

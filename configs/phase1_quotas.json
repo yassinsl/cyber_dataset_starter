@@ -1,0 +1,30 @@
+{
+  "total_reviewed": 1000,
+  "approximate_split": {
+    "train": 800,
+    "validation": 100,
+    "test": 100
+  },
+  "categories": {
+    "linux_security": 130,
+    "web_security": 170,
+    "network_security": 100,
+    "identity_security": 110,
+    "vulnerability_analysis": 100,
+    "malware_defense": 60,
+    "cryptography": 80,
+    "secure_coding": 110,
+    "incident_response": 90,
+    "ai_security": 50
+  },
+  "difficulty": {
+    "beginner": 300,
+    "intermediate": 500,
+    "advanced": 200
+  },
+  "overlapping_targets": {
+    "multi_turn": 100,
+    "tool_traces": 80
+  },
+  "status": "planning targets, not generated examples"
+}
