@@ -1,0 +1,25 @@
+Lint projection for the current 20 safe twins (11 approved at r2 + 9 drafted at r3), Claude, 2026-12-06.
+A what-if run only: no release, label file or training data changed.
+
+Commands (run from cyber_dataset_starter/):
+  before: .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 --out <scratch>/before.json
+  after:  .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 --revisions <scratch>/current20.jsonl \
+            --labels <scratch>/labels.jsonl --out <scratch>/after.json
+<scratch>/current20.jsonl = the r2 rows with the 9 r3 rows put in their place. <scratch>/labels.jsonl =
+data/verdict_labels_reviewed_2026-12-03_batch9_10.jsonl (214 reviewed labels) plus 20 lines drafted by Claude for the twins
+(verdict secure; question form from each original, except cyber-cipin-002-safe, whose r3 question makes it yes_means_safe),
+marked "NOT a reviewed label; scratch projection only". Both live in the session scratchpad, not in the project.
+
+Result                                   before (v2)        after (v2 + current 20 twins)     (r2 projection, for comparison)
+rows                                     200                220                               220
+FAIL / warnings                          0 / 0              0 / 0                             0 / 0
+verdicts: secure                         52                 72                                72
+answers opening "Yes": secure/insecure   26 / 36            39 / 36                           38 / 36
+answers opening "No":  secure/insecure   22 / 36            29 / 36                           30 / 36
+yes/no question forms (safe/insecure)    91 / 95            104 / 102                         103 / 103
+definite answers that are "no"           55%                53%                               53%
+answers with a Test section              185                205                               205
+answer words (mean, min, max)            215, 130, 261      215, 130, 261                     214, 130, 261
+top answer openings                      unchanged
+low-support sentences per answer         twins mean 6.1 (r2: 5.7); existing train rows mean 7.4
+The differences from r2 come from row 3's question form (yes = problem -> yes = safe), which moves one "No" to "Yes".

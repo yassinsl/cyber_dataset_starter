@@ -29,6 +29,19 @@ def make_draft(identifier, question, answer, category, difficulty, task, sources
     validate(row)
     return row
 
+def merged_licensing(lic):
+    """A review may list extra quoted sources in licensing['additional_sources'] (candidates.py, second-source facts).
+    The dataset schema allows only record_license, status, attribution and notes, so fold the extra sources into those:
+    an SPDX "AND" expression, every attribution and every license text, word for word. Approved only if all are."""
+    extra = lic.get('additional_sources') or []
+    if not extra:
+        return lic
+    parts = [lic] + extra
+    return {'record_license': ' AND '.join(dict.fromkeys(x['record_license'] for x in parts if x.get('record_license'))),
+            'status': 'approved' if all(x.get('status') == 'approved' for x in parts) else 'pending_review',
+            'attribution': ' '.join(x['attribution'] for x in parts),
+            'notes': '\n\n'.join(x['notes'] for x in parts if x.get('notes'))}
+
 def main():
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='mode',required=True)
@@ -56,7 +69,7 @@ def main():
             if not review.get('reviewer') or not review.get('reviewed_at') or not review.get('notes'):
                 raise ValueError('Review requires a real reviewer, date, and substantive notes')
             row['quality']={k:review[k] for k in ['review_status','reviewer','reviewed_at','accuracy','evidence','clarity','notes']}
-            row['licensing']=review['licensing']
+            row['licensing']=merged_licensing(review['licensing'])
             row['verified_facts']=review['verified_facts']
             if 'provenance' in review: row['provenance']=review['provenance']
             if 'lab' in review: row['lab']=review['lab']

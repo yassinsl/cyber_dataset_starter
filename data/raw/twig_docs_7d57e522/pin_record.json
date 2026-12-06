@@ -1,0 +1,29 @@
+{
+  "pinned_by": "Claude",
+  "date": "2026-12-06",
+  "approval": "Yassin, revision request of 2026-12-06, row 18: \"Cite Twig's nl2br documentation for the deciding claim.\" (links to the nl2br and raw pages)",
+  "why": "evidence quotes for safe twin cyber-twigraw-002-safe, revision r2 (data/candidates/safe_twins_2026-12-05_r2.jsonl)",
+  "use": "training-example evidence, pending Yassin's review; not in any release",
+  "licence": "BSD-3-Clause (LICENSE at the pinned commit); the pages state \"Twig documentation is licensed under the new BSD license.\"",
+  "commit": "7d57e522ddebefa3e49d356a8a51c39edef98e93",
+  "files": [
+    {
+      "bytes": 362,
+      "retrieved_at": "2026-12-06T01:16:38.891842+00:00",
+      "sha256": "cfd5e176ef1d62d8153316c15d1567ec02481a6d293a6ce8abe58084d0e78751",
+      "url": "https://raw.githubusercontent.com/twigphp/Twig/7d57e522ddebefa3e49d356a8a51c39edef98e93/doc/filters/nl2br.rst"
+    },
+    {
+      "bytes": 332,
+      "retrieved_at": "2026-12-06T01:16:39.265897+00:00",
+      "sha256": "272ecb0eb1b61cd85ed25483ccb285c91cde54ab725310d646b0165f5951c2a0",
+      "url": "https://raw.githubusercontent.com/twigphp/Twig/7d57e522ddebefa3e49d356a8a51c39edef98e93/doc/filters/raw.rst"
+    },
+    {
+      "bytes": 1516,
+      "retrieved_at": "2026-12-06T01:16:39.652144+00:00",
+      "sha256": "316323176f9305a06009399e36725413f7e3ef69858c9ef5213a39dc8e914609",
+      "url": "https://raw.githubusercontent.com/twigphp/Twig/7d57e522ddebefa3e49d356a8a51c39edef98e93/LICENSE"
+    }
+  ]
+}

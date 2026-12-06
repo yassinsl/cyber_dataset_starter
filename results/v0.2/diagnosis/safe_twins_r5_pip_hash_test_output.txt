@@ -1,0 +1,25 @@
+Python 3.14.7; one local test wheel vg_hash_demo-1.0.0-py3-none-any.whl, sha256 e961d6c81cfe9d0f3aa1db9ebdf37d81ddd9b62b442e9bda58d2f123a124313b
+changed hash used in run 2 and the extra check: e961d6c81cfe9d0f3aa1db9ebdf37d81ddd9b62b442e9bda58d2f123a1243130 (last hex digit changed)
+pip options: --isolated --no-index --find-links <local folder> --no-cache-dir --require-hashes
+
+Run 1, fresh env 1 (pip 26.2.1), correct hash: exit code 0
+    Processing <work>/wheels/vg_hash_demo-1.0.0-py3-none-any.whl (from -r <work>/requirements_good.txt (line 1))
+    Installing collected packages: vg-hash-demo
+    Successfully installed vg-hash-demo-1.0.0
+    import check: exit 0, 1.0.0
+
+Run 2, fresh env 2 (pip 26.2.1), same wheel, changed hash: exit code 1
+    Processing <work>/wheels/vg_hash_demo-1.0.0-py3-none-any.whl (from -r <work>/requirements_bad.txt (line 1))
+    ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+    vg-hash-demo==1.0.0 from file://<work>/wheels/vg_hash_demo-1.0.0-py3-none-any.whl (from -r <work>/requirements_bad.txt (line 1)):
+    Expected sha256 e961d6c81cfe9d0f3aa1db9ebdf37d81ddd9b62b442e9bda58d2f123a1243130
+    Got        e961d6c81cfe9d0f3aa1db9ebdf37d81ddd9b62b442e9bda58d2f123a124313b
+    import check: exit 1 (not installed)
+
+Extra check, env 1 reused, changed hash: exit code 0
+    Requirement already satisfied: vg-hash-demo==1.0.0 in <work>/env1/lib/python3.14/site-packages (from -r <work>/requirements_bad.txt (line 1)) (1.0.0)
+
+RESULT
+  run 1 (correct hash, fresh env): success, package installed and imports
+  run 2 (changed hash, fresh env): hash-mismatch error, nothing installed
+  extra (changed hash, env 1 reused): exit 0, already satisfied, hash not checked

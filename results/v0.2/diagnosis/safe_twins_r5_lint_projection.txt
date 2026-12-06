@@ -1,0 +1,25 @@
+Lint projection for the current 20 safe twins (11 approved at r2 + 5 approved at r3 + 1 approved at r4 + 3 drafted at r5),
+Claude, 2026-12-06. A what-if run only: no release, label file or training data changed.
+
+Commands (run from cyber_dataset_starter/):
+  before: .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 --out <scratch>/before.json
+  after:  .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 --revisions <scratch>/current20.jsonl \
+            --labels <scratch>/labels.jsonl --out <scratch>/after.json
+<scratch>/current20.jsonl = the r4 projection's 20 rows with the 3 r5 rows put in place of rows 3, 6 and 8.
+<scratch>/labels.jsonl = the same file as the r4 projection (214 reviewed labels plus 20 lines drafted by Claude from each
+twin's draft_label, marked "NOT a reviewed label; scratch projection only"). r5 changes no label or question form.
+Both live in the session scratchpad (lint_r5/).
+
+Result                                   before (v2)        after (v2 + current 20 twins)     (r4 projection, for comparison)
+rows                                     200                220                               220
+FAIL / warnings                          0 / 0              0 / 0                             0 / 0
+verdicts: secure                         52                 72                                72
+answers opening "Yes": secure/insecure   26 / 36            38 / 36                           38 / 36
+answers opening "No":  secure/insecure   22 / 36            30 / 36                           30 / 36
+yes/no question forms (safe/insecure)    91 / 95            103 / 103                         103 / 103
+definite answers that are "no"           55%                53%                               53%
+answer words (mean, min, max)            215, 130, 261      215, 130, 261                     215, 130, 261
+low-support sentences per answer         twins mean 6.45 (r4: 6.35); existing rows mean 7.41
+
+The only difference from the r4 projection's output: cyber-cipin-002-safe has 11 low-support sentences (r4: 9), from the
+longer hash test.

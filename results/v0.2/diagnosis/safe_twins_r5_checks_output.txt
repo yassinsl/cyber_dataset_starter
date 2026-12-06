@@ -1,0 +1,138 @@
+Checking the current set of 20 twins: 5 from data/candidates/safe_twins_2026-12-05_r3.jsonl, 11 from data/candidates/safe_twins_2026-12-05_r2.jsonl, 3 from data/candidates/safe_twins_2026-12-05_r5.jsonl, 1 from data/candidates/safe_twins_2026-12-05_r4.jsonl
+
+0. Candidate checker (scripts/candidates.py): rows and messages counted separately
+   data/candidates/safe_twins_2026-12-05_r5.jsonl (3 rows): 0 FAIL rows, 3 FLAG rows, 0 OK rows; 3 flag messages: {'same document (same split group)': 3}
+   data/candidates/safe_twins_2026-12-05_r2.jsonl as its sheet recorded it: Checks: 0 of 20 rows FAIL; 20 rows FLAG, with 25 flag messages in all; 0 rows OK.
+   data/candidates/safe_twins_2026-12-05_r3.jsonl as its sheet recorded it: Checks: 0 of 9 rows FAIL; 9 rows FLAG, with 9 flag messages in all; 0 rows OK.
+   data/candidates/safe_twins_2026-12-05_r4.jsonl as its sheet recorded it: Checks: 0 of 4 rows FAIL; 4 rows FLAG, with 4 flag messages in all; 0 rows OK.
+1. Originals and question polarity (20 twins)
+   cyber-nextprefix-002-safe        of cyber-nextprefix-001       insecure  yes_means_safe      expects "yes"  ok
+   cyber-anonread-002-safe          of cyber-anonread-001         insecure  yes_means_insecure  expects "no"  ok
+   cyber-cipin-002-safe             of cyber-cipin-001            insecure  yes_means_insecure  expects "no"  ok
+   cyber-clobberwidget-002-safe     of cyber-clobberwidget-001    insecure  yes_means_insecure  expects "no"  ok
+   cyber-cors-002-safe              of cyber-cors-001-r2          insecure  yes_means_insecure  expects "no"  ok
+   cyber-dockerenv-002-safe         of cyber-dockerenv-001        insecure  yes_means_safe      expects "yes"  ok
+   cyber-settimeouthash-002-safe    of cyber-settimeouthash-001   insecure  yes_means_insecure  expects "no"  ok
+   cyber-storagefolder-002-safe     of cyber-storagefolder-001    insecure  yes_means_safe      expects "yes"  ok
+   cyber-tenantcache-002-safe       of cyber-tenantcache-001      insecure  yes_means_safe      expects "yes"  ok
+   cyber-tlsinspect-002-safe        of cyber-tlsinspect-001       insecure  yes_means_safe      expects "yes"  ok
+   cyber-setuidvim-002-safe         of cyber-setuidvim-001        insecure  yes_means_safe      expects "yes"  ok
+   cyber-screenfailopen-002-safe    of cyber-screenfailopen-001   insecure  yes_means_safe      expects "yes"  ok
+   cyber-tenantbypass-002-safe      of cyber-tenantbypass-001     insecure  yes_means_safe      expects "yes"  ok
+   cyber-agentconfirm-002-safe      of cyber-agentconfirm-001     insecure  yes_means_safe      expects "yes"  ok
+   cyber-dbrootnoverify-002-safe    of cyber-dbrootnoverify-001   insecure  yes_means_insecure  expects "no"  ok
+   cyber-segment-002-safe           of cyber-segment-001-r2       insecure  yes_means_insecure  expects "no"  ok
+   cyber-publicbucket-002-safe      of cyber-publicbucket-001     insecure  yes_means_safe      expects "yes"  ok
+   cyber-twigraw-002-safe           of cyber-twigraw-001          insecure  yes_means_safe      expects "yes"  ok  + second source: twig/doc/filters/nl2br.rst, twig/doc/filters/raw.rst
+   cyber-k8ssecret-002-safe         of cyber-k8ssecret-001        insecure  yes_means_safe      expects "yes"  ok
+   cyber-agentmemory-002-safe       of cyber-agentmemory-001      insecure  yes_means_insecure  expects "no"  ok
+   question sentence differs from the original in 2 twin(s) (polarity set by Claude; the reviewer should confirm "yes" still means the same thing):
+     cyber-cipin-002-safe: ['Is there a supply-chain problem?'] -> ['Can either action reference or a listed Python dependency silently move to a newer version while these pins stay in place?']
+     cyber-agentmemory-002-safe: ['Is there a security problem with this memory design?'] -> ["Can content one customer stores reach another customer's conversation?"]
+   question form changed (documented, needs the reviewer's confirmation): none
+   wording outside the code differs from the original in 14 twin(s) (the 11 prose-only scenarios always do): anonread-002-safe, cipin-002-safe, storagefolder-002-safe, tlsinspect-002-safe, setuidvim-002-safe, screenfailopen-002-safe, tenantbypass-002-safe, agentconfirm-002-safe, dbrootnoverify-002-safe, segment-002-safe, publicbucket-002-safe, twigraw-002-safe, k8ssecret-002-safe, agentmemory-002-safe
+2. Experiment rule: no twin cites any of the 17 dev-set documents
+   dev-set documents: 17; twins citing one: none
+3. No twin cites a document used by validation, test, held-out or benchmarks
+   18 distinct sources across the twins; shared with evaluation sets: none
+     auth-anonymous/access-control.mdx                          twins: 1
+     security/access-control.mdx                                twins: 2
+     attack:M1013                                               twins: 1
+     attack:M1020                                               twins: 1
+     attack:M1028                                               twins: 1
+     cheatsheets/AI_Agent_Security_Cheat_Sheet.md               twins: 2
+     cheatsheets/AML_Sanctions_AI_Agent_Payments_Cheat_Sheet.md twins: 1
+     cheatsheets/CORS_Security_Cheat_Sheet.md                   twins: 1
+     cheatsheets/DOM_Clobbering_Prevention_Cheat_Sheet.md       twins: 1
+     cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md        twins: 1
+     cheatsheets/Database_Security_Cheat_Sheet.md               twins: 1
+     cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md           twins: 2
+     cheatsheets/Network_Segmentation_Cheat_Sheet.md            twins: 1
+     cheatsheets/Secrets_Management_Cheat_Sheet.md              twins: 2
+     cheatsheets/Symfony_Cheat_Sheet.md                         twins: 1
+     cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md twins: 1
+     filters/nl2br.rst                                          twins: 1
+     filters/raw.rst                                            twins: 1
+4. Answer substance (no fixed words required)
+   20 of 20 pass: verdict first (first word = drafted label, full first sentence), the fix named in the first paragraph, a check proposed, 60-250 words, at least 2 quotes
+   expected answers: 12 "yes", 8 "no"; words min 173, max 250, mean 212; answers using the word "keep": 3
+   fix terms found in the first paragraph: nextprefix: `new URL(raw, 'https://app.example.com')`, origin, password; anonread: `is_anonymous`, `as restrictive`, `user_id`; cipin: `--require-hashes`, dependencies, version; clobberwidget: `WIDGET_URL`, WIDGET_URL; cors: `Set`, Vary; dockerenv: orchestrator, mounts; settimeouthash: `Map`, `Map`, `try`; storagefolder: `(storage.foldername(name))[1] = (select auth.jwt()->>'sub')`, `(select auth.jwt()->>'sub') = owner_id`, auth; tenantcache: `tenant:{tenant_id}:report:{report_id}:summary`; tlsinspect: certificates, internal, managed; setuidvim: `sudoedit`, sudoedit; screenfailopen: completed, screen, clears; tenantbypass: transaction, least, privileged; agentconfirm: pending, request, exact; dbrootnoverify: `orders_app`, installed, provider; segment: call, middleware, identity; publicbucket: signed, session; twigraw: `nl2br`, nl2br; k8ssecret: `kubeseal`, `SealedSecret`, SealedSecret; agentmemory: validates, redacts, caps
+5. Quotes in the pinned source records
+   74 quotes: 63 word for word, 11 after normalisation, 0 not found; by source: {'owasp_cheatsheets': 50, 'supabase_docs': 11, 'mitre_attack': 10, 'twig_docs': 3}
+   normalised ones (markdown, rst markup or spacing differs): {'cyber-clobberwidget-002-safe': 2, 'cyber-settimeouthash-002-safe': 1, 'cyber-storagefolder-002-safe': 1, 'cyber-publicbucket-002-safe': 1, 'cyber-twigraw-002-safe': 5, 'cyber-agentmemory-002-safe': 1}
+6. Question similarity (word 5-gram Jaccard; near-duplicate line 0.5)
+   vs 235 validation/test/held-out/benchmark/dev-pair questions: highest cyber-anonread-002-safe ~ devpair-rls-update-withcheck-fixed (dev pairs) 0.056; cyber-storagefolder-002-safe ~ devpair-rls-user-metadata-flawed (dev pairs) 0.047; cyber-publicbucket-002-safe ~ cyber-getclaims-001 (validation) 0.024
+   twins at or above 0.5: 0 of 20
+   vs its own original and vs the closest other training row:
+     cyber-tenantcache-002-safe       original 0.879   other train 0.006 (cyber-keymgmt-001)
+     cyber-twigraw-002-safe           original 0.792   other train 0.000 (cyber-abusecase-001)
+     cyber-clobberwidget-002-safe     original 0.721   other train 0.017 (cyber-settimeouthash-001)
+     cyber-cors-002-safe              original 0.578   other train 0.266 (cyber-corsallow-001)
+     cyber-storagefolder-002-safe     original 0.517   other train 0.030 (cyber-anonrestrict-001)
+     cyber-screenfailopen-002-safe    original 0.468   other train 0.007 (cyber-dockerenv-001)
+     cyber-publicbucket-002-safe      original 0.433   other train 0.021 (cyber-antiforgery-001)
+     cyber-settimeouthash-002-safe    original 0.384   other train 0.039 (cyber-nextprefix-001)
+     cyber-anonread-002-safe          original 0.384   other train 0.099 (cyber-colprivilege-001)
+     cyber-segment-002-safe           original 0.333   other train 0.011 (cyber-segmentdmz-001)
+     cyber-k8ssecret-002-safe         original 0.269   other train 0.028 (cyber-ecbcolumn-001)
+     cyber-cipin-002-safe             original 0.257   other train 0.000 (cyber-abusecase-001)
+     cyber-nextprefix-002-safe        original 0.225   other train 0.038 (cyber-settimeouthash-001)
+     cyber-dockerenv-002-safe         original 0.214   other train 0.007 (cyber-screenfailopen-001)
+     cyber-setuidvim-002-safe         original 0.203   other train 0.015 (cyber-sandbox-001)
+     cyber-tenantbypass-002-safe      original 0.149   other train 0.020 (cyber-tenantpool-001)
+     cyber-tlsinspect-002-safe        original 0.127   other train 0.023 (cyber-aesgcm-001)
+     cyber-agentmemory-002-safe       original 0.126   other train 0.000 (cyber-abusecase-001)
+     cyber-dbrootnoverify-002-safe    original 0.107   other train 0.000 (cyber-abusecase-001)
+     cyber-agentconfirm-002-safe      original 0.079   other train 0.000 (cyber-abusecase-001)
+   highest similarity between two twins: 0.049
+7. New keys and ids
+   case keys: 20; already used elsewhere: none; repeated among twins: none
+   twin ids already used in a set: none
+8. Recurring phrases vs the training answers
+   rule: a 3-5 word phrase in 4+ of 20 answers and 3+ times as common as in the 165 training answers
+   phrases found: none
+   exempt because they are part of a source title: [('security cheat sheet', '6/20')]
+     "it would become unsafe": r1 19/20, this file 0/20, train 0/165
+     "the deciding detail is": r1 10/20, this file 0/20, train 0/165
+     "would add nothing": r1 9/20, this file 0/20, train 0/165
+     "keep it": r1 17/20, this file 0/20, train 34/165
+   answer openings (first two words): {'No the': 4, 'Yes the': 3, 'Yes on': 3, 'No both': 2, 'Yes because': 1, 'No cross': 1}
+   answers with a line starting "Test:": 20/20 here, 118/165 in train (house style)
+9. Behaviour runs: real components, stand-ins, and checks that remain proposed
+   nextprefix (Node v26.10.0): a repeated next parsed by node:querystring is ['/a', '/b'] (an array); 8 of 8 hostile, malformed or repeated values land on "/", "/account" -> https://app.example.com/account
+     original: redirects off-site for 2 of 9 values ("https://app.example.com.evil.example/", "https://app.example.com@evil.example/"); throws for 1 (["/a","/b"] -> throws TypeError)
+     custom parser selecting one string from next=/account&next=//evil.example: first -> https://app.example.com/account, last -> /
+   cors: credentials only for https://app.example.com; 4 of 4 other origins get no CORS headers; Vary: Origin on all: True
+     original: echoes 4 of 5 origins with credentials, including https://evil.example -> https://evil.example
+   settimeouthash: #showTour() and #tour call showTour; #alert(document.domain) -> nothing, #constructor -> nothing, #__proto__ -> nothing, #toString -> nothing, # -> nothing, #% -> nothing, #%E0%A4%A -> nothing
+     original: #alert(document.domain) -> ['string run as code: alert(document.domain)']; #% -> ['throws URIError']
+     r1 twin: #% -> ['throws URIError'] (the case r2 fixes)
+   tenantcache: acme report 1 -> 'acme report 1'; then globex report 1 -> 'globex report 1'; acme again -> 'acme report 1'
+     original: globex report 1 -> 'acme report 1'
+   | Twin | Real component | Stand-in | Not run here (proposed) |
+   | nextprefix | Node v26.10.0: WHATWG `URL` and `node:querystring` (real) | Express request/response objects; a custom parser (a function selecting one value) | the rest of the proposed test |
+   | anonread | — | — | on a local copy, sign in anonymously and confirm the query returns no  |
+   | cipin | — | — | confirm each `uses:` SHA is a commit in that action's own repository,  |
+   | clobberwidget | — | — | publish a post containing `<a id=widgetConfig></a><a id=widgetConfig n |
+   | cors | Node v26.10.0: the middleware code and `Set` (real) | Express app and HTTP request/response objects | the rest of the proposed test |
+   | dockerenv | — | — | build with a disposable marker as the npm token, then search the image |
+   | settimeouthash | Node v26.10.0: `decodeURIComponent`, `Map` and the URIError (real) | browser `location` and `setTimeout` | the rest of the proposed test |
+   | storagefolder | — | — | as user A, upload a file, then list and download it |
+   | tenantcache | Python 3.14.7: the cache code (real) | Redis (a dict) and build_summary | the rest of the proposed test |
+   | tlsinspect | — | — | on a managed lab laptop, confirm an ordinary site loads without a warn |
+   | setuidvim | — | — | as an admin, edit an allowed file with `sudoedit` and confirm the chan |
+   | screenfailopen | — | — | in staging, make the screening API time out and confirm no payment is  |
+   | tenantbypass | — | — | on staging, call the API as a tenant-A user with `X-Tenant-ID` set to  |
+   | agentconfirm | — | — | give the agent a ticket asking it to delete another customer's data an |
+   | dbrootnoverify | — | — | point the app at an endpoint with an untrusted self-signed certificate |
+   | segment | — | — | from a Service B server, confirm the order-totals call succeeds, a dif |
+   | publicbucket | — | — | on a staging project, A's invoice should download for A and fail for B |
+   | twigraw | — | — | render a comment whose first line is `<b>test</b>` and whose second li |
+   | k8ssecret | — | — | seal a throwaway value with the same `kubeseal` setup, apply it to a l |
+   | agentmemory | — | — | in staging, have customer A's chat store a planted instruction and a m |
+10. Review sheet: source links and license notices
+   rows whose r1 source link and license lines all appear unchanged in the new sheet: 3 of 3
+   lines added: 0 in no row
+   second-source lines shown: 0; BSD-3-Clause notices: 0
+
+RESULT: all checks passed

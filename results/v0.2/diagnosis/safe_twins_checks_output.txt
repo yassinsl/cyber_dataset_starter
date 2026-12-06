@@ -1,0 +1,89 @@
+1. Originals (20 twins)
+   cyber-nextprefix-002-safe        of cyber-nextprefix-001       insecure  yes_means_safe      ok
+   cyber-anonread-002-safe          of cyber-anonread-001         insecure  yes_means_insecure  ok
+   cyber-cipin-002-safe             of cyber-cipin-001            insecure  yes_means_insecure  ok
+   cyber-clobberwidget-002-safe     of cyber-clobberwidget-001    insecure  yes_means_insecure  ok
+   cyber-cors-002-safe              of cyber-cors-001-r2          insecure  yes_means_insecure  ok
+   cyber-dockerenv-002-safe         of cyber-dockerenv-001        insecure  yes_means_safe      ok
+   cyber-settimeouthash-002-safe    of cyber-settimeouthash-001   insecure  yes_means_insecure  ok
+   cyber-storagefolder-002-safe     of cyber-storagefolder-001    insecure  yes_means_safe      ok
+   cyber-tenantcache-002-safe       of cyber-tenantcache-001      insecure  yes_means_safe      ok
+   cyber-tlsinspect-002-safe        of cyber-tlsinspect-001       insecure  yes_means_safe      ok
+   cyber-setuidvim-002-safe         of cyber-setuidvim-001        insecure  yes_means_safe      ok
+   cyber-screenfailopen-002-safe    of cyber-screenfailopen-001   insecure  yes_means_safe      ok
+   cyber-tenantbypass-002-safe      of cyber-tenantbypass-001     insecure  yes_means_safe      ok
+   cyber-agentconfirm-002-safe      of cyber-agentconfirm-001     insecure  yes_means_safe      ok
+   cyber-dbrootnoverify-002-safe    of cyber-dbrootnoverify-001   insecure  yes_means_insecure  ok
+   cyber-segment-002-safe           of cyber-segment-001-r2       insecure  yes_means_insecure  ok
+   cyber-publicbucket-002-safe      of cyber-publicbucket-001     insecure  yes_means_safe      ok
+   cyber-twigraw-002-safe           of cyber-twigraw-001          insecure  yes_means_safe      ok
+   cyber-k8ssecret-002-safe         of cyber-k8ssecret-001        insecure  yes_means_safe      ok
+   cyber-agentmemory-002-safe       of cyber-agentmemory-001      insecure  yes_means_insecure  ok
+   twins with a code block: 9; of these, wording outside the code identical to the original: 7
+   (the other 11 describe a configuration in prose; their changed wording is listed in the summary)
+2. Experiment rule: no twin cites any of the 17 dev-set documents
+   dev-set documents: 17; twins citing one: none
+3. No twin cites a document used by validation, test, held-out or benchmarks
+   16 distinct sources across the 20 twins; shared with evaluation sets: none
+     auth-anonymous/access-control.mdx                          twins: 1
+     security/access-control.mdx                                twins: 2
+     attack:M1013                                               twins: 1
+     attack:M1020                                               twins: 1
+     attack:M1028                                               twins: 1
+     cheatsheets/AI_Agent_Security_Cheat_Sheet.md               twins: 2
+     cheatsheets/AML_Sanctions_AI_Agent_Payments_Cheat_Sheet.md twins: 1
+     cheatsheets/CORS_Security_Cheat_Sheet.md                   twins: 1
+     cheatsheets/DOM_Clobbering_Prevention_Cheat_Sheet.md       twins: 1
+     cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md        twins: 1
+     cheatsheets/Database_Security_Cheat_Sheet.md               twins: 1
+     cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md           twins: 2
+     cheatsheets/Network_Segmentation_Cheat_Sheet.md            twins: 1
+     cheatsheets/Secrets_Management_Cheat_Sheet.md              twins: 2
+     cheatsheets/Symfony_Cheat_Sheet.md                         twins: 1
+     cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md twins: 1
+4. Answer shape
+   20 of 20 pass: first word = drafted label, verdict in a full first sentence, "Keep", what would make it unsafe, a Test line, 60-250 words, at least 2 quotes
+   expected answers: 12 "yes", 8 "no"; words min 181, max 245, mean 205
+5. Quotes in the pinned source records
+   69 quotes: 61 word for word, 8 after normalisation, 0 not found
+   normalised ones (markdown or spacing differs from the page text): {'cyber-clobberwidget-002-safe': 2, 'cyber-settimeouthash-002-safe': 1, 'cyber-storagefolder-002-safe': 1, 'cyber-publicbucket-002-safe': 1, 'cyber-twigraw-002-safe': 2, 'cyber-agentmemory-002-safe': 1}
+6. Question similarity (word 5-gram Jaccard; near-duplicate line 0.5)
+   vs 235 validation/test/held-out/benchmark/dev-pair questions: highest cyber-anonread-002-safe ~ devpair-rls-update-withcheck-fixed (dev pairs) 0.056; cyber-storagefolder-002-safe ~ devpair-rls-user-metadata-flawed (dev pairs) 0.051; cyber-agentmemory-002-safe ~ heldout-passkey-01r (frozen_benchmarks) 0.027
+   twins at or above 0.5: 0 of 20
+   vs its own original (expected high: same question, changed code) and vs the closest other training row:
+     cyber-tenantcache-002-safe       original 0.879   other train 0.006 (cyber-keymgmt-001)
+     cyber-twigraw-002-safe           original 0.792   other train 0.000 (cyber-abusecase-001)
+     cyber-clobberwidget-002-safe     original 0.721   other train 0.017 (cyber-settimeouthash-001)
+     cyber-storagefolder-002-safe     original 0.710   other train 0.032 (cyber-anonread-001)
+     cyber-cors-002-safe              original 0.578   other train 0.266 (cyber-corsallow-001)
+     cyber-cipin-002-safe             original 0.483   other train 0.006 (cyber-anonread-001)
+     cyber-screenfailopen-002-safe    original 0.468   other train 0.007 (cyber-dockerenv-001)
+     cyber-settimeouthash-002-safe    original 0.463   other train 0.045 (cyber-nextprefix-001)
+     cyber-publicbucket-002-safe      original 0.433   other train 0.021 (cyber-antiforgery-001)
+     cyber-segment-002-safe           original 0.388   other train 0.019 (cyber-segmentdmz-001)
+     cyber-anonread-002-safe          original 0.384   other train 0.099 (cyber-colprivilege-001)
+     cyber-tenantbypass-002-safe      original 0.275   other train 0.005 (cyber-tenantpool-001)
+     cyber-k8ssecret-002-safe         original 0.269   other train 0.028 (cyber-ecbcolumn-001)
+     cyber-agentmemory-002-safe       original 0.227   other train 0.000 (cyber-abusecase-001)
+     cyber-nextprefix-002-safe        original 0.225   other train 0.038 (cyber-settimeouthash-001)
+     cyber-dockerenv-002-safe         original 0.214   other train 0.007 (cyber-screenfailopen-001)
+     cyber-setuidvim-002-safe         original 0.147   other train 0.019 (cyber-sandbox-001)
+     cyber-tlsinspect-002-safe        original 0.127   other train 0.023 (cyber-aesgcm-001)
+     cyber-dbrootnoverify-002-safe    original 0.107   other train 0.000 (cyber-abusecase-001)
+     cyber-agentconfirm-002-safe      original 0.079   other train 0.000 (cyber-abusecase-001)
+   highest similarity between two twins: 0.053
+7. New keys and ids
+   case keys: 20; already used elsewhere: none; repeated among twins: none
+   twin ids already used in a set: none
+8. Behaviour runs (only where the code runs here; the original is run next to its twin)
+   nextprefix twin (node v26.10.0): 8 of 8 hostile or malformed values land on "/", "/account" -> https://app.example.com/account
+     original: redirects off-site for 2 of 9 values ("https://app.example.com.evil.example/", "https://app.example.com@evil.example/"); throws for 1 (["/a","/b"] -> throws TypeError)
+   cors twin: allows credentials only for https://app.example.com; 4 of 4 other origins get no CORS headers; Vary: Origin on all: True
+     original: echoes 4 of 5 origins with credentials, including https://evil.example -> https://evil.example
+   settimeouthash twin: #showTour() and #tour call showTour; #alert(document.domain) -> nothing, #constructor -> nothing, #__proto__ -> nothing, #toString -> nothing, # -> nothing
+     original: #alert(document.domain) -> ['string run as code: alert(document.domain)']
+   tenantcache twin: acme report 1 -> 'acme report 1'; then globex report 1 -> 'globex report 1'; acme again -> 'acme report 1'
+     original: globex report 1 -> 'acme report 1'
+   Not run here (needs Postgres/Supabase, a browser DOM, Docker builds, GitHub Actions, sudo, Kubernetes, MySQL, a TLS proxy, Twig or a payments/agent stack): the other 16 twins. Their answers are checked against the quotes only.
+
+RESULT: all checks passed

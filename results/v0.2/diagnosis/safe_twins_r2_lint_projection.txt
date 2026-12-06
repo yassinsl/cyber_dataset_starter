@@ -1,0 +1,23 @@
+Lint projection for safe twins r2 (Claude, 2026-12-06). A what-if run only: no release, label file or training data changed.
+
+Commands (run from cyber_dataset_starter/):
+  before: .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 --out <scratch>/before.json
+  after:  .venv/bin/python scripts/dataset_lint.py --release data/releases/v2 \
+            --revisions data/candidates/safe_twins_2026-12-05_r2.jsonl \
+            --labels <scratch>/labels_plus_r2_twins.jsonl --out <scratch>/after.json
+The scratch labels file = data/verdict_labels_reviewed_2026-12-03_batch9_10.jsonl (214 reviewed labels) plus 20 lines
+drafted by Claude for the twins (verdict secure; question_form and expected_answer taken from each original), marked
+"NOT reviewed; scratch projection only". It lives in the session scratchpad, not in the project.
+
+Result                                   before (v2)        after (v2 + 20 r2 twins)
+rows                                     200                220
+FAIL / warnings                          0 / 0              0 / 0
+verdicts: secure                         52                 72   (partial 28, insecure 87, insufficient 30, explanation 3: unchanged)
+answers opening "Yes": secure/insecure   26 / 36            38 / 36
+answers opening "No":  secure/insecure   22 / 36            30 / 36
+yes/no question forms (safe/insecure)    91 / 95            103 / 103
+definite answers that are "no"           55%                53%
+answers with a Test section              185                205
+answer words (mean, min, max)            215, 130, 261      214, 130, 261
+top answer openings                      unchanged (the twins add none to the top 5)
+low-support sentences per answer         twins mean 5.7 (r1 twins: 6.3); existing train rows mean 7.4

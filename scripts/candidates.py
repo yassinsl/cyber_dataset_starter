@@ -82,6 +82,8 @@ def doc_title(record):
         return f"MITRE ATT&CK {record['source_record_id']} {record['payload']['name']}"
     if record['source'] == 'supabase_docs' and record['payload'].get('title'):
         return f"Supabase Docs: {record['payload']['title']}"
+    if record['source'] == 'twig_docs' and record['payload'].get('title'):
+        return record['payload']['title']
     return record['source'] + ' ' + record['source_record_id']
 
 
@@ -91,6 +93,14 @@ def supabase_notice_of(record):
     if n.get('copyright') != 'Copyright 2024 Supabase' or n.get('license') != 'Apache-2.0' or not n.get('license_text'):
         raise ValueError(f'{record["source_record_id"]}: Supabase record without the pinned license and copyright line; '
                          're-collect it with collect.py supabase-docs')
+    return n
+
+
+def twig_notice_of(record):
+    """The pinned BSD-3-Clause LICENSE and copyright line stored with a Twig documentation page (twin_pin_twig.py)."""
+    n = record['payload'].get('notice') or {}
+    if n.get('license') != 'BSD-3-Clause' or not n.get('copyright') or not n.get('license_text'):
+        raise ValueError(f'{record["source_record_id"]}: Twig docs record without the pinned license and copyright line')
     return n
 
 
@@ -175,14 +185,31 @@ def check_candidate(c, by_ref, used_ids, questions, doc_owner, approved=None):
     text = norm(source_text(record))
     if len(c['facts']) < MIN_FACTS:
         fails.append(f'needs at least {MIN_FACTS} source quotes')
+    second = {}  # a fact may quote a second pinned source: {"claim", "quote", "source_ref"}
     for i, fact in enumerate(c['facts'], 1):
-        if not fact.get('quote') or norm(fact['quote']) not in text:
+        fact_text = text
+        if fact.get('source_ref') and fact['source_ref'] != ref:
+            other = by_ref.get(fact['source_ref'])
+            if other is None:
+                fails.append(f'quote {i}: source not found: {fact["source_ref"]}')
+                continue
+            second[fact['source_ref']] = other
+            fact_text = norm(source_text(other))
+        if not fact.get('quote') or norm(fact['quote']) not in fact_text:
             fails.append(f'quote {i} NOT found word-for-word in the source')
         if not fact.get('claim'):
             fails.append(f'fact {i} has no claim')
+    for other in second.values():
+        missing_keys = sorted(set(other['leakage_keys']) - set(c['leakage_keys']))
+        if missing_keys:
+            fails.append(f'leakage keys miss the second source: {", ".join(missing_keys)}')
+        try:
+            flags.append(f'quotes a second source: {doc_title(other)} (license {license_for(other)["record_license"]})')
+        except ValueError as exc:
+            fails.append('second source: ' + str(exc)[:160])
     try:
         make_draft(c['id'], c['question'], c['answer'], c['category'], c['difficulty'],
-                   c['task_type'], [record], c['leakage_keys'], c['generation'])
+                   c['task_type'], [record] + list(second.values()), c['leakage_keys'], c['generation'])
     except (ValueError, KeyError, TypeError) as exc:
         fails.append('schema/safety: ' + str(exc)[:160])
     raw_text = source_text(record)
@@ -211,10 +238,12 @@ def check_candidate(c, by_ref, used_ids, questions, doc_owner, approved=None):
         score = similarity(q, other_q)
         if score >= DUP_THRESHOLD and other_id != old:
             flags.append(f'question {score:.0%} similar to {other_id}')
-    for key in record['leakage_keys']:
+    for key in record['leakage_keys'] + [k for other in second.values() for k in other['leakage_keys']]:
         owners = [i for i in doc_owner.get(key, []) if i != old]
         if owners:
             flags.append(f'same document as {", ".join(owners)} (same split group)')
+    if second:  # a copy, so the shared record is not changed; the sheet and apply read the second sources from it
+        record = {**record, 'fact_sources': second}
     return fails, flags, record
 
 
@@ -272,6 +301,14 @@ def license_for(record):
                           f"written for this dataset; quoted passages are reproduced from the page, page sha256 {p['page_sha256']}).{notices}")
                          + f"\nLicense, reproduced word for word from the pinned LICENSE ({n['license_url']}, sha256 {n['license_sha256']}):\n"
                            f"{n['license_text'].strip()}"}
+    if record['source'] == 'twig_docs':
+        # BSD-3-Clause, condition 1: keep the copyright notice, the conditions and the disclaimer with the quoted text.
+        n, p = twig_notice_of(record), record['payload']
+        return {'record_license': 'BSD-3-Clause', 'status': 'approved',
+                'attribution': (f"Quotes from the Twig documentation, {p['path']} ({record['revision']}), {record['url']} "
+                                f"(published at {p['page_url']}). {n['copyright']}"),
+                'notes': (f"License, reproduced word for word from the pinned LICENSE ({n['license_url']}, "
+                          f"sha256 {n['license_sha256']}):\n{n['license_text'].strip()}")}
     raise ValueError('No license rule for source ' + record['source'] + '; review it by hand')
 
 
@@ -283,9 +320,13 @@ def write_sheet(results, path, batch_name):
              '- `DECISION: reject` means drop it. `DECISION: fix` means tell Claude what to change.',
              '- Leave DECISION empty to decide later (it stays pending).',
              '- ACCURACY / EVIDENCE / CLARITY: 1-5. Approval needs 4 or more on all three.',
-             '- NOTES: what you checked, in your own words (required).', '']
+             '- NOTES: what you checked, in your own words (required).', '',
+             f'Checks: {sum(bool(r[1]) for r in results)} of {len(results)} rows FAIL; '
+             f'{sum(bool(r[2]) and not r[1] for r in results)} rows FLAG, with {sum(len(r[2]) for r in results)} flag '
+             f'messages in all; {sum(not r[1] and not r[2] for r in results)} rows OK.', '']
     for n, (c, fails, flags, record) in enumerate(results, 1):
         status = 'FAIL' if fails else ('FLAG' if flags else 'OK')
+        n = c.get('sheet_row', n)  # a revision of a few rows keeps the row numbers the reviewer used
         lines += ['---', '', f'## {n}. {c.get("id")}', '',
                   f'**{c.get("category")} / {c.get("difficulty")} / {c.get("task_type")}**  ·  checks: **{status}**', '']
         if record:
@@ -303,6 +344,14 @@ def write_sheet(results, path, batch_name):
                           f'NOTICE files at the pinned commit: {", ".join(sorted(n.get("notice_files", {}))) or "none"}.', '',
                           'Adaptation: this example is adapted (changed) from the page above; its question and answer are new text, '
                           'and the passages under "Claims to check" are quoted from the page.', '']
+        for other in (record or {}).get('fact_sources', {}).values():
+            lines += [f'Second source: [{doc_title(other)}]({other["url"]})  ·  license: {license_for(other)["record_license"]}', '']
+            if other['source'] == 'twig_docs':
+                n, p = twig_notice_of(other), other['payload']
+                lines += [f'Pinned source: `{p["path"]}` at {other["revision"]} (file sha256 {p["page_sha256"][:12]}…); '
+                          f'published page: {p["page_url"]}', '',
+                          f'Copyright: {n["copyright"]} License: BSD-3-Clause (full text: {n["license_url"]}, '
+                          f'sha256 {n["license_sha256"][:12]}…). The page says: "{n["docs_license_statement"]}"', '']
         for f in fails:
             lines.append(f'- FAIL: {f}')
         for f in flags:
@@ -317,8 +366,11 @@ def write_sheet(results, path, batch_name):
             lines += ['### Previous approved version (stays in the dataset until you approve this one)', '',
                       '**Question:** ' + prev['question'], '', '**Answer:** ' + prev['answer'], '']
         lines += ['### Claims to check against the source', '']
+        others = (record or {}).get('fact_sources', {})
         for i, fact in enumerate(c.get('facts', []), 1):
-            lines += [f'{i}. **Claim:** {fact.get("claim", "")}', f'   **Source says:** "{fact.get("quote", "")}"', '']
+            said = (f'   **{doc_title(others[fact["source_ref"]])} says:**' if fact.get('source_ref') in others
+                    else '   **Source says:**')
+            lines += [f'{i}. **Claim:** {fact.get("claim", "")}', f'{said} "{fact.get("quote", "")}"', '']
         lines += ['### Your review', '', '```', 'DECISION: ', 'ACCURACY: ', 'EVIDENCE: ', 'CLARITY: ', 'NOTES: ', '```', '']
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text('\n'.join(lines))
@@ -365,14 +417,19 @@ def plan_apply(results, decisions, reviewer, today):
             raise ValueError(f'{c["id"]}: approval needs 4+ on all scores; reject or fix it instead')
         if fails:
             raise ValueError(f'{c["id"]}: cannot approve, mechanical checks failed: {fails[0]}')
-        title = doc_title(record)
+        others = record.get('fact_sources', {})
         brief = {'id': c['id'], 'category': c['category'], 'difficulty': c['difficulty'], 'task_type': c['task_type'],
-                 'leakage_keys': c['leakage_keys'], 'source_sha256': [record['content_sha256']],
+                 'leakage_keys': c['leakage_keys'],
+                 'source_sha256': [record['content_sha256']] + [o['content_sha256'] for o in others.values()],
                  'generation': c['generation'], 'question': c['question'], 'answer': c['answer']}
         review = {'id': c['id'], 'reviewer': reviewer, 'reviewed_at': today, 'review_status': 'approved', **scores,
                   'notes': notes, 'licensing': license_for(record),
-                  'verified_facts': [{'claim': f['claim'], 'evidence': f'{title}: \'{f["quote"]}\'',
+                  'verified_facts': [{'claim': f['claim'],
+                                      'evidence': f'{doc_title(others.get(f.get("source_ref"), record))}: \'{f["quote"]}\'',
                                       'check': f.get('check') or 'Matches the source text'} for f in c['facts']]}
+        if others:
+            review['licensing'] = {**review['licensing'],
+                                   'additional_sources': [license_for(o) for o in others.values()]}
         if c.get('supersedes'):
             brief['supersedes'] = review['supersedes'] = c['supersedes']
         approved.append((brief, review))
@@ -582,7 +639,8 @@ def main():
             status = 'FAIL' if fails else ('FLAG' if flags else 'OK  ')
             print(f'{status}  {c.get("id")}  ' + '; '.join(fails + flags))
         print(json.dumps({'candidates': len(results), 'fail': sum(bool(r[1]) for r in results),
-                          'flag': sum(bool(r[2]) and not r[1] for r in results), 'sheet': str(sheet)}))
+                          'flag': sum(bool(r[2]) and not r[1] for r in results),
+                          'flag_messages': sum(len(r[2]) for r in results), 'sheet': str(sheet)}))
         return
 
     if args.mode == 'review':

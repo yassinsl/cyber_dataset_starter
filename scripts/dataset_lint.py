@@ -234,7 +234,7 @@ def lint(items, labels):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--release', type=Path, default=ROOT / 'data' / 'releases' / 'v1')
-    p.add_argument('--labels', type=Path, default=ROOT / 'data' / 'verdict_labels_reviewed_2026-12-03_batch9_10.jsonl')
+    p.add_argument('--labels', type=Path, default=ROOT / 'data' / 'verdict_labels_reviewed_2026-12-06_safe_twins.jsonl')
     p.add_argument('--revisions', type=Path)
     p.add_argument('--out', type=Path)
     p.add_argument('--strict', action='store_true', help='exit 1 when any FAIL is found')

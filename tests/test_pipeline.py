@@ -2327,3 +2327,93 @@ class ReviewNotesDisplayTests(unittest.TestCase):
         self.assertIn('What changed: (1) The verdict is kept. (2) Claim 1 now quotes the page.', text)
         self.assertIn('Not backed by a quote (you judge): (1) Event ID 11 wording: Microsoft page.', text)
         self.assertIn('Concern: claim 8 is a table.', text)
+
+
+class SecondSourceTests(unittest.TestCase):
+    """A fact may quote a second pinned source (added 2026-12-06 for safe twin 18): its quote is checked there, its
+    license is shown and kept, and the example joins its split group."""
+    def setUp(self):
+        import candidates as C
+        self.C = C
+        self.main = {'source': 'owasp_cheatsheets', 'source_record_id': 'cheatsheets/Demo.md', 'url': 'https://example.com/demo',
+                     'revision': 'abc123', 'content_sha256': 'a' * 64, 'retrieved_at': '2026-12-06T00:00:00+00:00',
+                     'license_declared': 'CC-BY-SA-4.0', 'leakage_keys': ['document:cheatsheets/Demo.md'],
+                     'payload': {'text': 'Twig escapes variables by default. The raw filter disables escaping.'}}
+        notice = {'copyright': 'Copyright (c) 2009-present by the Twig Team.', 'license': 'BSD-3-Clause',
+                  'license_text': 'Copyright (c) 2009-present by the Twig Team.\nRedistribution and use ...',
+                  'license_url': 'https://example.com/LICENSE', 'license_sha256': 'c' * 64,
+                  'docs_license_statement': 'Twig documentation is licensed under the new BSD license.'}
+        self.twig = {'source': 'twig_docs', 'source_record_id': 'doc/filters/nl2br.rst', 'url': 'https://example.com/nl2br.rst',
+                     'revision': 'def456', 'content_sha256': 'b' * 64, 'retrieved_at': '2026-12-06T00:00:00+00:00',
+                     'license_declared': 'BSD-3-Clause', 'leakage_keys': ['document:twig/doc/filters/nl2br.rst'],
+                     'payload': {'text': 'The ``nl2br`` filter pre-escapes the input before applying the\n    transformation.',
+                                 'path': 'doc/filters/nl2br.rst', 'page_url': 'https://example.com/nl2br.html',
+                                 'page_sha256': 'd' * 64, 'title': 'Twig documentation, filter "nl2br" (3.x)', 'notice': notice}}
+        self.refs = {'owasp_cheatsheets:cheatsheets/Demo.md': self.main, 'twig_docs:doc/filters/nl2br.rst': self.twig}
+        self.cand = {'id': 'cyber-demo-002', 'category': 'web_security', 'difficulty': 'beginner', 'task_type': 'code_review',
+                     'source_ref': 'owasp_cheatsheets:cheatsheets/Demo.md',
+                     'leakage_keys': ['case:demo2', 'document:cheatsheets/Demo.md', 'document:twig/doc/filters/nl2br.rst'],
+                     'question': 'Is {{ body|nl2br }} safe for visitor comments in a Twig template?',
+                     'answer': ('Yes, because nl2br escapes the comment before it adds line breaks, so markup a visitor '
+                                'types is shown as text and the line breaks still appear. ') * 2,
+                     'facts': [{'claim': 'a', 'quote': 'Twig escapes variables by default.', 'check': 'x'},
+                               {'claim': 'b', 'quote': 'The nl2br filter pre-escapes the input before applying the transformation.',
+                                'check': 'x', 'source_ref': 'twig_docs:doc/filters/nl2br.rst'}],
+                     'generation': {'method': 'source_adapted', 'generator': 'test', 'generated_at': '2026-12-06',
+                                    'prompt_version': 't'}}
+    def check(self, cand):
+        return self.C.check_candidate(cand, self.refs, set(), [], {})
+    def test_quote_is_checked_in_its_own_source(self):
+        fails, flags, record = self.check(self.cand)
+        self.assertEqual(fails, [])
+        self.assertTrue(any('second source' in f and 'BSD-3-Clause' in f for f in flags))
+        self.assertIn('twig_docs:doc/filters/nl2br.rst', record['fact_sources'])
+        self.assertNotIn('fact_sources', self.main)  # the shared record is not changed
+    def test_quote_missing_from_second_source_fails(self):
+        cand = copy.deepcopy(self.cand); cand['facts'][1]['quote'] = 'Twig escapes variables by default.'
+        self.assertTrue(any('quote 2 NOT found' in f for f in self.check(cand)[0]))
+    def test_unknown_second_source_and_missing_key_fail(self):
+        cand = copy.deepcopy(self.cand); cand['facts'][1]['source_ref'] = 'twig_docs:doc/filters/nope.rst'
+        self.assertTrue(any('source not found' in f for f in self.check(cand)[0]))
+        cand = copy.deepcopy(self.cand); cand['leakage_keys'].remove('document:twig/doc/filters/nl2br.rst')
+        self.assertTrue(any('leakage keys miss the second source' in f for f in self.check(cand)[0]))
+    def test_sheet_and_apply_keep_both_sources_and_licenses(self):
+        fails, flags, record = self.check(self.cand)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'sheet.md'
+            self.C.write_sheet([(self.cand, fails, flags, record)], path, 'test.jsonl')
+            text = path.read_text()
+        self.assertIn('Second source: [Twig documentation, filter "nl2br" (3.x)]', text)
+        self.assertIn('Copyright (c) 2009-present by the Twig Team.', text)
+        self.assertIn('**Twig documentation, filter "nl2br" (3.x) says:**', text)
+        self.assertIn('1 rows FLAG, with', text)
+        with tempfile.TemporaryDirectory() as d:  # a partial revision keeps the reviewer's row numbers
+            path = Path(d) / 'sheet.md'
+            self.C.write_sheet([({**self.cand, 'sheet_row': 7}, fails, flags, record)], path, 'test.jsonl')
+            self.assertIn('## 7. cyber-demo-002', path.read_text())
+            self.assertIn('cyber-demo-002', self.C.parse_sheet(path.read_text()))
+        sheet = self.C.parse_sheet('## 1. cyber-demo-002\n```\nDECISION: approve\nACCURACY: 5\nEVIDENCE: 5\nCLARITY: 5\n'
+                                   'NOTES: Checked both quotes against both pinned sources.\n```\n')
+        approved, _, _ = self.C.plan_apply([(self.cand, fails, flags, record)], sheet, 'Tester', '2026-12-06')
+        brief, review = approved[0]
+        self.assertEqual(brief['source_sha256'], ['a' * 64, 'b' * 64])
+        self.assertEqual(review['licensing']['record_license'], 'CC-BY-SA-4.0')
+        self.assertEqual(review['licensing']['additional_sources'][0]['record_license'], 'BSD-3-Clause')
+        self.assertTrue(review['verified_facts'][1]['evidence'].startswith('Twig documentation, filter "nl2br" (3.x): '))
+    def test_curate_folds_second_source_licenses_into_the_schema_fields(self):
+        # found 2026-12-06: curate review refused the saved twin 18 review ("$.licensing: unexpected field")
+        import curate
+        from preprocess import validate_schema
+        fails, flags, record = self.check(self.cand)
+        sheet = self.C.parse_sheet('## 1. cyber-demo-002\n```\nDECISION: approve\nACCURACY: 5\nEVIDENCE: 5\nCLARITY: 5\n'
+                                   'NOTES: Checked both quotes against both pinned sources.\n```\n')
+        review = self.C.plan_apply([(self.cand, fails, flags, record)], sheet, 'Tester', '2026-12-06')[0][0][1]
+        lic = curate.merged_licensing(review['licensing'])
+        schema = json.loads((ROOT / 'schema.json').read_text())
+        validate_schema(lic, schema['properties']['licensing'], schema, '$.licensing')
+        self.assertEqual(lic['record_license'], 'CC-BY-SA-4.0 AND BSD-3-Clause')
+        self.assertIn(review['licensing']['additional_sources'][0]['attribution'], lic['attribution'])
+        self.assertIn('Copyright (c) 2009-present by the Twig Team.', lic['notes'])
+        self.assertIn(review['licensing']['notes'], lic['notes'])
+        plain = {'record_license': 'MIT', 'status': 'approved', 'attribution': 'x', 'notes': ''}
+        self.assertIs(curate.merged_licensing(plain), plain)  # one-source reviews are unchanged
